@@ -1,0 +1,115 @@
+:root {
+  color-scheme: light;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* WANDER — The Living Atlas Brand Palette */
+  --midnight: #17283F;
+  --coral: #F36F52;
+  --coral-hover: #DE5A3D;
+  --coral-soft: #FDECE7;
+  --coral-border: #F8C0B2;
+  --ochre: #F2BD55;
+  --ochre-ink: #8A5D0A;
+  --ochre-soft: #FCF4DF;
+  --ochre-border: #EDD395;
+  --mist: #E9EFE7;
+  --forest: #315B49;
+  --forest-deep: #224335;
+  --warm-paper: #F8F4EA;
+
+  /* Semantic Surfaces & Inks */
+  --bg-canvas: #F8F4EA;
+  --bg-surface: #FFFDF8;
+  --bg-beige: #EFEAD9;
+  --bg-linen: #E4DEC8;
+
+  --border-subtle: rgba(23, 40, 63, 0.12);
+  --border-strong: rgba(23, 40, 63, 0.24);
+
+  --text-primary: #17283F;
+  --text-secondary: #3E4D5C;
+  --text-muted: #66737E;
+
+  /* Primary Atlas Accents */
+  --accent: #315B49;
+  --accent-hover: #224335;
+  --accent-teal: #315B49;
+  --accent-soft: #E9EFE7;
+  --accent-border: #B9CCC0;
+
+  /* Editorial Secondary Accent */
+  --gold: #8A5D0A;
+  --gold-soft: #FCF4DF;
+  --gold-border: #F2BD55;
+
+  /* Accessible Status Tones */
+  --ok-bg: #E9EFE7;
+  --ok-text: #224335;
+  --ok-border: #B9CCC0;
+
+  --info-bg: #EDF2F8;
+  --info-text: #17283F;
+  --info-border: #BFD0E4;
+
+  --warn-bg: #FCF4DF;
+  --warn-text: #8A5D0A;
+  --warn-border: #F2BD55;
+
+  --danger-bg: #FDECEC;
+  --danger-text: #991B1B;
+  --danger-border: #F5BCBC;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+
+  --shadow-sm: 0 2px 10px rgba(23, 40, 63, 0.05);
+  --shadow-md: 0 14px 34px -12px rgba(23, 40, 63, 0.12);
+  --shadow-lg: 0 26px 58px -16px rgba(23, 40, 63, 0.18);
+
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  font-weight: 400;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-beige);
+  color: var(--text-primary);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--coral);
+}

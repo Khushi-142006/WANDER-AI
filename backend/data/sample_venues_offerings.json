@@ -1,0 +1,456 @@
+{
+  "dataset_info": {
+    "title": "WANDER-AI Feature 1 Sample Venues and Offerings Dataset",
+    "is_sample_data": true,
+    "verification_status": "sample_demo",
+    "data_source": "sample_demo_data",
+    "notice": "All venue names, locations, prices, durations, facilities, and schedules in this file are fictional sample/demo data for development and testing only. None represent verified real-world tourism data."
+  },
+  "venues": [
+    {
+      "id": "VEN-SAMPLE-WF-001",
+      "name": "Sample Cascade Forest Waterfall",
+      "place_type": "waterfall",
+      "discovery_categories": ["Nature & Tourist Places"],
+      "description": "Free-to-visit natural waterfall reachable via a short scenic forest trail (sample/demo venue-only place).",
+      "location": "Sample Forest Reserve Zone",
+      "coordinates": null,
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": ["sunny", "cloudy"],
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null
+      },
+      "entry_charge": {
+        "pricing_unit": "free",
+        "amount": "0.00",
+        "currency": "INR",
+        "verification_status": "sample_demo",
+        "price_note": "Sample free natural attraction."
+      },
+      "facilities": {
+        "pet_friendly": { "available": null, "verification_status": "unknown" },
+        "wheelchair_accessible": { "available": false, "verification_status": "sample_demo" },
+        "parking_available": { "available": null, "verification_status": "unknown" },
+        "wifi_available": { "available": false, "verification_status": "sample_demo" },
+        "outdoor_seating": { "available": null, "verification_status": "unknown" }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": 75,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": ["waterfall", "nature", "photography", "scenic", "outdoors"],
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "VEN-SAMPLE-CAFE-001",
+      "name": "Sample Courtyard Board-Game Café",
+      "place_type": "cafe",
+      "discovery_categories": ["Food & Cafés", "Unique Experiences"],
+      "description": "Casual garden café offering specialty snacks, tabletop games, and pet-friendly patio seating (sample/demo venue).",
+      "location": "Sample Central Zone",
+      "coordinates": null,
+      "indoor_outdoor": "mixed",
+      "weather_suitability": ["sunny", "cloudy", "rainy"],
+      "opening_hours": {
+        "schedule_text": "Sample demo hours: 10:00 - 22:00",
+        "verification_status": "sample_demo"
+      },
+      "operational_status": {
+        "status": "open_normally",
+        "verification_status": "sample_demo",
+        "reason": null
+      },
+      "entry_charge": {
+        "pricing_unit": "free",
+        "amount": "0.00",
+        "currency": "INR",
+        "verification_status": "sample_demo",
+        "price_note": "No separate entry fee."
+      },
+      "facilities": {
+        "pet_friendly": { "available": true, "verification_status": "sample_demo" },
+        "wheelchair_accessible": { "available": null, "verification_status": "unknown" },
+        "parking_available": { "available": true, "verification_status": "sample_demo" },
+        "wifi_available": { "available": true, "verification_status": "sample_demo" },
+        "outdoor_seating": { "available": true, "verification_status": "sample_demo" }
+      },
+      "supports_standalone_visit": false,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": 12,
+      "interest_tags": ["coffee", "cafe", "board games", "pet friendly", "indoor"],
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "VEN-SAMPLE-ADV-001",
+      "name": "Sample Valley Adventure Park",
+      "place_type": "adventure_park",
+      "discovery_categories": ["Adventure & Fun", "Nature & Tourist Places"],
+      "description": "Outdoor activity park with track racing and guided riding sessions (sample/demo venue).",
+      "location": "Sample Foothills Zone",
+      "coordinates": null,
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": ["sunny", "cloudy", "windy"],
+      "opening_hours": {
+        "schedule_text": "Sample demo hours: 08:30 - 18:30",
+        "verification_status": "sample_demo"
+      },
+      "operational_status": {
+        "status": "open_normally",
+        "verification_status": "sample_demo",
+        "reason": null
+      },
+      "entry_charge": {
+        "pricing_unit": "per_person",
+        "amount": "100.00",
+        "currency": "INR",
+        "verification_status": "sample_demo",
+        "price_note": "Sample park admission fee per visitor."
+      },
+      "facilities": {
+        "pet_friendly": { "available": false, "verification_status": "sample_demo" },
+        "wheelchair_accessible": { "available": null, "verification_status": "unknown" },
+        "parking_available": { "available": true, "verification_status": "sample_demo" },
+        "wifi_available": { "available": false, "verification_status": "sample_demo" },
+        "outdoor_seating": { "available": true, "verification_status": "sample_demo" }
+      },
+      "supports_standalone_visit": false,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": 20,
+      "interest_tags": ["adventure", "outdoors", "go karting", "horse riding", "fitness"],
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "VEN-SAMPLE-POT-001",
+      "name": "Sample Clay & Wheel Pottery Studio",
+      "place_type": "pottery_studio",
+      "discovery_categories": ["Unique Experiences"],
+      "description": "Indoor craft studio hosting small-group pottery workshops (sample/demo venue).",
+      "location": "Sample Arts & Crafts Lane",
+      "coordinates": null,
+      "indoor_outdoor": "indoor",
+      "weather_suitability": ["any", "rainy", "sunny", "cloudy", "windy"],
+      "opening_hours": {
+        "schedule_text": "Sample demo hours: 10:00 - 19:00",
+        "verification_status": "sample_demo"
+      },
+      "operational_status": {
+        "status": "open_normally",
+        "verification_status": "sample_demo",
+        "reason": null
+      },
+      "entry_charge": {
+        "pricing_unit": "free",
+        "amount": "0.00",
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "facilities": {
+        "pet_friendly": { "available": null, "verification_status": "unknown" },
+        "wheelchair_accessible": { "available": true, "verification_status": "sample_demo" },
+        "parking_available": { "available": null, "verification_status": "unknown" },
+        "wifi_available": { "available": true, "verification_status": "sample_demo" },
+        "outdoor_seating": { "available": false, "verification_status": "sample_demo" }
+      },
+      "supports_standalone_visit": false,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": 8,
+      "interest_tags": ["art", "crafts", "pottery", "workshop", "indoor"],
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "VEN-SAMPLE-HER-001",
+      "name": "Sample Hilltop Heritage Fort Ruins",
+      "place_type": "heritage_site",
+      "discovery_categories": ["Nature & Tourist Places", "Unique Experiences"],
+      "description": "Historic stone ramparts and panoramic overlook with optional local guiding (sample/demo venue).",
+      "location": "Sample Old Ridge Quarter",
+      "coordinates": null,
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": ["sunny", "cloudy", "windy"],
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "verification_status": "unknown",
+        "price_note": "Entry fee unknown; do not treat as free."
+      },
+      "facilities": {
+        "pet_friendly": { "available": null, "verification_status": "unknown" },
+        "wheelchair_accessible": { "available": false, "verification_status": "sample_demo" },
+        "parking_available": { "available": true, "verification_status": "sample_demo" },
+        "wifi_available": { "available": false, "verification_status": "sample_demo" },
+        "outdoor_seating": { "available": null, "verification_status": "unknown" }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": 90,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": ["history", "architecture", "photography", "heritage"],
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "VEN-SAMPLE-REST-001",
+      "name": "Sample Lakeside Family Bistro",
+      "place_type": "restaurant",
+      "discovery_categories": ["Food & Cafés"],
+      "description": "Waterfront dining room serving regional plates and refreshments (sample/demo venue).",
+      "location": "Sample West Lakefront",
+      "coordinates": null,
+      "indoor_outdoor": "mixed",
+      "weather_suitability": ["sunny", "cloudy", "rainy"],
+      "opening_hours": {
+        "schedule_text": "Sample demo hours: 11:30 - 22:30",
+        "verification_status": "sample_demo"
+      },
+      "operational_status": {
+        "status": "open_normally",
+        "verification_status": "sample_demo",
+        "reason": null
+      },
+      "entry_charge": {
+        "pricing_unit": "free",
+        "amount": "0.00",
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "facilities": {
+        "pet_friendly": { "available": null, "verification_status": "unknown" },
+        "wheelchair_accessible": { "available": true, "verification_status": "sample_demo" },
+        "parking_available": { "available": true, "verification_status": "sample_demo" },
+        "wifi_available": { "available": true, "verification_status": "sample_demo" },
+        "outdoor_seating": { "available": true, "verification_status": "sample_demo" }
+      },
+      "supports_standalone_visit": false,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": 16,
+      "interest_tags": ["food", "culture", "family", "dining"],
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    }
+  ],
+  "offerings": [
+    {
+      "id": "OFF-SAMPLE-CAFE-FOOD",
+      "venue_id": "VEN-SAMPLE-CAFE-001",
+      "name": "Sample Artisan Coffee & Snack Combo",
+      "offering_type": "food",
+      "discovery_categories": ["Food & Cafés"],
+      "description": "Optional beverage and light snack pairing served at the café (sample/demo).",
+      "interest_tags": ["food", "coffee", "cafe", "relaxing"],
+      "price_info": {
+        "pricing_unit": "per_person",
+        "amount": "300.00",
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "estimated_duration_minutes": 45,
+      "min_group_size": 1,
+      "max_group_size": 12,
+      "is_mandatory": false,
+      "availability": {
+        "status": "sample_available",
+        "verification_status": "sample_demo",
+        "booking_source": null
+      },
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "OFF-SAMPLE-CAFE-GAMES",
+      "venue_id": "VEN-SAMPLE-CAFE-001",
+      "name": "Sample Board-Game Table Rental",
+      "offering_type": "board_games",
+      "discovery_categories": ["Unique Experiences"],
+      "description": "Tabletop strategy and party game table covering up to 6 players per table (sample/demo).",
+      "interest_tags": ["board games", "indoor", "friends", "games"],
+      "price_info": {
+        "pricing_unit": "per_table",
+        "amount": "500.00",
+        "unit_capacity": 6,
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "estimated_duration_minutes": 60,
+      "min_group_size": 2,
+      "max_group_size": 12,
+      "is_mandatory": false,
+      "availability": {
+        "status": "sample_available",
+        "verification_status": "sample_demo",
+        "booking_source": null
+      },
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "OFF-SAMPLE-ADV-KART",
+      "venue_id": "VEN-SAMPLE-ADV-001",
+      "name": "Sample Go-Karting Track Session",
+      "offering_type": "go_karting",
+      "discovery_categories": ["Adventure & Fun"],
+      "description": "Timed circuit karting session with safety briefing (sample/demo).",
+      "interest_tags": ["go karting", "adventure", "racing", "thrill"],
+      "price_info": {
+        "pricing_unit": "per_person",
+        "amount": "450.00",
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "estimated_duration_minutes": 30,
+      "min_group_size": 1,
+      "max_group_size": 10,
+      "is_mandatory": false,
+      "availability": {
+        "status": "sample_available",
+        "verification_status": "sample_demo",
+        "booking_source": null
+      },
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "OFF-SAMPLE-ADV-HORSE",
+      "venue_id": "VEN-SAMPLE-ADV-001",
+      "name": "Sample Guided Paddock Horse Ride",
+      "offering_type": "horse_riding",
+      "discovery_categories": ["Adventure & Fun"],
+      "description": "Instructor-led paddock horse riding billed hourly per rider (sample/demo).",
+      "interest_tags": ["horse riding", "adventure", "outdoors", "animals"],
+      "price_info": {
+        "pricing_unit": "per_hour",
+        "amount": "600.00",
+        "hourly_scope": "per_person",
+        "hourly_rounding": "ceil_hour",
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "estimated_duration_minutes": 60,
+      "min_group_size": 1,
+      "max_group_size": 6,
+      "is_mandatory": false,
+      "availability": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "booking_source": null
+      },
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "OFF-SAMPLE-POT-WORKSHOP",
+      "venue_id": "VEN-SAMPLE-POT-001",
+      "name": "Sample Beginner Wheel-Throwing Workshop",
+      "offering_type": "workshop",
+      "discovery_categories": ["Unique Experiences"],
+      "description": "Guided pottery session billed per group of up to 4 participants (sample/demo).",
+      "interest_tags": ["art", "crafts", "pottery", "workshop", "indoor"],
+      "price_info": {
+        "pricing_unit": "per_group",
+        "amount": "1200.00",
+        "unit_capacity": 4,
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "estimated_duration_minutes": 90,
+      "min_group_size": 1,
+      "max_group_size": 8,
+      "is_mandatory": false,
+      "availability": {
+        "status": "sample_available",
+        "verification_status": "sample_demo",
+        "booking_source": null
+      },
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "OFF-SAMPLE-HER-TOUR",
+      "venue_id": "VEN-SAMPLE-HER-001",
+      "name": "Sample Private Heritage Storyteller Walk",
+      "offering_type": "guided_tour",
+      "discovery_categories": ["Unique Experiences", "Nature & Tourist Places"],
+      "description": "Optional flat-fee private history walk across the sample fort ruins (sample/demo).",
+      "interest_tags": ["history", "heritage", "guided tour", "culture"],
+      "price_info": {
+        "pricing_unit": "flat_fee",
+        "amount": "600.00",
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "estimated_duration_minutes": 90,
+      "min_group_size": 1,
+      "max_group_size": 15,
+      "is_mandatory": false,
+      "availability": {
+        "status": "sample_available",
+        "verification_status": "sample_demo",
+        "booking_source": null
+      },
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    },
+    {
+      "id": "OFF-SAMPLE-REST-MEAL",
+      "venue_id": "VEN-SAMPLE-REST-001",
+      "name": "Sample Regional Thali Meal",
+      "offering_type": "food",
+      "discovery_categories": ["Food & Cafés"],
+      "description": "Traditional multi-item sample meal served per diner (sample/demo).",
+      "interest_tags": ["food", "culture", "local life", "family"],
+      "price_info": {
+        "pricing_unit": "per_person",
+        "amount": "400.00",
+        "currency": "INR",
+        "verification_status": "sample_demo"
+      },
+      "estimated_duration_minutes": 60,
+      "min_group_size": 1,
+      "max_group_size": 16,
+      "is_mandatory": false,
+      "availability": {
+        "status": "sample_limited",
+        "verification_status": "sample_demo",
+        "booking_source": null
+      },
+      "is_sample_data": true,
+      "verification_status": "sample_demo",
+      "data_source": "sample_demo_data"
+    }
+  ]
+}

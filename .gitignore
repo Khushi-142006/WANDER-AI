@@ -1,0 +1,18 @@
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment and caches
+backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Vite temporary frontend artifacts
+frontend-test/node_modules/
+frontend-test/dist/
+
+# OS metadata
+.DS_Store

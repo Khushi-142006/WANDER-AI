@@ -1,0 +1,313 @@
+[
+  {
+    "attraction_name": "Gol-Gumbaz, Vijayapura",
+    "record_ids": [
+      "WR0003",
+      "WR0004"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 16.8296265,
+    "longitude": 75.7360096,
+    "display_name": "Gol Gumbaz, Station Road, Yogapur, Vijayapura - 586101, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Jaina & Vaishnava Cave, Badami Cave",
+    "record_ids": [
+      "WR0005",
+      "WR0006"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 15.9183722,
+    "longitude": 75.6843849,
+    "display_name": "Badami Cave Temples, Bahanpur - Gadankeri Highway, Agastya Tirtha, Badami - 587200, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Group of Temples Monuments (WH), Pattadakal",
+    "record_ids": [
+      "WR0007",
+      "WR0008"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 15.9492067,
+    "longitude": 75.8074766,
+    "display_name": "PHC Pattadakal, SH14, Bachinagudda - 587211, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Durga Temple, Aihole",
+    "record_ids": [
+      "WR0009",
+      "WR0010"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 16.0205915,
+    "longitude": 75.8820038,
+    "display_name": "Durga temple, SH133, Kalligudda - 587124, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Ibrahim Rauza, Vijayapura",
+    "record_ids": [
+      "WR0011",
+      "WR0012"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 16.8270886,
+    "longitude": 75.7020701,
+    "display_name": "Ibrahim Rauza Masjid, Ibrahim Rojha Road, Vijayapura - 586101, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Jain Temple & Sculpture Gallery, Lakkundi",
+    "record_ids": [
+      "WR0013",
+      "WR0014"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 15.417444,
+    "longitude": 75.630112,
+    "display_name": "Lakkundi Road, Gadag - 582104, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Group of Monuments, Hampi",
+    "record_ids": [
+      "WR0015",
+      "WR0016"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 15.330492,
+    "longitude": 76.468706,
+    "display_name": "Group of Monuments at Hampi, Hampi - 583239, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Bellary Fort",
+    "record_ids": [
+      "WR0017",
+      "WR0018"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 15.143483,
+    "longitude": 76.92699,
+    "display_name": "Bellary, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Daria Daulat Bagh, Srirangapatna",
+    "record_ids": [
+      "WR0019",
+      "WR0020"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 12.4194915,
+    "longitude": 76.6966778,
+    "display_name": "Daria Daulat Bagh, Srirangapatna - 571438, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Chitradurga Fort",
+    "record_ids": [
+      "WR0021",
+      "WR0022"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 14.2130469,
+    "longitude": 76.3948857,
+    "display_name": "Chitradurga Fort, Chitradurga - 577500, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Tipu Sultan Palace",
+    "record_ids": [
+      "WR0023",
+      "WR0024"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 12.9767936,
+    "longitude": 77.590082,
+    "display_name": "Bengaluru, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Keshav Temple, Somnathpur",
+    "record_ids": [
+      "WR0025",
+      "WR0026"
+    ],
+    "training_group": "asi_monument_annual",
+    "state": "Karnataka",
+    "district": null,
+    "latitude": 12.3051828,
+    "longitude": 76.6553609,
+    "display_name": "Mysuru, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Kamal Basadi",
+    "record_ids": [
+      "WR0027"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.8580149,
+    "longitude": 74.5213877,
+    "display_name": "Belagavi Fort, Belagavi City, Belagavi District",
+    "coordinate_source": "verified_belagavi_atlas_osm"
+  },
+  {
+    "attraction_name": "Kakati Fort",
+    "record_ids": [
+      "WR0028"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.9326725,
+    "longitude": 74.5255528,
+    "display_name": "Kakati, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Kapileshwar Temple",
+    "record_ids": [
+      "WR0029"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.8572666,
+    "longitude": 74.5069343,
+    "display_name": "Belagavi, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Kittur Rani Chennamma Zoo, Bhutaramanahatti",
+    "record_ids": [
+      "WR0030"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.8572666,
+    "longitude": 74.5069343,
+    "display_name": "Belagavi, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Pant Balekundri Kshetra",
+    "record_ids": [
+      "WR0031"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.8572666,
+    "longitude": 74.5069343,
+    "display_name": "Belagavi, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Sri Ramakrishna Ashram",
+    "record_ids": [
+      "WR0032"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.8572666,
+    "longitude": 74.5069343,
+    "display_name": "Belagavi, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "St. Mary's Church",
+    "record_ids": [
+      "WR0033"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.8572666,
+    "longitude": 74.5069343,
+    "display_name": "Belagavi, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Veera Soudha, Congress Well",
+    "record_ids": [
+      "WR0034"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.8572666,
+    "longitude": 74.5069343,
+    "display_name": "Belagavi, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Rajahamsagad Fort",
+    "record_ids": [
+      "WR0035"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 15.7572133,
+    "longitude": 74.5264365,
+    "display_name": "Yellur / Desuru, Belagavi Taluk, Belagavi District, Karnataka",
+    "coordinate_source": "verified_belagavi_atlas_osm"
+  },
+  {
+    "attraction_name": "Hidkal Dam",
+    "record_ids": [
+      "WR0036"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 16.230857,
+    "longitude": 74.6029767,
+    "display_name": "Hukkeri, KA, India",
+    "coordinate_source": "geoapify"
+  },
+  {
+    "attraction_name": "Nidasoshi Durdhundeshwar Matha",
+    "record_ids": [
+      "WR0037"
+    ],
+    "training_group": "belagavi_attraction_annual",
+    "state": "Karnataka",
+    "district": "Belagavi",
+    "latitude": 16.230857,
+    "longitude": 74.6029767,
+    "display_name": "Hukkeri, KA, India",
+    "coordinate_source": "geoapify"
+  }
+]

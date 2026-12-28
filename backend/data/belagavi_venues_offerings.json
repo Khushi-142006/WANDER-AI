@@ -1,0 +1,2539 @@
+{
+  "dataset_info": {
+    "title": "WANDER-AI Feature 1 Belagavi District Real-World Venues and Offerings Dataset",
+    "dataset_scope": "belagavi_district",
+    "is_sample_data": false,
+    "notice": "Curated real-world Belagavi district dataset across all four discovery categories (Nature & Tourist Places, Food & Cafes, Adventure & Fun, Unique Experiences) from official government tourism portals, official venue websites, verified Swiggy Dineout listings, and exact OpenStreetMap feature coordinates. Missing coordinates, ambiguous or unverified hours, operational status, weather suitability, facilities, and prices remain explicitly null or 'unknown'.",
+    "excluded_or_deferred_candidates": [
+      {
+        "name": "Central Village Pottery Institute (CVPI), Khanapur",
+        "status": "excluded_pending_public_access_verification",
+        "reason": "Cited government press release verifies KVIC / Ministry of MSME institutional existence and artisan training in Khanapur, Belagavi, not walk-in tourist entry or public drop-in workshops.",
+        "sources": [
+          {
+            "source_name": "Press Information Bureau (PIB) — KVIC / Ministry of MSME Release PRID 2091194",
+            "source_type": "government_tourism",
+            "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2091194",
+            "last_verified_at": "2026-12-10T01:00:00+05:30"
+          }
+        ]
+      },
+      {
+        "name": "Bhimgad Adventure Camp & Guided Nature Walk (Jungle Lodges & Resorts)",
+        "status": "excluded_pending_standalone_access_verification",
+        "reason": "Official resort page lists overnight stay packages (twin-sharing cottage tariff starting Rs 2,756) and schedules the 6:30-8:30 AM Nature Walk inside the camp stay itinerary; standalone non-resident day-visit access and pricing are not verified on that page, and the current Feature 1 schema/engine cannot filter stay-guest restrictions.",
+        "sources": [
+          {
+            "source_name": "Jungle Lodges & Resorts — Bhimgad Adventure Camp",
+            "source_type": "official_website",
+            "source_url": "https://www.junglelodges.com/resort/bhimgad-adventure-camp/",
+            "last_verified_at": "2026-12-10T01:00:00+05:30"
+          }
+        ]
+      }
+    ]
+  },
+  "venues": [
+    {
+      "id": "VEN-BGM-GOKAK-FALLS",
+      "name": "Gokak Falls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Scenic horseshoe-shaped waterfall on the Ghataprabha River in Gokak taluk, Belagavi district, dropping 52 metres over a sandstone cliff roughly 6.5 km from Gokak town.",
+      "location": "Gokak Taluk, Belagavi District",
+      "location_details": {
+        "address": null,
+        "locality": "Gokak Falls",
+        "taluk": "Gokak",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "591308"
+      },
+      "coordinates": {
+        "latitude": 16.1923761,
+        "longitude": 74.7769884,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Gokak Falls (node/5358257038)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/node/5358257038",
+            "last_verified_at": "2026-12-10T00:28:30+05:30",
+            "notes": "Mapped waterfall node tagged waterway=waterfall, name='Gokak Falls' on the Ghataprabha River."
+          }
+        ],
+        "last_verified_at": "2026-12-10T00:28:30+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "Open during daylight hours; visitors advised to leave before sunset",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Karnataka Tourism — Gokak Falls",
+            "source_type": "government_tourism",
+            "source_url": "https://karnatakatourism.org/en/attractions/gokak-falls/",
+            "last_verified_at": "2026-12-10T00:12:30+05:30",
+            "notes": "Quick Facts table lists daylight timings and advice to leave before sunset."
+          }
+        ],
+        "last_verified_at": "2026-12-10T00:12:30+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "free",
+        "amount": "0.00",
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "verified",
+        "price_note": "Karnataka Tourism lists no entry fee (nominal parking charges may apply).",
+        "sources": [
+          {
+            "source_name": "Karnataka Tourism — Gokak Falls",
+            "source_type": "government_tourism",
+            "source_url": "https://karnatakatourism.org/en/attractions/gokak-falls/",
+            "last_verified_at": "2026-12-10T00:12:30+05:30",
+            "notes": "Quick Facts table explicitly states 'No entry fee (nominal parking charges may apply)'."
+          }
+        ],
+        "last_verified_at": "2026-12-10T00:12:30+05:30"
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "nature",
+        "river",
+        "scenic",
+        "heritage"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "government_tourism_portals",
+      "sources": [
+        {
+          "source_name": "District Belagavi Official Portal — Gokak Falls",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tourist-place/gokak-falls-gokak/",
+          "last_verified_at": "2026-12-10T00:12:30+05:30",
+          "notes": "Confirms identity and Belagavi district / Gokak region location."
+        },
+        {
+          "source_name": "Karnataka Tourism — Gokak Falls",
+          "source_type": "government_tourism",
+          "source_url": "https://karnatakatourism.org/en/attractions/gokak-falls/",
+          "last_verified_at": "2026-12-10T00:12:30+05:30",
+          "notes": "Confirms Ghataprabha River waterfall details and Gokak, Belagavi District location."
+        }
+      ],
+      "last_verified_at": "2026-12-10T00:12:30+05:30"
+    },
+    {
+      "id": "VEN-BGM-GODACHINMALKI-FALLS",
+      "name": "Godachinmalki Falls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Two-tier natural waterfall on the Markandeya River in a rocky green valley near Godachinmalki village, Gokak taluk, cascading 25 metres and 18 metres about 15-16 km from Gokak.",
+      "location": "Godachinmalki, Gokak Taluk, Belagavi District",
+      "location_details": {
+        "address": null,
+        "locality": "Godachinmalki",
+        "taluk": "Gokak",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 16.13186944,
+        "longitude": 74.73055,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Wikipedia / Wikidata (Q5576095) & OpenStreetMap (way/158851556) — Godachinmalki Falls",
+            "source_type": "verified_map_listing",
+            "source_url": "https://en.wikipedia.org/wiki/Godchinamalaki_Falls",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Published attraction coordinates (16.13186944, 74.73055) cross-checked against OpenStreetMap reverse geocoding in Godachinamalaki, Gokak taluk (way/158851556)."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "No entry fee information is published on the cited official pages.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "nature",
+        "valley",
+        "trekking",
+        "scenic"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "government_tourism_portals",
+      "sources": [
+        {
+          "source_name": "District Belagavi Official Portal — Godachinmalki Falls",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tourist-place/godachinmalki-falls/",
+          "last_verified_at": "2026-12-10T00:12:30+05:30",
+          "notes": "Confirms identity, Markandeya River two-tier drops, and location 16 km from Gokak."
+        },
+        {
+          "source_name": "Karnataka Tourism — Godachinamalki Falls",
+          "source_type": "government_tourism",
+          "source_url": "https://karnatakatourism.org/en/attractions/godachinamalki-falls/",
+          "last_verified_at": "2026-12-10T00:12:30+05:30",
+          "notes": "Confirms Godachinamalki / Markandeya Falls details and Belagavi distance."
+        }
+      ],
+      "last_verified_at": "2026-12-10T00:12:30+05:30"
+    },
+    {
+      "id": "VEN-BGM-BELAGAVI-FORT",
+      "name": "Belagavi Fort",
+      "place_type": "heritage_site",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Historic 12th-13th century fort originally built by the Ratta rulers in Belagavi city, featuring a red-stone moat, entrance shrines, and Indo-Saracenic mosques including Safa Masjid.",
+      "location": "Belagavi City, Belagavi District",
+      "location_details": {
+        "address": null,
+        "locality": "Belagavi City",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590016"
+      },
+      "coordinates": {
+        "latitude": 15.8583942,
+        "longitude": 74.5241576,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Belgaum Fort (way/138292670)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/way/138292670",
+            "last_verified_at": "2026-12-10T00:28:50+05:30",
+            "notes": "Interior point of mapped 42-vertex fort polygon tagged historic=fort, name='Belgaum Fort', wikidata=Q4882410."
+          }
+        ],
+        "last_verified_at": "2026-12-10T00:28:50+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "No entry fee information is published on the cited official pages.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "fort",
+        "heritage",
+        "history",
+        "architecture"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "government_tourism_portals",
+      "sources": [
+        {
+          "source_name": "District Belagavi Official Portal — Belagavi Fort",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tourist-place/belagavi-fort-belagavi/",
+          "last_verified_at": "2026-12-10T00:12:30+05:30",
+          "notes": "Confirms identity, Ratta dynasty origin, and central Belagavi city location."
+        },
+        {
+          "source_name": "Incredible India — Belgaum Fort",
+          "source_type": "government_tourism",
+          "source_url": "https://www.incredibleindia.gov.in/en/karnataka/belagavi/belgaum-fort",
+          "last_verified_at": "2026-12-10T00:13:45+05:30",
+          "notes": "Confirms historical architecture and heritage status in Belagavi."
+        },
+        {
+          "source_name": "Karnataka Tourism — Places to see in Belagavi",
+          "source_type": "government_tourism",
+          "source_url": "https://karnatakatourism.org/en/blogs/places-to-see-in-belagavi/",
+          "last_verified_at": "2026-12-10T00:13:00+05:30",
+          "notes": "Corroborates Belagavi Fort historical listing in Belagavi."
+        }
+      ],
+      "last_verified_at": "2026-12-10T00:13:45+05:30"
+    },
+    {
+      "id": "VEN-BGM-KITTUR-FORT",
+      "name": "Kittur Fort and Palace",
+      "place_type": "heritage_site",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Historic black basalt fort and palace complex in Kittur, Belagavi district, associated with Queen Kittur Chennamma's 1824 resistance and housing an archaeological museum.",
+      "location": "Kittur Taluk, Belagavi District",
+      "location_details": {
+        "address": null,
+        "locality": "Kittur",
+        "taluk": "Kittur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "591115"
+      },
+      "coordinates": {
+        "latitude": 15.6005335,
+        "longitude": 74.7909315,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Kitturu Fort (way/97204879)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/way/97204879",
+            "last_verified_at": "2026-12-10T00:28:50+05:30",
+            "notes": "Interior point of mapped 24-vertex fort polygon tagged historic=castle, tourism=attraction, name='Kitturu Fort', distinct from Kittur town centre."
+          }
+        ],
+        "last_verified_at": "2026-12-10T00:28:50+05:30"
+      },
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "09:30 AM - 05:30 PM",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Incredible India — Kittur Fort and Palace",
+            "source_type": "government_tourism",
+            "source_url": "https://www.incredibleindia.gov.in/en/karnataka/belagavi/kittur-fort-and-palace",
+            "last_verified_at": "2026-12-10T00:12:30+05:30",
+            "notes": "Lists Opening time - 09:30 AM and Closing time - 05:30 PM."
+          }
+        ],
+        "last_verified_at": "2026-12-10T00:12:30+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "No entry fee information is published on the cited official pages.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "fort",
+        "heritage",
+        "history",
+        "museum"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "government_tourism_portals",
+      "sources": [
+        {
+          "source_name": "Incredible India — Kittur Fort and Palace",
+          "source_type": "government_tourism",
+          "source_url": "https://www.incredibleindia.gov.in/en/karnataka/belagavi/kittur-fort-and-palace",
+          "last_verified_at": "2026-12-10T00:12:30+05:30",
+          "notes": "Confirms identity, black basalt fort and palace complex, and Belagavi district location."
+        },
+        {
+          "source_name": "Karnataka Tourism — Places to see in Belagavi",
+          "source_type": "government_tourism",
+          "source_url": "https://karnatakatourism.org/en/blogs/places-to-see-in-belagavi/",
+          "last_verified_at": "2026-12-10T00:13:00+05:30",
+          "notes": "Lists Kitturu fort and palace as a major heritage attraction in Belagavi."
+        },
+        {
+          "source_name": "District Belagavi Official Portal — Tehsils",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tehsil/",
+          "last_verified_at": "2026-12-10T00:14:20+05:30",
+          "notes": "Confirms Kittur is an administrative taluka within Belagavi district."
+        }
+      ],
+      "last_verified_at": "2026-12-10T00:14:20+05:30"
+    },
+    {
+      "id": "VEN-BGM-KAMALA-BASADI",
+      "name": "Kamala Basadi",
+      "place_type": "heritage_site",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "1204 AD late Chalukyan Jain temple inside Belagavi Fort featuring a 72-petal lotus ceiling carving in the Mukhamantapa and a black-stone Neminatha idol.",
+      "location": "Belagavi Fort, Belagavi City, Belagavi District",
+      "location_details": {
+        "address": null,
+        "locality": "Belagavi Fort, Belagavi City",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590016"
+      },
+      "coordinates": {
+        "latitude": 15.8580149,
+        "longitude": 74.5213877,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Kamal Basti (node/3576653567)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/node/3576653567",
+            "last_verified_at": "2026-12-10T00:28:30+05:30",
+            "notes": "Mapped temple node tagged amenity=place_of_worship, name='Kamal Basti' inside Belgaum Fort."
+          }
+        ],
+        "last_verified_at": "2026-12-10T00:28:30+05:30"
+      },
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "05:30 AM - 12:00 PM & 04:00 PM - 08:00 PM (Monday to Saturday); Closed on Sundays",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Incredible India — Kamal Basti",
+            "source_type": "government_tourism",
+            "source_url": "https://www.incredibleindia.gov.in/en/karnataka/belagavi/kamal-basti",
+            "last_verified_at": "2026-12-10T00:13:45+05:30",
+            "notes": "Lists '05:30 AM - 12:00 PM & 04:00 PM - 08:00 PM ( Monday to Saturday) Closed on Sundays'."
+          }
+        ],
+        "last_verified_at": "2026-12-10T00:13:45+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "No entry fee information is published on the cited official pages.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "heritage",
+        "temple",
+        "architecture",
+        "history"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "government_tourism_portals",
+      "sources": [
+        {
+          "source_name": "District Belagavi Official Portal — Kamala Basti",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tourist-place/kamala-basti-belagavi/",
+          "last_verified_at": "2026-12-10T00:12:30+05:30",
+          "notes": "Confirms identity inside Belagavi Fort, 1204 Chalukyan Jain temple, and Belagavi location."
+        },
+        {
+          "source_name": "Incredible India — Kamal Basti",
+          "source_type": "government_tourism",
+          "source_url": "https://www.incredibleindia.gov.in/en/karnataka/belagavi/kamal-basti",
+          "last_verified_at": "2026-12-10T00:13:45+05:30",
+          "notes": "Confirms architectural details and Belagavi Fort location."
+        }
+      ],
+      "last_verified_at": "2026-12-10T00:13:45+05:30"
+    },
+    {
+      "id": "VEN-BGM-RAJHANSGAD-FORT",
+      "name": "Rajhansgad Yellur Fort",
+      "place_type": "heritage_site",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Hilltop historical fort near Yellur in Belagavi district, noted on Incredible India and Karnataka Tourism portals for panoramic valley views and Siddheshwar temple heritage.",
+      "location": "Yellur / Desuru, Belagavi Taluk, Belagavi District, Karnataka",
+      "location_details": {
+        "address": null,
+        "locality": "Yellur / Desuru",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590014"
+      },
+      "coordinates": {
+        "latitude": 15.7572133,
+        "longitude": 74.5264365,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Rajhansgad Fort (Way 204034647)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/way/204034647",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Polygon representative coordinate for Rajhansgad fort complex in Desuru, Belagavi."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "fort",
+        "history",
+        "heritage",
+        "hilltop",
+        "viewpoint"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "incredibleindia_karnatakatourism_and_osm",
+      "sources": [
+        {
+          "source_name": "Incredible India — Rajhansgad Yellur Fort",
+          "source_type": "government_tourism",
+          "source_url": "https://www.incredibleindia.gov.in/en/karnataka/belagavi/rajhansgad-yellur-fort",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        },
+        {
+          "source_name": "Karnataka Tourism — Places to See in Belagavi",
+          "source_type": "government_tourism",
+          "source_url": "https://karnatakatourism.org/en/blogs/places-to-see-in-belagavi/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-YELLAMMA-TEMPLE",
+      "name": "Shri Yellamma Devi Temple (Saundatti)",
+      "place_type": "heritage_site",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Historic hilltop pilgrimage temple on Siddhachal Parvat near Saundatti in Belagavi district, documented on the official Belagavi district administration portal.",
+      "location": "Yellammagudda, Savadatti Taluk, Belagavi District, Karnataka",
+      "location_details": {
+        "address": null,
+        "locality": "Yellammagudda",
+        "taluk": "Savadatti",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "591126"
+      },
+      "coordinates": {
+        "latitude": 15.7544715,
+        "longitude": 75.153885,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Yellamma Temple (Relation 7084953)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/relation/7084953",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "OSM relation representative coordinate for Shri Yellamma Temple complex."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "temple",
+        "pilgrimage",
+        "heritage",
+        "architecture",
+        "culture"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "belagavi_nic_in_and_osm",
+      "sources": [
+        {
+          "source_name": "Belagavi District Administration — Yellamma Temple",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tourist-place/yellamma-temple/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-NAVILUTIRTHA-DAM",
+      "name": "Navilutirtha (Renuka Sagara Dam)",
+      "place_type": "viewpoint",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Valley and Malaprabha River dam site near Renukasagar / Munavalli in Savadatti taluk, documented by Belagavi district administration as a scenic reservoir and tourist spot.",
+      "location": "Navilutirtha, Munavalli, Savadatti Taluk, Belagavi District, Karnataka",
+      "location_details": {
+        "address": null,
+        "locality": "Navilutirtha / Munavalli",
+        "taluk": "Savadatti",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "591227"
+      },
+      "coordinates": {
+        "latitude": 15.8214724,
+        "longitude": 75.0966708,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Renuka Sagara Dam (Way 555380132)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/way/555380132",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Polygon representative coordinate for Renuka Sagara Dam structure."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "dam",
+        "reservoir",
+        "nature",
+        "scenic",
+        "valley"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "belagavi_nic_in_and_osm",
+      "sources": [
+        {
+          "source_name": "Belagavi District Administration — Navilutirtha (Saundatti)",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tourist-place/navilutirtha-saundatti/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-KAPILESHWARA-TEMPLE",
+      "name": "Kapileshwara Temple",
+      "place_type": "heritage_site",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Ancient Shiva temple in Belagavi city documented on the official Belagavi district portal; exact coordinates, visiting hours, and crowd details remain unverified.",
+      "location": "Belagavi City, Belagavi Taluk, Belagavi District, Karnataka",
+      "location_details": {
+        "address": null,
+        "locality": "Kapileshwar Colony",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": null,
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "temple",
+        "heritage",
+        "pilgrimage",
+        "culture"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "belagavi_nic_in",
+      "sources": [
+        {
+          "source_name": "Belagavi District Administration — Kapileshwara Temple",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tourist-place/kapileshwara-temple/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": "Exact coordinates excluded because no dedicated verified OSM attraction node was found."
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-RAKKASKOP",
+      "name": "Rakkaskop Reservoir",
+      "place_type": "lakefront",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Dam across the Markandeya River outside Belagavi city supplying drinking water, listed as a local picnic and nature destination on belagavi.nic.in.",
+      "location": "Rakkaskop, Belagavi Taluk, Belagavi District, Karnataka",
+      "location_details": {
+        "address": null,
+        "locality": "Rakkaskop",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.8125390,
+        "longitude": 74.3710136,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Rakasakoppa Dam / Rakkaskop Reservoir (way/1464277358)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/way/1464277358",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Mapped dam feature coordinates on Markandeya River at Rakkaskop, Belagavi taluk."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "dam",
+        "lakefront",
+        "nature",
+        "scenic"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "belagavi_nic_in",
+      "sources": [
+        {
+          "source_name": "Belagavi District Administration — Rakkaskop",
+          "source_type": "government_tourism",
+          "source_url": "https://belagavi.nic.in/en/tourist-place/rakkaskop/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": "Confirms Rakkaskop Reservoir identity and picnic/nature destination in Belagavi taluk."
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-BHIMGAD-WLS",
+      "name": "Bhimgad Wildlife Sanctuary",
+      "place_type": "viewpoint",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Protected Western Ghats wildlife sanctuary in Khanapur taluk noted by Karnataka Tourism for tropical forests, Barapede bat caves, and 17th-century Bhimgad Fort ruins.",
+      "location": "Khanapur Taluk, Belagavi District, Karnataka",
+      "location_details": {
+        "address": null,
+        "locality": "Bhimgad Forest Range / Degaon",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.5700969,
+        "longitude": 74.3298876,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Bhimgad Wildlife Sanctuary (Relation 19153153)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/relation/19153153",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Protected area boundary representative coordinate in Khanapur taluk."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "wildlife",
+        "forest",
+        "western_ghats",
+        "caves",
+        "nature"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "karnatakatourism_and_osm",
+      "sources": [
+        {
+          "source_name": "Karnataka Tourism — Bhimgad Wildlife Sanctuary",
+          "source_type": "government_tourism",
+          "source_url": "https://karnatakatourism.org/en/attractions/bhimgad-wildlife-sanctuary/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-NIYAAZ-KHADE-BAZAR",
+      "name": "Niyaaz Restaurant (Khade Bazar)",
+      "place_type": "restaurant",
+      "discovery_categories": [
+        "Food & Cafés"
+      ],
+      "description": "Established Belagavi biryani and Mughlai restaurant located on PB Road in Khade Bazar; daily opening hours are published on the official website while dish costs depend on menu selection.",
+      "location": "3027, PB Road, Opp. Market Police Station, Khade Bazar, Raviwar Peth, Belagavi",
+      "location_details": {
+        "address": "3027, PB Road, Opp. Market Police Station, Khade Bazar, Raviwar Peth",
+        "locality": "Khade Bazar",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590001"
+      },
+      "coordinates": {
+        "latitude": 15.8623249,
+        "longitude": 74.5193245,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Niyaaz, Khade Bazar (node/4063638450)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/node/4063638450",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Mapped restaurant node 'Niyaaz' on PB Road, Khade Bazar, Belagavi."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "indoor_outdoor": "indoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "Daily: 07:00 AM - 11:00 PM (Main Branch, Khade Bazar)",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Niyaaz Official Website — Branch Opening Hours",
+            "source_type": "official_website",
+            "source_url": "https://www.niyaaz.in/",
+            "last_verified_at": "2026-12-10T19:20:00+05:30",
+            "notes": "Official site branch schedule explicitly lists Main Branch (Khade Bazar) as 07:00 AM - 11:00 PM (distinct from 11:00 AM - 11:00 PM Other Branches and 11:00 AM - 02:00 AM Railway Station Branch)."
+          }
+        ],
+        "last_verified_at": "2026-12-10T19:20:00+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "No standalone cover charge published; dining costs depend on a la carte food orders.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "food",
+        "restaurant",
+        "biryani",
+        "local_dining"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "niyaaz_official_website",
+      "sources": [
+        {
+          "source_name": "Niyaaz Official Website",
+          "source_type": "official_website",
+          "source_url": "https://www.niyaaz.in/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        },
+        {
+          "source_name": "Niyaaz Official Services Page",
+          "source_type": "official_website",
+          "source_url": "https://www.niyaaz.in/services",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T19:20:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-KAVA-FAIRFIELD",
+      "name": "Kava — Fairfield by Marriott Belagavi",
+      "place_type": "restaurant",
+      "discovery_categories": [
+        "Food & Cafés"
+      ],
+      "description": "All-day multi-cuisine hotel restaurant at Fairfield by Marriott Belagavi, Gogte Plaza, explicitly offering indoor and outdoor dining according to the official Marriott dining page.",
+      "location": "Gogte Plaza, Belagavi, Karnataka",
+      "location_details": {
+        "address": "Gogte Plaza",
+        "locality": "Gogte Plaza",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "591113"
+      },
+      "coordinates": {
+        "latitude": 15.9282890,
+        "longitude": 74.5287700,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Marriott Official Dining Page — Fairfield by Marriott Belagavi (geo coordinates)",
+            "source_type": "official_website",
+            "source_url": "https://www.marriott.com/en-us/hotels/ixgfi-fairfield-belagavi/dining/",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Official Marriott property coordinates cross-checked with OpenStreetMap (node/11854217650) and Wikidata (Q111402457)."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [
+          {
+            "source_name": "Marriott Official Dining Page — Kava (Fairfield Belagavi)",
+            "source_type": "official_website",
+            "source_url": "https://www.marriott.com/en-us/hotels/ixgfi-fairfield-belagavi/dining/",
+            "last_verified_at": "2026-12-10T19:20:00+05:30",
+            "notes": "Official Marriott JSON-LD lists ambiguous opens/closes 00:00:00-00:00:00, while page copy mentions 'Open 24/7' alongside Monday-Sunday 6:30-10:30 AM breakfast buffet FAQ without explicit lunch/dinner or walk-in non-guest hours; kept unknown until unambiguous dining schedule is verified."
+          }
+        ],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "No fixed dining cover charge verified; food and beverage pricing depends on menu or buffet selection.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": true,
+          "verification_status": "verified",
+          "sources": [
+            {
+              "source_name": "Marriott Official Dining Page — Kava (Fairfield Belagavi)",
+              "source_type": "official_website",
+              "source_url": "https://www.marriott.com/en-us/hotels/ixgfi-fairfield-belagavi/dining/",
+              "last_verified_at": "2026-12-10T01:00:00+05:30",
+              "notes": "Official description confirms indoor and outdoor dining."
+            }
+          ],
+          "last_verified_at": "2026-12-10T01:00:00+05:30"
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "food",
+        "dining",
+        "cafe",
+        "outdoor_seating"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "marriott_official_website",
+      "sources": [
+        {
+          "source_name": "Marriott Official Dining Page — Kava (Fairfield Belagavi)",
+          "source_type": "official_website",
+          "source_url": "https://www.marriott.com/en-us/hotels/ixgfi-fairfield-belagavi/dining/",
+          "last_verified_at": "2026-12-10T19:20:00+05:30",
+          "notes": "Confirms Kava at Fairfield by Marriott Belagavi, Gogte Plaza, with indoor and outdoor dining; dining hours remain marked unknown due to schedule ambiguity."
+        }
+      ],
+      "last_verified_at": "2026-12-10T19:20:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-FORT-CAFFE-CIBUS",
+      "name": "Fort Caffe Cibus",
+      "place_type": "cafe",
+      "discovery_categories": [
+        "Food & Cafés"
+      ],
+      "description": "Cafe in Sadashiv Nagar / Nehru Nagar, Belagavi listed on Swiggy Dineout with confirmed Free Wi-Fi and Parking amenities; dish pricing depends on menu selection.",
+      "location": "Shop No. 1, Ground Floor, Jai Moti House, Main Road, Sadashiv Nagar, Belagavi",
+      "location_details": {
+        "address": "Shop No. 1, Ground Floor, Jai Moti House, Main Road, Sadashiv Nagar",
+        "locality": "Sadashiv Nagar / Nehru Nagar",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590019"
+      },
+      "coordinates": {
+        "latitude": 15.8756043,
+        "longitude": 74.5108145,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Swiggy Dineout — Fort Caffe Cibus (geo coordinates)",
+            "source_type": "curated_directory",
+            "source_url": "https://www.swiggy.com/restaurants/belgaum/nehru-nagar/fort-caffe-cibus-1211328/dineout",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Structured latitude/longitude from verified Swiggy Dineout listing."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "indoor_outdoor": "indoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "Daily: 10:30 AM - 10:30 PM",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Swiggy Dineout — Fort Caffe Cibus (outletTiming)",
+            "source_type": "curated_directory",
+            "source_url": "https://www.swiggy.com/restaurants/belgaum/nehru-nagar/fort-caffe-cibus-1211328/dineout",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Published Swiggy Dineout outletTiming schedule: 10:30 AM - 10:30 PM daily."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "Directory lists an indicative dining spend estimate rather than a fixed entry charge; actual cost depends on order.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": true,
+          "verification_status": "verified",
+          "sources": [
+            {
+              "source_name": "Swiggy Dineout — Fort Caffe Cibus",
+              "source_type": "curated_directory",
+              "source_url": "https://www.swiggy.com/restaurants/belgaum/nehru-nagar/fort-caffe-cibus-1211328/dineout",
+              "last_verified_at": "2026-12-10T01:00:00+05:30",
+              "notes": "Amenities section lists 'Parking available'."
+            }
+          ],
+          "last_verified_at": "2026-12-10T01:00:00+05:30"
+        },
+        "wifi_available": {
+          "available": true,
+          "verification_status": "verified",
+          "sources": [
+            {
+              "source_name": "Swiggy Dineout — Fort Caffe Cibus",
+              "source_type": "curated_directory",
+              "source_url": "https://www.swiggy.com/restaurants/belgaum/nehru-nagar/fort-caffe-cibus-1211328/dineout",
+              "last_verified_at": "2026-12-10T01:00:00+05:30",
+              "notes": "Amenities section lists 'Free wifi'."
+            }
+          ],
+          "last_verified_at": "2026-12-10T01:00:00+05:30"
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "cafe",
+        "coffee",
+        "food",
+        "wifi"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "swiggy_dineout_listing",
+      "sources": [
+        {
+          "source_name": "Swiggy Dineout — Fort Caffe Cibus",
+          "source_type": "curated_directory",
+          "source_url": "https://www.swiggy.com/restaurants/belgaum/nehru-nagar/fort-caffe-cibus-1211328/dineout",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-KIOSK-KAFFEE-HINDWADI",
+      "name": "Kiosk Kaffee (Hindwadi)",
+      "place_type": "cafe",
+      "discovery_categories": [
+        "Food & Cafés"
+      ],
+      "description": "Coffee outlet near Jain PU College in Hindwadi, Belagavi listed on Swiggy Dineout with Free Wi-Fi and Parking amenities.",
+      "location": "Near Jain PU College, Hindwadi, Belagavi, Karnataka",
+      "location_details": {
+        "address": "Near Jain PU College, Hindwadi",
+        "locality": "Hindwadi",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590001"
+      },
+      "coordinates": {
+        "latitude": 15.83284531,
+        "longitude": 74.51114337,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Swiggy Dineout — Kiosk Kaffee (Hindwadi) (geo coordinates)",
+            "source_type": "curated_directory",
+            "source_url": "https://www.swiggy.com/restaurants/belgaum/hindwadi/kiosk-kaffee-693310/dineout",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Structured latitude/longitude from verified Swiggy Dineout listing."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "indoor_outdoor": "indoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "Daily: 07:00 AM - 11:59 PM",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Swiggy Dineout — Kiosk Kaffee (Hindwadi) (outletTiming)",
+            "source_type": "curated_directory",
+            "source_url": "https://www.swiggy.com/restaurants/belgaum/hindwadi/kiosk-kaffee-693310/dineout",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Published Swiggy Dineout outletTiming schedule: 07:00 AM - 11:59 PM daily."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "Menu-based coffee cafe with no fixed entry fee published.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": true,
+          "verification_status": "verified",
+          "sources": [
+            {
+              "source_name": "Swiggy Dineout — Kiosk Kaffee (Hindwadi)",
+              "source_type": "curated_directory",
+              "source_url": "https://www.swiggy.com/restaurants/belgaum/hindwadi/kiosk-kaffee-693310/dineout",
+              "last_verified_at": "2026-12-10T01:00:00+05:30",
+              "notes": "Amenities section lists 'Parking available'."
+            }
+          ],
+          "last_verified_at": "2026-12-10T01:00:00+05:30"
+        },
+        "wifi_available": {
+          "available": true,
+          "verification_status": "verified",
+          "sources": [
+            {
+              "source_name": "Swiggy Dineout — Kiosk Kaffee (Hindwadi)",
+              "source_type": "curated_directory",
+              "source_url": "https://www.swiggy.com/restaurants/belgaum/hindwadi/kiosk-kaffee-693310/dineout",
+              "last_verified_at": "2026-12-10T01:00:00+05:30",
+              "notes": "Amenities section lists 'Free wifi'."
+            }
+          ],
+          "last_verified_at": "2026-12-10T01:00:00+05:30"
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "cafe",
+        "coffee",
+        "beverages",
+        "wifi"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "swiggy_dineout_listing",
+      "sources": [
+        {
+          "source_name": "Swiggy Dineout — Kiosk Kaffee (Hindwadi)",
+          "source_type": "curated_directory",
+          "source_url": "https://www.swiggy.com/restaurants/belgaum/hindwadi/kiosk-kaffee-693310/dineout",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-CAFE-COFFEE-DAY-SADASHIVA",
+      "name": "Café Coffee Day (Sadashiva Nagar)",
+      "place_type": "cafe",
+      "discovery_categories": [
+        "Food & Cafés"
+      ],
+      "description": "Coffee and dessert cafe outlet in Sadashiva Nagar, Belagavi listed on Cafe Coffee Day's store locator and Swiggy Dineout with confirmed Free Wi-Fi and Parking amenities.",
+      "location": "Sadashiva Nagar, Belagavi, Karnataka",
+      "location_details": {
+        "address": null,
+        "locality": "Sadashiva Nagar",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590010"
+      },
+      "coordinates": {
+        "latitude": 15.884768,
+        "longitude": 74.518835,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Swiggy Dineout — Cafe Coffee Day (Sadashiva Nagar) (geo coordinates)",
+            "source_type": "curated_directory",
+            "source_url": "https://www.swiggy.com/restaurants/belgaum/sadashiva-nagar/cafe-coffee-day-358168/dineout",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Structured latitude/longitude from verified Swiggy Dineout listing."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "indoor_outdoor": "indoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "Daily: 08:00 AM - 11:59 PM",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Swiggy Dineout — Cafe Coffee Day (Sadashiva Nagar) (outletTiming)",
+            "source_type": "curated_directory",
+            "source_url": "https://www.swiggy.com/restaurants/belgaum/sadashiva-nagar/cafe-coffee-day-358168/dineout",
+            "last_verified_at": "2026-12-17T19:40:00+05:30",
+            "notes": "Published Swiggy Dineout outletTiming schedule: 08:00 AM - 11:59 PM daily."
+          }
+        ],
+        "last_verified_at": "2026-12-17T19:40:00+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "Menu-based coffee cafe with no fixed cover fee published.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": true,
+          "verification_status": "verified",
+          "sources": [
+            {
+              "source_name": "Swiggy Dineout — Cafe Coffee Day (Sadashiva Nagar)",
+              "source_type": "curated_directory",
+              "source_url": "https://www.swiggy.com/restaurants/belgaum/sadashiva-nagar/cafe-coffee-day-358168/dineout",
+              "last_verified_at": "2026-12-10T01:00:00+05:30",
+              "notes": "Amenities section lists 'Parking available'."
+            }
+          ],
+          "last_verified_at": "2026-12-10T01:00:00+05:30"
+        },
+        "wifi_available": {
+          "available": true,
+          "verification_status": "verified",
+          "sources": [
+            {
+              "source_name": "Swiggy Dineout — Cafe Coffee Day (Sadashiva Nagar)",
+              "source_type": "curated_directory",
+              "source_url": "https://www.swiggy.com/restaurants/belgaum/sadashiva-nagar/cafe-coffee-day-358168/dineout",
+              "last_verified_at": "2026-12-10T01:00:00+05:30",
+              "notes": "Amenities section lists 'Free wifi'."
+            }
+          ],
+          "last_verified_at": "2026-12-10T01:00:00+05:30"
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "cafe",
+        "coffee",
+        "desserts",
+        "wifi"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "ccd_store_locator_and_swiggy_dineout",
+      "sources": [
+        {
+          "source_name": "Cafe Coffee Day Official Store Locator — Belgaum",
+          "source_type": "official_website",
+          "source_url": "https://www.cafecoffeeday.com/store-locator/karnataka/belgaum",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        },
+        {
+          "source_name": "Swiggy Dineout — Cafe Coffee Day (Sadashiva Nagar)",
+          "source_type": "curated_directory",
+          "source_url": "https://www.swiggy.com/restaurants/belgaum/sadashiva-nagar/cafe-coffee-day-358168/dineout",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-MELANGE-THE-FERN",
+      "name": "Mélange — UK 27 The Fern Belagavi",
+      "place_type": "restaurant",
+      "discovery_categories": [
+        "Food & Cafés"
+      ],
+      "description": "Multi-cuisine dining restaurant at UK 27 The Fern, Subhash Nagar, Belagavi, published on the official Fern Hotels restaurant page.",
+      "location": "UK 27 The Fern, Belgaum-Panaji Highway, Subhash Nagar, Belagavi",
+      "location_details": {
+        "address": "UK 27 The Fern, Belgaum - Panaji Highway, Subhash Nagar",
+        "locality": "Subhash Nagar",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590001"
+      },
+      "coordinates": {
+        "latitude": 15.874369,
+        "longitude": 74.513733,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — UK 27 The Fern (Node 6853738203)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/node/6853738203",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Exact hotel building node housing Mélange restaurant."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "indoor_outdoor": "indoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "Restaurant dining pricing depends on a la carte or buffet selection.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "food",
+        "restaurant",
+        "dining",
+        "local_cuisine"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "fernhotels_official_and_osm",
+      "sources": [
+        {
+          "source_name": "Fern Hotels Official — Mélange at UK 27 The Fern Belagavi",
+          "source_type": "official_website",
+          "source_url": "https://www.fernhotels.com/city/uk27-the-fern-an-ecotel-hotel-belagavi/restaurant/melange",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-GAMEBREW-TILAKWADI",
+      "name": "GAMEBREW (Tilakwadi)",
+      "place_type": "multi_experience_venue",
+      "discovery_categories": [
+        "Adventure & Fun",
+        "Food & Cafés",
+        "Unique Experiences"
+      ],
+      "description": "Multi-experience gaming cafe in Tilakwadi, Belagavi offering RTX 5060 gaming PCs, private PS5 rooms, racing simulators, American pool tables, and a separate cafe beverage/snack menu.",
+      "location": "Second Floor, Khanapur Main Rd, above KFC, beside Axis Bank, Tilakwadi, Belagavi",
+      "location_details": {
+        "address": "Second Floor, Khanapur Main Rd, above KFC, beside Axis Bank, Mrutyunajay Nagar, Hindu Nagar, Tilakwadi",
+        "locality": "Tilakwadi",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590006"
+      },
+      "coordinates": null,
+      "indoor_outdoor": "indoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "Daily: 11:00 AM - 11:00 PM (as published on official website)",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "GAMEBREW Official Website",
+            "source_type": "official_website",
+            "source_url": "https://www.gamebrew.cafe/",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Coordinates excluded because website embed shows only a viewport bbox without an independently verified OSM building node."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "No standalone venue entry cover is published; gaming rigs are priced separately per hour and cafe items per menu.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "gaming",
+        "esports",
+        "sim_racing",
+        "pool",
+        "cafe",
+        "indoor_fun"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "gamebrew_official_website",
+      "sources": [
+        {
+          "source_name": "GAMEBREW Official Website",
+          "source_type": "official_website",
+          "source_url": "https://www.gamebrew.cafe/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": null
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    }
+  ],
+  "offerings": [
+    {
+      "id": "OFF-BGM-GAMEBREW-PC-GAMING",
+      "venue_id": "VEN-BGM-GAMEBREW-TILAKWADI",
+      "name": "PC Gaming Session (RTX 5060 Rigs)",
+      "offering_type": "pc_gaming",
+      "discovery_categories": [
+        "Adventure & Fun"
+      ],
+      "description": "Hourly PC gaming session on 14 high-performance gaming PCs equipped with RTX 5060 GPUs, mechanical keyboards, and 200Hz displays.",
+      "interest_tags": [
+        "pc_gaming",
+        "esports",
+        "indoor_games",
+        "gaming"
+      ],
+      "price_info": {
+        "pricing_unit": "per_hour",
+        "amount": "90.00",
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": "per_person",
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "verified",
+        "price_note": "Official website publishes Rs 90/hour per person/PC rig.",
+        "sources": [
+          {
+            "source_name": "GAMEBREW Official Website",
+            "source_type": "official_website",
+            "source_url": "https://www.gamebrew.cafe/",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Pricing and equipment details directly extracted from official web bundle."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "estimated_duration_minutes": 60,
+      "min_group_size": 1,
+      "max_group_size": 20,
+      "is_mandatory": false,
+      "availability": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "booking_source": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "gamebrew_official_website",
+      "sources": [
+        {
+          "source_name": "GAMEBREW Official Website",
+          "source_type": "official_website",
+          "source_url": "https://www.gamebrew.cafe/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": "Pricing and equipment details directly extracted from official web bundle."
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "OFF-BGM-GAMEBREW-PS5-ROOM",
+      "venue_id": "VEN-BGM-GAMEBREW-TILAKWADI",
+      "name": "PS5 Private Room Session",
+      "offering_type": "console_gaming",
+      "discovery_categories": [
+        "Adventure & Fun"
+      ],
+      "description": "Private PS5 console gaming room with 4K TV and sofa seating at GAMEBREW Tilakwadi; official website lists Rs 150/hour base room rate plus Rs 50 controller charge where applicable.",
+      "interest_tags": [
+        "ps5",
+        "console_gaming",
+        "group_gaming",
+        "gaming"
+      ],
+      "price_info": {
+        "pricing_unit": "per_hour",
+        "amount": "150.00",
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": "per_group",
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "verified",
+        "price_note": "Base room rate is Rs 150/hour per group; official website also lists an additional Rs 50 controller charge where applicable. Calculated base total does NOT include optional extra controller fees.",
+        "sources": [
+          {
+            "source_name": "GAMEBREW Official Website",
+            "source_type": "official_website",
+            "source_url": "https://www.gamebrew.cafe/",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Pricing and equipment details directly extracted from official web bundle."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "estimated_duration_minutes": 60,
+      "min_group_size": 1,
+      "max_group_size": 20,
+      "is_mandatory": false,
+      "availability": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "booking_source": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "gamebrew_official_website",
+      "sources": [
+        {
+          "source_name": "GAMEBREW Official Website",
+          "source_type": "official_website",
+          "source_url": "https://www.gamebrew.cafe/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": "Pricing and equipment details directly extracted from official web bundle."
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "OFF-BGM-GAMEBREW-SIM-RACING",
+      "venue_id": "VEN-BGM-GAMEBREW-TILAKWADI",
+      "name": "Sim Racing Session",
+      "offering_type": "sim_racing",
+      "discovery_categories": [
+        "Adventure & Fun",
+        "Unique Experiences"
+      ],
+      "description": "Simulator session on pro-grade racing rigs with force-feedback wheels, pedals, and curved displays at GAMEBREW Tilakwadi (Rs 200/hour or Rs 120/30min published).",
+      "interest_tags": [
+        "sim_racing",
+        "motorsport",
+        "gaming",
+        "unique_experience"
+      ],
+      "price_info": {
+        "pricing_unit": "per_hour",
+        "amount": "200.00",
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": "per_person",
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "verified",
+        "price_note": "Official website publishes Rs 200/hour per person (a 30-minute Rs 120 option is also published).",
+        "sources": [
+          {
+            "source_name": "GAMEBREW Official Website",
+            "source_type": "official_website",
+            "source_url": "https://www.gamebrew.cafe/",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Pricing and equipment details directly extracted from official web bundle."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "estimated_duration_minutes": 60,
+      "min_group_size": 1,
+      "max_group_size": 20,
+      "is_mandatory": false,
+      "availability": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "booking_source": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "gamebrew_official_website",
+      "sources": [
+        {
+          "source_name": "GAMEBREW Official Website",
+          "source_type": "official_website",
+          "source_url": "https://www.gamebrew.cafe/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": "Pricing and equipment details directly extracted from official web bundle."
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    },
+    {
+      "id": "OFF-BGM-GAMEBREW-POOL-TABLE",
+      "venue_id": "VEN-BGM-GAMEBREW-TILAKWADI",
+      "name": "American Pool Table Session",
+      "offering_type": "billiards_pool",
+      "discovery_categories": [
+        "Adventure & Fun"
+      ],
+      "description": "American 8-ball pool table session at GAMEBREW Tilakwadi (Rs 200/hour or Rs 120/30min published).",
+      "interest_tags": [
+        "pool",
+        "billiards",
+        "indoor_games",
+        "group_hangout"
+      ],
+      "price_info": {
+        "pricing_unit": "per_hour",
+        "amount": "200.00",
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": "per_group",
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "verified",
+        "price_note": "Official website publishes Rs 200/hour per group (a 30-minute Rs 120 option is also published).",
+        "sources": [
+          {
+            "source_name": "GAMEBREW Official Website",
+            "source_type": "official_website",
+            "source_url": "https://www.gamebrew.cafe/",
+            "last_verified_at": "2026-12-10T01:00:00+05:30",
+            "notes": "Pricing and equipment details directly extracted from official web bundle."
+          }
+        ],
+        "last_verified_at": "2026-12-10T01:00:00+05:30"
+      },
+      "estimated_duration_minutes": 60,
+      "min_group_size": 1,
+      "max_group_size": 20,
+      "is_mandatory": false,
+      "availability": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "booking_source": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "gamebrew_official_website",
+      "sources": [
+        {
+          "source_name": "GAMEBREW Official Website",
+          "source_type": "official_website",
+          "source_url": "https://www.gamebrew.cafe/",
+          "last_verified_at": "2026-12-10T01:00:00+05:30",
+          "notes": "Pricing and equipment details directly extracted from official web bundle."
+        }
+      ],
+      "last_verified_at": "2026-12-10T01:00:00+05:30"
+    }
+  ]
+}
