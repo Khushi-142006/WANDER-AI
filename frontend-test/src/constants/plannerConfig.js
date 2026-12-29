@@ -1,5 +1,30 @@
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1"]);
+
+/**
+ * Session cookies are host-only and SameSite=Lax. `localhost` and `127.0.0.1`
+ * are different sites, so a page on one will not send a cookie set by the other.
+ * When both sides are loopback, use the page hostname and keep the API port.
+ */
+export function alignLoopbackApiBase(configuredBase, pageHostname) {
+  const raw = (configuredBase || "http://localhost:8000").trim().replace(/\/$/, "");
+  if (!pageHostname || !LOOPBACK_HOSTS.has(pageHostname)) return raw;
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    return raw;
+  }
+  if (!LOOPBACK_HOSTS.has(url.hostname) || url.hostname === pageHostname) {
+    return raw;
+  }
+  url.hostname = pageHostname;
+  return url.toString().replace(/\/$/, "");
+}
+
+export const API_BASE_URL = alignLoopbackApiBase(
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000",
+  typeof window !== "undefined" ? window.location.hostname : ""
+);
 
 export const DISCOVERY_CATEGORIES = [
   "Nature & Tourist Places",
@@ -28,11 +53,19 @@ export const VISUAL_INTEREST_OPTIONS = [
   },
   {
     id: "heritage",
-    label: "History & Heritage",
-    subtitle: "Forts & temples",
+    label: "Historical Places",
+    subtitle: "Forts, palaces & monuments",
     category: "Nature & Tourist Places",
-    interestTags: ["heritage", "fort", "temple"],
-    image: "/images/venues/belagavi-fort.jpg",
+    interestTags: ["heritage", "fort", "history"],
+    image: "/images/venues/rajhansgad-fort.jpg",
+  },
+  {
+    id: "temples",
+    label: "Temples & Religious Places",
+    subtitle: "Temples, shrines & sacred places",
+    category: "Nature & Tourist Places",
+    interestTags: ["temple", "pilgrimage"],
+    image: "/images/venues/kamala-basadi.jpg",
   },
   {
     id: "adventure",
@@ -52,6 +85,27 @@ export const VISUAL_INTEREST_OPTIONS = [
   },
 ];
 
+// Multi-select interest & activity pills for the "What Can I Do Right Now?" planner modal
+export const PLANNER_INTEREST_PILLS = [
+  { id: "nature", label: "Nature", category: "Nature & Tourist Places", tags: ["nature", "scenic"] },
+  { id: "waterfalls", label: "Waterfalls", category: "Nature & Tourist Places", tags: ["waterfall"] },
+  { id: "history", label: "History", category: "Nature & Tourist Places", tags: ["heritage", "history", "fort"] },
+  { id: "adventure", label: "Adventure", category: "Adventure & Fun", tags: ["trekking", "sim_racing", "gaming"] },
+  { id: "food", label: "Food & Cafés", category: "Food & Cafés", tags: ["food", "cafe", "coffee"] },
+  { id: "temples", label: "Temples & Religious Places", category: "Nature & Tourist Places", tags: ["temple", "pilgrimage"] },
+  { id: "photography", label: "Photography", category: "Nature & Tourist Places", tags: ["scenic", "viewpoint", "hilltop"] },
+  { id: "shopping", label: "Shopping", category: null, tags: ["shopping"] },
+  { id: "unique", label: "Unique Experiences", category: "Unique Experiences", tags: ["gaming", "esports", "indoor_fun"] },
+];
+
+export const PLANNER_DURATION_PRESETS = [
+  { minutes: "60", label: "1 hour" },
+  { minutes: "120", label: "2 hours" },
+  { minutes: "180", label: "3 hours" },
+  { minutes: "240", label: "4 hours" },
+  { minutes: "480", label: "Full day" },
+];
+
 // Featured Belagavi Hero Atlas destinations mapped strictly to verified dataset IDs
 export const FEATURED_DESTINATIONS = [
   {
@@ -69,17 +123,17 @@ export const FEATURED_DESTINATIONS = [
     size: "main",
   },
   {
-    id: "belagavi-fort",
-    venueId: "VEN-BGM-BELAGAVI-FORT",
-    title: "Belagavi Fort",
-    subtitle: "Historic stone ramparts",
-    tag: "Belagavi City",
-    image: "/images/venues/belagavi-fort.jpg",
-    alt: "Historic stone gateway of Belagavi Fort",
+    id: "rajhansgad-fort",
+    venueId: "VEN-BGM-RAJHANSGAD-FORT",
+    title: "Rajhansgad Fort",
+    subtitle: "Hilltop stone ramparts",
+    tag: "Yellur · Belagavi",
+    image: "/images/venues/rajhansgad-fort.jpg",
+    alt: "Hilltop stone bastion and entrance of Rajhansgad Yellur Fort near Belagavi",
     visualInterestId: "heritage",
     category: "Nature & Tourist Places",
     interestsText: "fort",
-    minDistanceKm: 15,
+    minDistanceKm: 25,
     size: "small",
   },
   {
@@ -129,18 +183,18 @@ export const STORY_DESTINATIONS = [
     minDistanceKm: 65,
   },
   {
-    id: "story-yellamma",
-    venueId: "VEN-BGM-YELLAMMA-TEMPLE",
-    kicker: "Hilltop Precinct · Saundatti",
-    title: "Saundatti Yellamma Temple",
+    id: "story-rajhansgad",
+    venueId: "VEN-BGM-RAJHANSGAD-FORT",
+    kicker: "Hilltop Bastion · Belagavi Taluk",
+    title: "Rajhansgad Yellur Fort",
     summary:
-      "Historic hilltop shrine on Siddhachal Parvat overlooking the Malaprabha basin.",
-    image: "/images/venues/yellamma-temple.jpg",
-    alt: "Shri Yellamma Devi Temple complex at Saundatti hill",
+      "Basalt hilltop fortification overlooking the southern plains near Yellur.",
+    image: "/images/venues/rajhansgad-fort.jpg",
+    alt: "Hilltop stone bastion of Rajhansgad Yellur Fort",
     visualInterestId: "heritage",
     category: "Nature & Tourist Places",
-    interestsText: "temple, heritage",
-    minDistanceKm: 95,
+    interestsText: "fort, heritage",
+    minDistanceKm: 25,
   },
 ];
 
@@ -256,7 +310,7 @@ export const SCORE_DIMENSION_META = {
   facilities: { label: "Facilities", max: 5 },
 };
 
-// Verified local Wikimedia Commons photographs for Belagavi landmarks
+// Verified local Wikimedia Commons photographs for real Belagavi destinations (zero people, no illustrations)
 export const VENUE_MEDIA_MAP = {
   "VEN-BGM-GOKAK-FALLS": {
     src: "/images/venues/gokak-falls.jpg",
@@ -268,10 +322,10 @@ export const VENUE_MEDIA_MAP = {
     alt: "Godachinmalki two-tier waterfall on the Markandeya River",
     caption: "Godachinmalki Falls · Wikimedia Commons",
   },
-  "VEN-BGM-BELAGAVI-FORT": {
-    src: "/images/venues/belagavi-fort.jpg",
-    alt: "Historic Belagavi Fort stone gate and ramparts",
-    caption: "Belagavi Fort · Wikimedia Commons",
+  "VEN-BGM-MH-AMBOLI-FALLS": {
+    src: "/images/venues/amboli-falls.jpg",
+    alt: "Amboli Main Waterfall rushing over mossy Sahyadri boulders in Maharashtra",
+    caption: "Amboli Main Waterfall · Wikimedia Commons (File:Amboli_waterfall_(2).jpg)",
   },
   "VEN-BGM-KAMALA-BASADI": {
     src: "/images/venues/kamala-basadi.jpg",
@@ -283,30 +337,142 @@ export const VENUE_MEDIA_MAP = {
     alt: "Kittur Fort and Palace stone entrance in Belagavi district",
     caption: "Kittur Fort · Wikimedia Commons",
   },
-  "VEN-BGM-YELLAMMA-TEMPLE": {
-    src: "/images/venues/yellamma-temple.jpg",
-    alt: "Shri Yellamma Devi Temple complex at Saundatti hill",
-    caption: "Saundatti Yellamma Temple · Wikimedia Commons",
+  "VEN-BGM-RAJHANSGAD-FORT": {
+    src: "/images/venues/rajhansgad-fort.jpg",
+    alt: "Hilltop stone bastion and entrance of Rajhansgad Yellur Fort near Belagavi",
+    caption: "Rajhansgad Yellur Fort · Wikimedia Commons (File:Rajhansgad_belgaum.jpg)",
+  },
+  "VEN-BGM-NAVILUTIRTHA-DAM": {
+    src: "/images/venues/navilutirtha-dam.jpg",
+    alt: "Panoramic view of Navilutirtha Renuka Sagara Dam across the Malaprabha River",
+    caption: "Navilutirtha Dam · Wikimedia Commons (File:Panoramic_view_of_Navilu_theertha_dam.jpg)",
+  },
+  // Illustrative realistic landscape photography (people-free Wikimedia Commons Western Ghats / Karnataka / Maharashtra photos)
+  "VEN-BGM-CHIKHALE-FALLS": {
+    src: "/images/venues/chikhale-falls.jpg",
+    alt: "Illustrative Western Ghats mossy forest waterfall over dark rock ledges for Chikhale Waterfall",
+    caption: "Illustrative scenic photo · Sahyadri forest cascade (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-SHIMBOLA-FALLS": {
+    src: "/images/venues/shimbola-falls.jpg",
+    alt: "Illustrative Sahyadri misty mountain escarpment waterfalls for Shimbola Waterfalls",
+    caption: "Illustrative scenic photo · Sahyadri cliffside cascades (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-KALASA-FALLS": {
+    src: "/images/venues/kalasa-falls.jpg",
+    alt: "Illustrative wooded Western Ghats gorge waterfall for Delta Kalasa Waterfalls",
+    caption: "Illustrative scenic photo · Western Ghats forest cascade (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-VAJRAPOHA-FALLS": {
+    src: "/images/venues/vajrapoha-falls.jpg",
+    alt: "Illustrative sheer layered basalt cliff waterfall in wooded gorge for Vajrapoha Falls",
+    caption: "Illustrative scenic photo · Western Ghats basalt canyon drop (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-SADAGUNDI-FALLS": {
+    src: "/images/venues/sadagundi-falls.jpg",
+    alt: "Illustrative rock canyon waterfall plunging into an emerald forest pool for Sādagundi Waterfalls",
+    caption: "Illustrative scenic photo · Sahyadri canyon plunge pool (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-CHIGULE-FALLS": {
+    src: "/images/venues/chigule-falls.jpg",
+    alt: "Illustrative secluded Western Ghats green valley waterfall for Chigule Waterfall",
+    caption: "Illustrative scenic photo · Chandgad–Chorla ghat valley cascade (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-BETNE-FALLS": {
+    src: "/images/venues/betne-falls.jpg",
+    alt: "Illustrative mossy forest rock cascade and clear stream pool for Betne Waterfalls",
+    caption: "Illustrative scenic photo · Surla border forest stream (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-AMATE-FALLS": {
+    src: "/images/venues/amate-falls.jpg",
+    alt: "Illustrative forest woodland waterfall over dark boulders for Amate Waterfalls",
+    caption: "Illustrative scenic photo · Woodland granite cascade (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-MH-KITWAD-FALLS": {
+    src: "/images/venues/kitwad-falls.jpg",
+    alt: "Illustrative stepped rocky woodland waterfall in green hills for Kitwad Waterfalls",
+    caption: "Illustrative scenic photo · Stepped forest cascade (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-MH-SUNDI-FALLS": {
+    src: "/images/venues/sundi-falls.jpg",
+    alt: "Illustrative slender Sahyadri monsoon cliff waterfall down green slopes for Sundi Waterfalls",
+    caption: "Illustrative scenic photo · Sahyadri slope cascade (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-MH-TILARI-FALLS": {
+    src: "/images/venues/tilari-falls.jpg",
+    alt: "Illustrative two-tier Sahyadri escarpment cliff waterfall for Tilari Waterfalls",
+    caption: "Illustrative scenic photo · Two-tier Sahyadri escarpment falls (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-SOGAL-FALLS": {
+    src: "/images/venues/sogal-falls.jpg",
+    alt: "Illustrative sunlit stepped rock waterfall in woodland gorge for Sogal Falls",
+    caption: "Illustrative scenic photo · Karnataka woodland rock cascade (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  "VEN-BGM-VARAVI-FALLS": {
+    src: "/images/venues/varavi-falls.jpg",
+    alt: "Illustrative multi-step green hillside waterfall for Varavi Siddheshwara Falls",
+    caption: "Illustrative scenic photo · Sahyadri hillside cascade (Wikimedia Commons)",
+    isIllustrative: true,
   },
 };
 
 const INDIA_PHOTO_MATCHERS = [
-  { keywords: ["hampi", "virupaksha"], src: "/images/india/hampi.jpg", alt: "Group of Monuments at Hampi, Karnataka" },
-  { keywords: ["gol-gumbaz", "gol gumbaz", "vijayapura", "bijapur"], src: "/images/india/gol-gumbaz.jpg", alt: "Gol Gumbaz in Vijayapura, Karnataka" },
-  { keywords: ["jog falls"], src: "/images/india/jog-falls.jpg", alt: "Jog Falls in Karnataka" },
-  { keywords: ["mysore", "mysuru", "somnathpur", "keshav temple"], src: "/images/india/mysore-palace.jpg", alt: "Mysore Palace in Karnataka" },
-  { keywords: ["badami", "pattadakal", "aihole"], src: "/images/india/badami-caves.jpg", alt: "Badami Cave Temples in Karnataka" },
-  { keywords: ["bengaluru", "bangalore", "vidhana", "tipu sultan palace"], src: "/images/india/bengaluru.jpg", alt: "Bengaluru heritage landmark in Karnataka" },
-  { keywords: ["amber fort", "amer fort"], src: "/images/india/amber-fort.jpg", alt: "Amber Fort in Jaipur, Rajasthan" },
-  { keywords: ["hawa mahal"], src: "/images/india/hawa-mahal.jpg", alt: "Hawa Mahal in Jaipur, Rajasthan" },
-  { keywords: ["jantar mantar", "pink city", "जंतर मंतर", "गुलाबी नगरी"], src: "/images/india/jantar-mantar-jaipur.jpg", alt: "Jantar Mantar and Pink City heritage in Jaipur" },
-  { keywords: ["taj mahal"], src: "/images/india/taj-mahal.jpg", alt: "Taj Mahal in Agra, India" },
-  { keywords: ["agra fort"], src: "/images/india/agra-fort.jpg", alt: "Agra Fort in Agra, India" },
-  { keywords: ["red fort", "lal qila"], src: "/images/india/red-fort.jpg", alt: "Red Fort in New Delhi, India" },
-  { keywords: ["qutub", "qutb"], src: "/images/india/qutub-minar.jpg", alt: "Qutub Minar in New Delhi, India" },
-  { keywords: ["gateway of india", "mumbai"], src: "/images/india/gateway-of-india.jpg", alt: "Gateway of India in Mumbai" },
-  { keywords: ["varanasi", "ghat"], src: "/images/india/varanasi.jpg", alt: "Dashashwamedh Ghat in Varanasi" },
-  { keywords: ["konark", "sun temple"], src: "/images/india/konark.jpg", alt: "Konark Sun Temple in Odisha" },
+  {
+    keywords: ["mandoli view point", "mandoli viewpoint"],
+    src: "/images/venues/mandoli-viewpoint.jpg",
+    alt: "Illustrative lush Sahyadri mountain ridge and forested valley viewpoint for Mandoli View Point",
+    caption: "Illustrative scenic photo · Western Ghats ridge valley (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  {
+    keywords: ["sunset point"],
+    src: "/images/venues/sunset-point.jpg",
+    alt: "Illustrative golden sunset glowing over misty Karnataka hilltops and trees for Sunset Point",
+    caption: "Illustrative scenic photo · Karnataka hilltop sunset (Wikimedia Commons)",
+    isIllustrative: true,
+  },
+  {
+    keywords: ["group of monuments at hampi", "group of monuments, hampi", "virupaksha temple", "vittala temple", "hazara rama temple", "lotus mahal hampi"],
+    src: "/images/india/hampi.jpg",
+    alt: "Group of Monuments at Hampi, Karnataka",
+  },
+  {
+    keywords: ["gol-gumbaz", "gol gumbaz", "golgumbaz"],
+    src: "/images/india/gol-gumbaz.jpg",
+    alt: "Gol Gumbaz in Vijayapura, Karnataka",
+  },
+  {
+    keywords: ["jog falls", "gersoppa falls"],
+    src: "/images/india/jog-falls.jpg",
+    alt: "Jog Falls in Karnataka",
+  },
+  {
+    keywords: ["badami cave", "badami caves", "vaishnava cave, badami", "jaina & vaishnava cave", "pattadakal", "aihole"],
+    src: "/images/india/badami-caves.jpg",
+    alt: "Badami Cave Temples in Karnataka",
+  },
+  {
+    keywords: ["amber fort", "amer fort", "amber palace"],
+    src: "/images/india/amber-fort.jpg",
+    alt: "Amber Fort in Jaipur, Rajasthan",
+  },
+  {
+    keywords: ["qutub minar", "qutb minar", "qutub complex"],
+    src: "/images/india/qutub-minar.jpg",
+    alt: "Qutub Minar in New Delhi, India",
+  },
 ];
 
 export function resolveVenueMedia(venue) {
@@ -314,12 +480,18 @@ export function resolveVenueMedia(venue) {
   if (VENUE_MEDIA_MAP[venue.id]) {
     return VENUE_MEDIA_MAP[venue.id];
   }
-  const haystack = `${venue.name || ""} ${venue.location || ""}`.toLowerCase();
+  // Never match city/locality strings alone — match only specific landmark names
+  const nameOnly = (venue.name || "").toLowerCase().trim();
   const match = INDIA_PHOTO_MATCHERS.find((item) =>
-    item.keywords.some((kw) => haystack.includes(kw))
+    item.keywords.some((kw) => nameOnly.includes(kw))
   );
   if (match) {
-    return { src: match.src, alt: match.alt, caption: `${venue.name} · Wikimedia Commons` };
+    return {
+      src: match.src,
+      alt: match.alt,
+      caption: match.caption || `${venue.name} · Wikimedia Commons`,
+      ...(match.isIllustrative ? { isIllustrative: true } : {}),
+    };
   }
   return null;
 }
@@ -345,7 +517,7 @@ export function getLocationHeroShowcase(locationText) {
 
   if (loc.includes("jaipur")) {
     return {
-      floatTag: "Pink City · Jaipur, Rajasthan",
+      floatTag: "Amber Hilltop · Jaipur, Rajasthan",
       stampTitle: "JAIPUR",
       stampSub: "Rajasthan",
       lead: {
@@ -359,92 +531,56 @@ export function getLocationHeroShowcase(locationText) {
         interestsText: "fort, heritage",
       },
       arch: {
-        title: "Hawa Mahal",
-        subtitle: "Palace of Winds · 953 jharokhas",
-        image: "/images/india/hawa-mahal.jpg",
-        alt: "East facade of Hawa Mahal in Jaipur",
-        locationOverride: "Jaipur",
+        title: "Qutub Minar",
+        subtitle: "73m UNESCO victory tower · Delhi circuit",
+        image: "/images/india/qutub-minar.jpg",
+        alt: "Qutub Minar in New Delhi",
+        locationOverride: "New Delhi",
         category: "Nature & Tourist Places",
-        interestsText: "heritage, palace",
+        interestsText: "heritage",
       },
       medallion: {
-        title: "Jantar Mantar",
-        subtitle: "UNESCO astronomical observatory",
-        image: "/images/india/jantar-mantar-jaipur.jpg",
-        alt: "Jantar Mantar sundial instruments in Jaipur",
-        locationOverride: "Jaipur",
+        title: "Gol-Gumbaz",
+        subtitle: "Karnataka architecture",
+        image: "/images/india/gol-gumbaz.jpg",
+        alt: "Gol Gumbaz in Vijayapura",
+        locationOverride: "Vijayapura",
         category: "Nature & Tourist Places",
         interestsText: "heritage",
       },
     };
   }
 
-  if (loc.includes("agra")) {
+  if (loc.includes("delhi") || loc.includes("agra")) {
     return {
-      floatTag: "Yamuna Bank · Agra, Uttar Pradesh",
-      stampTitle: "AGRA",
-      stampSub: "UNESCO",
-      lead: {
-        title: "Taj Mahal",
-        subtitle: "Ivory-white marble mausoleum",
-        tag: "Agra Landmark",
-        image: "/images/india/taj-mahal.jpg",
-        alt: "Taj Mahal in Agra",
-        locationOverride: "Agra",
-        category: "Nature & Tourist Places",
-        interestsText: "heritage, monument",
-      },
-      arch: {
-        title: "Agra Fort",
-        subtitle: "16th-century red sandstone fort",
-        image: "/images/india/agra-fort.jpg",
-        alt: "Agra Fort ramparts in Agra",
-        locationOverride: "Agra",
-        category: "Nature & Tourist Places",
-        interestsText: "fort, heritage",
-      },
-      medallion: {
-        title: "Amber Fort",
-        subtitle: "Rajasthan heritage circuit",
-        image: "/images/india/amber-fort.jpg",
-        alt: "Amber Fort in Jaipur",
-        locationOverride: "Jaipur",
-        category: "Nature & Tourist Places",
-        interestsText: "fort, heritage",
-      },
-    };
-  }
-
-  if (loc.includes("delhi")) {
-    return {
-      floatTag: "Historic Capital · New Delhi",
-      stampTitle: "DELHI",
+      floatTag: "Historic Circuit · North India",
+      stampTitle: loc.includes("agra") ? "AGRA" : "DELHI",
       stampSub: "Heritage",
       lead: {
-        title: "Red Fort",
-        subtitle: "17th-century Mughal walled complex",
-        tag: "Old Delhi",
-        image: "/images/india/red-fort.jpg",
-        alt: "Red Fort in Delhi",
-        locationOverride: "New Delhi",
-        category: "Nature & Tourist Places",
-        interestsText: "fort, heritage",
-      },
-      arch: {
         title: "Qutub Minar",
         subtitle: "73m UNESCO victory tower",
+        tag: "New Delhi",
         image: "/images/india/qutub-minar.jpg",
         alt: "Qutub Minar in Delhi",
         locationOverride: "New Delhi",
         category: "Nature & Tourist Places",
         interestsText: "heritage",
       },
+      arch: {
+        title: "Amber Fort",
+        subtitle: "16th-century Rajput fort",
+        image: "/images/india/amber-fort.jpg",
+        alt: "Amber Fort in Jaipur",
+        locationOverride: "Jaipur",
+        category: "Nature & Tourist Places",
+        interestsText: "fort, heritage",
+      },
       medallion: {
-        title: "Taj Mahal",
-        subtitle: "Golden Triangle · Agra",
-        image: "/images/india/taj-mahal.jpg",
-        alt: "Taj Mahal in Agra",
-        locationOverride: "Agra",
+        title: "Hampi",
+        subtitle: "UNESCO stone architecture",
+        image: "/images/india/hampi.jpg",
+        alt: "Hampi monuments",
+        locationOverride: "Hampi",
         category: "Nature & Tourist Places",
         interestsText: "heritage",
       },
@@ -491,30 +627,18 @@ export function getLocationHeroShowcase(locationText) {
     };
   }
 
-  // Default All-India showcase for any other Indian city (Mumbai, Varanasi, Udaipur, etc.)
+  // Default All-India showcase
   const cityTitle = locationText.trim();
   return {
     floatTag: `All-India Atlas · ${cityTitle}`,
     stampTitle: "INDIA",
     stampSub: "Atlas",
     lead: {
-      title: loc.includes("mumbai")
-        ? "Gateway of India"
-        : loc.includes("varanasi")
-        ? "Varanasi Ghats"
-        : loc.includes("konark")
-        ? "Konark Sun Temple"
-        : "Taj Mahal, India",
+      title: `${cityTitle} Highlights`,
       subtitle: `Explore attractions & crowd map for ${cityTitle}`,
       tag: cityTitle,
-      image: loc.includes("mumbai")
-        ? "/images/india/gateway-of-india.jpg"
-        : loc.includes("varanasi")
-        ? "/images/india/varanasi.jpg"
-        : loc.includes("konark")
-        ? "/images/india/konark.jpg"
-        : "/images/india/taj-mahal.jpg",
-      alt: `Famous Indian landmark for ${cityTitle}`,
+      image: "/images/india/qutub-minar.jpg",
+      alt: `Architectural landmark view for ${cityTitle}`,
       locationOverride: cityTitle,
       category: "Nature & Tourist Places",
       interestsText: "",
@@ -594,15 +718,15 @@ export function getLocationStoryArchive(locationText) {
           interestsText: "heritage, palace",
         },
         {
-          id: "story-ka-bengaluru",
-          kicker: "Civic Landmark · Bengaluru",
-          title: "Bengaluru Heritage & Parks",
-          summary: "Explore Tipu Sultan Palace, Cubbon Park, and city cafés.",
-          image: "/images/india/bengaluru.jpg",
-          alt: "Vidhana Soudha in Bengaluru, Karnataka",
-          locationOverride: "Bengaluru",
+          id: "story-ka-jog",
+          kicker: "Western Ghats · Shivamogga",
+          title: "Jog Falls",
+          summary: "Sharavathi River plunge cascade inside lush forested cliffs.",
+          image: "/images/india/jog-falls.jpg",
+          alt: "Jog Falls in Karnataka",
+          locationOverride: "Karnataka",
           category: "Nature & Tourist Places",
-          interestsText: "",
+          interestsText: "waterfall, nature",
         },
       ],
     };
@@ -612,7 +736,7 @@ export function getLocationStoryArchive(locationText) {
     return {
       archiveKicker: "FIELD NOTES · JAIPUR ARCHIVE",
       archiveAside:
-        "Curated across Rajput hill forts, sandstone palaces, and UNESCO astronomical landmarks across Jaipur.",
+        "Curated across Rajput hill forts and heritage architecture in Jaipur.",
       middleLinkLabel: "Explore place & crowd →",
       stories: [
         {
@@ -628,113 +752,24 @@ export function getLocationStoryArchive(locationText) {
           interestsText: "fort, heritage",
         },
         {
-          id: "story-jpr-hawa",
-          kicker: "Pink City Facade · Jaipur",
-          title: "Hawa Mahal",
-          summary:
-            "Five-storey honeycombed sandstone palace designed for cool summer breezes in old Jaipur.",
-          image: "/images/india/hawa-mahal.jpg",
-          alt: "Hawa Mahal facade in Jaipur",
-          locationOverride: "Jaipur",
+          id: "story-jpr-gol",
+          kicker: "Historic Architecture · Karnataka",
+          title: "Gol Gumbaz",
+          summary: "Explore monumental Adil Shahi stone architecture.",
+          image: "/images/india/gol-gumbaz.jpg",
+          alt: "Gol Gumbaz in Vijayapura",
+          locationOverride: "Vijayapura",
           category: "Nature & Tourist Places",
           interestsText: "heritage",
         },
         {
-          id: "story-jpr-jantar",
-          kicker: "UNESCO Observatory · Jaipur",
-          title: "Jantar Mantar",
-          summary: "18th-century monumental stone astronomical instruments.",
-          image: "/images/india/jantar-mantar-jaipur.jpg",
-          alt: "Jantar Mantar in Jaipur",
-          locationOverride: "Jaipur",
-          category: "Nature & Tourist Places",
-          interestsText: "heritage",
-        },
-      ],
-    };
-  }
-
-  if (loc.includes("agra")) {
-    return {
-      archiveKicker: "FIELD NOTES · AGRA ARCHIVE",
-      archiveAside:
-        "Curated across Mughal marble monuments, riverfront gardens, and sandstone fortresses in Agra.",
-      middleLinkLabel: "Explore place & crowd →",
-      stories: [
-        {
-          id: "story-agra-taj",
-          kicker: "UNESCO Landmark · Agra",
-          title: "Taj Mahal",
-          summary: "Ivory-white marble mausoleum on the southern bank of the Yamuna River.",
-          image: "/images/india/taj-mahal.jpg",
-          alt: "Taj Mahal in Agra",
-          locationOverride: "Agra",
-          category: "Nature & Tourist Places",
-          interestsText: "heritage",
-        },
-        {
-          id: "story-agra-fort",
-          kicker: "Red Sandstone Citadel · Agra",
-          title: "Agra Fort",
-          summary: "Imperial Mughal fortress with palaces, audience halls, and river views.",
-          image: "/images/india/agra-fort.jpg",
-          alt: "Agra Fort in Agra",
-          locationOverride: "Agra",
-          category: "Nature & Tourist Places",
-          interestsText: "fort, heritage",
-        },
-        {
-          id: "story-agra-delhi",
-          kicker: "Capital Circuit · Delhi",
-          title: "Red Fort, Delhi",
-          summary: "Continue along the Golden Triangle heritage route.",
-          image: "/images/india/red-fort.jpg",
-          alt: "Red Fort in Delhi",
-          locationOverride: "New Delhi",
-          category: "Nature & Tourist Places",
-          interestsText: "fort",
-        },
-      ],
-    };
-  }
-
-  if (loc.includes("delhi")) {
-    return {
-      archiveKicker: "FIELD NOTES · DELHI ARCHIVE",
-      archiveAside:
-        "Curated across Mughal citadels, medieval stone towers, gardens, and cultural museums in New Delhi.",
-      middleLinkLabel: "Explore place & crowd →",
-      stories: [
-        {
-          id: "story-del-red",
-          kicker: "Old Delhi · UNESCO",
-          title: "Red Fort",
-          summary: "17th-century red sandstone fort complex built by Shah Jahan.",
-          image: "/images/india/red-fort.jpg",
-          alt: "Red Fort in New Delhi",
-          locationOverride: "New Delhi",
-          category: "Nature & Tourist Places",
-          interestsText: "fort, heritage",
-        },
-        {
-          id: "story-del-qutub",
-          kicker: "Mehrauli · UNESCO",
+          id: "story-jpr-qutub",
+          kicker: "UNESCO Complex · Delhi",
           title: "Qutub Minar",
-          summary: "73-metre fluted sandstone victory tower and surrounding historic complex.",
+          summary: "73-metre fluted sandstone tower in Mehrauli.",
           image: "/images/india/qutub-minar.jpg",
           alt: "Qutub Minar in New Delhi",
           locationOverride: "New Delhi",
-          category: "Nature & Tourist Places",
-          interestsText: "heritage",
-        },
-        {
-          id: "story-del-agra",
-          kicker: "Yamuna Corridor · Agra",
-          title: "Taj Mahal",
-          summary: "Explore India's flagship heritage circuit.",
-          image: "/images/india/taj-mahal.jpg",
-          alt: "Taj Mahal in Agra",
-          locationOverride: "Agra",
           category: "Nature & Tourist Places",
           interestsText: "heritage",
         },
@@ -743,35 +778,21 @@ export function getLocationStoryArchive(locationText) {
   }
 
   const cityTitle = locationText.trim();
-  const leadImage = loc.includes("mumbai")
-    ? "/images/india/gateway-of-india.jpg"
-    : loc.includes("varanasi")
-    ? "/images/india/varanasi.jpg"
-    : loc.includes("konark")
-    ? "/images/india/konark.jpg"
-    : "/images/india/taj-mahal.jpg";
-
   return {
     archiveKicker: `FIELD NOTES · ${cityTitle.toUpperCase()} & INDIA ARCHIVE`,
     archiveAside: `Curated landmarks, nature spots, and crowd intelligence across ${cityTitle} and India.`,
     middleLinkLabel: "Explore place & crowd →",
     stories: [
       {
-        id: "story-in-lead",
-        kicker: `Featured Destination · ${cityTitle}`,
-        title: loc.includes("mumbai")
-          ? "Gateway of India & Waterfront"
-          : loc.includes("varanasi")
-          ? "Varanasi Riverfront Ghats"
-          : loc.includes("konark")
-          ? "Konark Sun Temple"
-          : `${cityTitle} Highlights`,
-        summary: `Discover tourist attractions, dining spots, and crowd heatmaps around ${cityTitle}.`,
-        image: leadImage,
-        alt: `Landmark view for ${cityTitle}`,
-        locationOverride: cityTitle,
+        id: "story-in-qutub",
+        kicker: "Historic Complex · New Delhi",
+        title: "Qutub Minar",
+        summary: "73-metre fluted sandstone victory tower and surrounding historic complex.",
+        image: "/images/india/qutub-minar.jpg",
+        alt: "Qutub Minar in New Delhi",
+        locationOverride: "New Delhi",
         category: "Nature & Tourist Places",
-        interestsText: "",
+        interestsText: "heritage",
       },
       {
         id: "story-in-hampi",

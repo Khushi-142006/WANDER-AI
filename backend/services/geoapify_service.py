@@ -22,14 +22,18 @@ logger = logging.getLogger(__name__)
 
 GEOAPIFY_GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 GEOAPIFY_PLACES_URL = "https://api.geoapify.com/v2/places"
+NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search"
+OVERPASS_API_URL = "https://overpass-api.de/api/interpreter"
 TOURIST_CATEGORIES = "tourism.sights,tourism.attraction,heritage,entertainment.museum"
 CATEGORY_FILTER_MAP = {
-    "all": "tourism.sights,tourism.attraction,heritage,entertainment.museum",
+    "all": "tourism.sights,tourism.attraction,heritage,entertainment.museum,religion.place_of_worship",
     "nature": "natural,natural.water,natural.forest,natural.mountain,leisure.park,tourism.sights",
     "food": "catering.cafe,catering.restaurant,catering.fast_food",
     "adventure": "sport,entertainment.activity_park,entertainment.theme_park,tourism.attraction",
     "unique": "entertainment.museum,entertainment.culture,entertainment.planetarium,tourism.attraction",
-    "heritage": "heritage,tourism.sights,religion.place_of_worship",
+    "temples": "religion.place_of_worship",
+    "historical": "heritage,tourism.sights,entertainment.museum",
+    "heritage": "heritage,tourism.sights,entertainment.museum",
 }
 DEFAULT_CACHE_PATH = (
     Path(__file__).resolve().parents[1] / "data" / "geoapify_cache.json"
@@ -78,6 +82,7 @@ class GeoapifyService:
         cache_path: Path = DEFAULT_CACHE_PATH,
         timeout_seconds: float = 12.0,
         transport: Optional[httpx.BaseTransport] = None,
+        allow_osm_fallback: bool = False,
     ) -> None:
         self.api_key = (
             api_key if api_key is not None else (get_clean_env("GEOAPIFY_API_KEY") or "")
@@ -85,13 +90,154 @@ class GeoapifyService:
         self.cache_path = cache_path
         self.timeout_seconds = timeout_seconds
         self._transport = transport
+        self.allow_osm_fallback = allow_osm_fallback
 
     def _ensure_api_key(self) -> None:
         if not self.api_key or self.api_key == "your_geoapify_api_key_here":
             raise GeoapifyServiceError(
                 status_code=503,
-                detail="GEOAPIFY_API_KEY is not configured in WANDER-AI/backend/.env.",
+                detail="GEOAPIFY_API_KEY is not configured in /Users/khushi/WANDER-AI-INTEGRATED/backend/.env.",
             )
+
+    @property
+    def is_configured(self) -> bool:
+        return bool(self.api_key and self.api_key != "your_geoapify_api_key_here")
+
+    def _discover_via_osm_overpass(
+        self,
+        destination: str,
+        category_key: str = "all",
+        radius_meters: int = 18000,
+        limit: int = 24,
+    ) -> dict[str, Any]:
+        """Fallback open-access discovery via OSM Nominatim + Overpass when GEOAPIFY_API_KEY is absent."""
+        transport = self._transport or httpx.HTTPTransport(local_address="0.0.0.0", retries=1)
+        clean_q = destination.strip()
+        nom_q = clean_q if "india" in clean_q.lower() else f"{clean_q}, India"
+        try:
+            with httpx.Client(
+                timeout=self.timeout_seconds,
+                transport=transport,
+                headers={"User-Agent": "WANDER-AI/1.0 (India Travel Discovery)"},
+            ) as client:
+                nresp = client.get(
+                    NOMINATIM_SEARCH_URL,
+                    params={"q": nom_q, "format": "jsonv2", "limit": 1, "addressdetails": 1},
+                )
+                nresp.raise_for_status()
+                hits = nresp.json()
+                if not hits:
+                    raise GeoapifyServiceError(404, f"Place '{clean_q}' not found via OpenStreetMap Nominatim.")
+                top = hits[0]
+                coords = validate_coordinates(top.get("lat"), top.get("lon"))
+                if coords is None:
+                    raise GeoapifyServiceError(502, f"Invalid Nominatim coordinates returned for '{clean_q}'.")
+                lat, lon = coords
+                addr = top.get("address") or {}
+                city_label = addr.get("city") or addr.get("town") or addr.get("state_district") or addr.get("state") or clean_q
+                state_label = addr.get("state")
+
+                if category_key == "food":
+                    tag_filters = [
+                        f'nwr["amenity"~"cafe|restaurant"](around:{radius_meters},{lat},{lon});',
+                    ]
+                elif category_key == "nature":
+                    tag_filters = [
+                        f'nwr["waterway"="waterfall"](around:{radius_meters},{lat},{lon});',
+                        f'nwr["natural"~"waterfall|peak|beach|lake|wood"](around:{radius_meters},{lat},{lon});',
+                        f'nwr["leisure"="park"](around:{radius_meters},{lat},{lon});',
+                    ]
+                elif category_key == "temples":
+                    tag_filters = [
+                        f'nwr["amenity"="place_of_worship"](around:{radius_meters},{lat},{lon});',
+                    ]
+                elif category_key in ("heritage", "historical"):
+                    tag_filters = [
+                        f'nwr["historic"~"monument|fort|castle|ruins|memorial"](around:{radius_meters},{lat},{lon});',
+                        f'nwr["tourism"="museum"](around:{radius_meters},{lat},{lon});',
+                    ]
+                elif category_key in ("adventure", "unique"):
+                    tag_filters = [
+                        f'nwr["tourism"~"theme_park|zoo|museum|viewpoint|attraction"](around:{radius_meters},{lat},{lon});',
+                        f'nwr["leisure"~"amusement_arcade|sports_centre|water_park"](around:{radius_meters},{lat},{lon});',
+                    ]
+                else:
+                    tag_filters = [
+                        f'nwr["tourism"~"attraction|museum|viewpoint|monument"](around:{radius_meters},{lat},{lon});',
+                        f'nwr["historic"~"fort|monument|memorial|ruins"](around:{radius_meters},{lat},{lon});',
+                        f'nwr["amenity"="place_of_worship"](around:{radius_meters},{lat},{lon});',
+                        f'nwr["waterway"="waterfall"](around:{radius_meters},{lat},{lon});',
+                        f'nwr["amenity"~"cafe|restaurant"](around:{radius_meters},{lat},{lon});',
+                    ]
+
+                overpass_ql = f"[out:json][timeout:12];({''.join(tag_filters)});out center {min(60, limit * 2)};"
+                oresp = client.post(OVERPASS_API_URL, data={"data": overpass_ql})
+                oresp.raise_for_status()
+                odata = oresp.json()
+        except GeoapifyServiceError:
+            raise
+        except httpx.TimeoutException as exc:
+            raise GeoapifyServiceError(504, "OpenStreetMap Overpass discovery timed out.") from exc
+        except httpx.HTTPError as exc:
+            raise GeoapifyServiceError(502, "Unable to reach OpenStreetMap Nominatim/Overpass.") from exc
+
+        parsed: list[dict[str, Any]] = []
+        seen_spots: set[tuple[str, float, float]] = set()
+        for el in odata.get("elements") or []:
+            tags = el.get("tags") or {}
+            name = (tags.get("name:en") or tags.get("name") or "").strip()
+            el_lat = el.get("lat") if el.get("lat") is not None else (el.get("center") or {}).get("lat")
+            el_lon = el.get("lon") if el.get("lon") is not None else (el.get("center") or {}).get("lon")
+            ecoords = validate_coordinates(el_lat, el_lon)
+            if ecoords is None or len(name) < 3 or not re.search(r"[A-Za-z]{2,}", name):
+                continue
+            spot_key = (name.lower(), round(ecoords[0], 3), round(ecoords[1], 3))
+            if spot_key in seen_spots:
+                continue
+            seen_spots.add(spot_key)
+
+            raw_cat = (
+                "Waterfall"
+                if tags.get("waterway") == "waterfall" or tags.get("natural") == "waterfall"
+                else tags.get("historic")
+                or tags.get("tourism")
+                or tags.get("amenity")
+                or tags.get("leisure")
+                or tags.get("natural")
+                or "Tourist Attraction"
+            )
+            cat_label = str(raw_cat).replace("_", " ").strip().title()
+            parsed.append(
+                {
+                    "external_id": f"osm:{el.get('type','node')}:{el.get('id')}",
+                    "name": name,
+                    "city": (tags.get("addr:city") or city_label).strip(),
+                    "state": state_label,
+                    "category": cat_label,
+                    "latitude": ecoords[0],
+                    "longitude": ecoords[1],
+                    "address": tags.get("addr:full") or tags.get("addr:street") or f"{city_label}{f', {state_label}' if state_label else ''}",
+                    "opening_hours": tags.get("opening_hours"),
+                    "data_source": "openstreetmap_overpass",
+                }
+            )
+            if len(parsed) >= limit:
+                break
+
+        return {
+            "destination": top.get("display_name") or city_label,
+            "center": {
+                "display_name": top.get("display_name") or city_label,
+                "city": city_label,
+                "state": state_label,
+                "lat": lat,
+                "lon": lon,
+                "place_id": f"osm:{top.get('osm_type','')}:{top.get('osm_id','')}",
+            },
+            "attractions": parsed,
+            "provider_used": "openstreetmap_overpass",
+            "cached_at": datetime.now(timezone.utc).isoformat(),
+        }
 
     def _get_json(self, url: str, params: dict[str, Any]) -> dict[str, Any]:
         self._ensure_api_key()
@@ -231,6 +377,15 @@ class GeoapifyService:
             except Exception:
                 pass
 
+        if not self.is_configured and self.allow_osm_fallback:
+            entry = self._discover_via_osm_overpass(
+                destination=destination.strip(),
+                category_key=category_key,
+            )
+            cache[key] = entry
+            self._save_cache(cache)
+            return {**entry, "cached": False}
+
         center = self.geocode_place(destination.strip())
         attractions = self.fetch_places_around(
             lat=center["lat"],
@@ -242,6 +397,7 @@ class GeoapifyService:
             "destination": center["display_name"],
             "center": center,
             "attractions": attractions,
+            "provider_used": "geoapify",
             "cached_at": now.isoformat(),
         }
         cache[key] = entry

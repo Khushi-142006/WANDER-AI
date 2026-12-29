@@ -101,6 +101,7 @@ export default function VenueCard({
   isSaved = false,
   onToggleSave,
   isTopMatch = false,
+  compactExploreMode = false,
 }) {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -208,7 +209,9 @@ export default function VenueCard({
           </div>
           <div className="visual-banner-meta">
             <span className="visual-banner-category">{primaryCategory}</span>
-            <span className="visual-banner-type">{placeTypeLabel}</span>
+            <span className="visual-banner-type">
+              {venue.geographical_area || placeTypeLabel} · Photo unavailable
+            </span>
           </div>
           {isTopMatch && (
             <span className="top-match-pill inline">Best Match</span>
@@ -242,25 +245,47 @@ export default function VenueCard({
         </p>
 
         <div className="card-facts-strip">
-          <div className="card-fact-cell">
-            <span className="card-fact-label">Travel</span>
-            <strong className="card-fact-val">{roadSummary}</strong>
-          </div>
-          <div className="card-fact-cell">
-            <span className="card-fact-label">Entry</span>
-            <strong
-              className={`card-fact-val ${
-                entryBadge.tone === "ok"
-                  ? "tone-ok"
-                  : entryBadge.tone === "warn"
-                  ? "tone-warn"
-                  : ""
-              }`}
-            >
-              {entryBadge.label}
-              {shortCostHint ? ` · ${shortCostHint}` : ""}
-            </strong>
-          </div>
+          {!compactExploreMode && (
+            <div className="card-fact-cell">
+              <span className="card-fact-label">Travel</span>
+              <strong className="card-fact-val">{roadSummary}</strong>
+            </div>
+          )}
+          {!compactExploreMode && (
+            <div className="card-fact-cell">
+              <span className="card-fact-label">Entry</span>
+              <strong
+                className={`card-fact-val ${
+                  entryBadge.tone === "ok"
+                    ? "tone-ok"
+                    : entryBadge.tone === "warn"
+                    ? "tone-warn"
+                    : ""
+                }`}
+              >
+                {entryBadge.label}
+                {shortCostHint ? ` · ${shortCostHint}` : ""}
+              </strong>
+            </div>
+          )}
+          {compactExploreMode && (
+            <div className="card-fact-cell">
+              <span className="card-fact-label">Place Type</span>
+              <strong className="card-fact-val" style={{ textTransform: "capitalize" }}>
+                {placeTypeLabel}
+              </strong>
+            </div>
+          )}
+          {compactExploreMode && (
+            <div className="card-fact-cell">
+              <span className="card-fact-label">Map Coordinates</span>
+              <strong className="card-fact-val">
+                {hasCoords
+                  ? `${venue.coordinates.latitude.toFixed(3)}, ${venue.coordinates.longitude.toFixed(3)}`
+                  : "Location details inside"}
+              </strong>
+            </div>
+          )}
           {rec.crowd_estimate && (
             <div
               className="card-fact-cell"
@@ -287,6 +312,35 @@ export default function VenueCard({
                   : rec.crowd_estimate.crowd_estimate_status === "synthetic_test"
                   ? `${rec.crowd_estimate.crowd_level} (synthetic_test · not real data)`
                   : "Insufficient data (no visitor dataset record)"}
+              </strong>
+            </div>
+          )}
+          {rec.belagavi_peak_crowd_prediction && (
+            <div
+              className="card-fact-cell"
+              style={{
+                gridColumn: "1 / -1",
+                borderTop: "1px solid var(--border-subtle)",
+                paddingTop: "0.4rem",
+              }}
+            >
+              <span className="card-fact-label">
+                ML Peak Crowd Forecast ({rec.belagavi_peak_crowd_prediction.year} ·{" "}
+                {rec.belagavi_peak_crowd_prediction.peak_window})
+              </span>
+              <strong
+                className={`card-fact-val ${
+                  rec.belagavi_peak_crowd_prediction.crowd_level === "Low"
+                    ? "tone-ok"
+                    : rec.belagavi_peak_crowd_prediction.crowd_level === "Very High" ||
+                      rec.belagavi_peak_crowd_prediction.crowd_level === "High"
+                    ? "tone-warn"
+                    : ""
+                }`}
+              >
+                {rec.belagavi_peak_crowd_prediction.crowd_level} (~
+                {rec.belagavi_peak_crowd_prediction.predicted_peak_crowd.toLocaleString()}{" "}
+                predicted · {rec.belagavi_peak_crowd_prediction.peak_season})
               </strong>
             </div>
           )}

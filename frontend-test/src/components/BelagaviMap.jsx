@@ -39,6 +39,7 @@ export default function BelagaviMap({
   originResolutionStatus,
   originLabel,
   selectedVenueId,
+  activeRouteGeometry = null,
   onSelectVenue,
   onJumpToVenue,
 }) {
@@ -212,8 +213,25 @@ export default function BelagaviMap({
       }
     });
 
-    // Only draw a dashed pin-to-pin reference line (never claiming street path) when a venue is selected
-    if (showOriginPin && selectedRec) {
+    const resolvedRouteGeom =
+      Array.isArray(activeRouteGeometry) && activeRouteGeometry.length >= 2
+        ? activeRouteGeometry
+        : Array.isArray(selectedRec?.outbound_route_geometry) &&
+          selectedRec.outbound_route_geometry.length >= 2
+        ? selectedRec.outbound_route_geometry
+        : null;
+
+    if (resolvedRouteGeom) {
+      const roadLine = L.polyline(resolvedRouteGeom, {
+        color: "#0A1680",
+        weight: 5,
+        opacity: 0.9,
+        lineJoin: "round",
+      });
+      roadLine.addTo(group);
+      resolvedRouteGeom.forEach((pt) => boundsPoints.push(pt));
+    } else if (showOriginPin && selectedRec) {
+      // Straight dashed pin-to-pin reference only when road geometry is unavailable
       const line = L.polyline(
         [
           [originCoordinates.latitude, originCoordinates.longitude],
@@ -223,7 +241,7 @@ export default function BelagaviMap({
           ],
         ],
         {
-          color: "#F36F52",
+          color: "#F1B94C",
           weight: 2.25,
           dashArray: "6 6",
           opacity: 0.85,
@@ -242,6 +260,7 @@ export default function BelagaviMap({
     originResolutionStatus,
     originLabel,
     selectedVenueId,
+    activeRouteGeometry,
   ]);
 
   return (

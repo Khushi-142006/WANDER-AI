@@ -1,27 +1,39 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import {
-  API_BASE_URL,
   BELAGAVI_INTEREST_SUGGESTIONS,
   BELAGAVI_OFFERING_IDS,
+  PLANNER_INTEREST_PILLS,
   SAMPLE_INTEREST_SUGGESTIONS,
   SAMPLE_OFFERING_IDS,
 } from "./constants/plannerConfig";
 import {
+  fetchCurrentUser,
   fetchHealth,
   fetchLegacyActivities,
+  logoutUser,
   postIndiaHeatmap,
   postLegacyRecommendations,
   postVenueDiscovery,
+  updateCrowdConsent,
+  updateUserLocation,
 } from "./services/api";
 import {
   hasActivityKeywordWithoutPlace,
   parseCommaList,
 } from "./utils/formatters";
-import { parseQuickDiscoveryPrompt } from "./utils/promptParser";
+import {
+  LocationProvider,
+  useGlobalLocation,
+} from "./context/LocationContext";
 import Navbar from "./components/Navbar";
 import LandingHome from "./components/LandingHome";
-import CustomizeDrawer from "./components/CustomizeDrawer";
+import { useOptInLiveCrowd } from "./components/LiveCrowdOptInPanel";
+import AuthModal from "./components/AuthModal";
+import LocationOnboardingModal from "./components/LocationOnboardingModal";
+import LiveCrowdInvitation from "./components/LiveCrowdInvitation";
+import ExploreDestinationsModal from "./components/ExploreDestinationsModal";
+import PlanExperienceModal from "./components/PlanExperienceModal";
 import ResultsSection from "./components/ResultsSection";
 import VenueDetailModal from "./components/VenueDetailModal";
 import {
@@ -30,6 +42,64 @@ import {
 } from "./components/DiscoveriesAndAbout";
 
 const SAVED_STORAGE_KEY = "wander_ai_saved_discoveries_v1";
+
+const BELAGAVI_SCOPE_TERMS = [
+  "belagavi",
+  "belgaum",
+  "tilakwadi",
+  "hindwadi",
+  "sadashiv",
+  "khade bazar",
+  "gokak",
+  "kittur",
+  "saundatti",
+  "savadatti",
+  "khanapur",
+  "desur",
+  "rakkasakoppa",
+  "yellur",
+  "bhimgad",
+  "camp",
+  "shahapur",
+  "vadgaon",
+  "godachinmalki",
+  "rajhansgad",
+  "rajahamsagad",
+  "kapileshwar",
+  "kamala basadi",
+  "navilutirtha",
+  "gamebrew",
+  "niyaaz",
+  "jamboti",
+  "chorla",
+  "bailhongal",
+  "sogal",
+  "kankumbi",
+  "chikhale",
+  "shimbola",
+  "kalasa",
+  "kalsa",
+  "vajrapoha",
+  "sadagundi",
+  "chigule",
+  "betne",
+  "amate",
+  "kitwad",
+  "sundi",
+  "tilari",
+  "tillari",
+  "amboli",
+  "varavi",
+  "habbanatti",
+  "chandgad",
+  "maharashtra border",
+];
+
+function isBelagaviScopeText(text) {
+  const lower = (text || "").trim().toLowerCase();
+  if (!lower) return false;
+  return BELAGAVI_SCOPE_TERMS.some((term) => lower.includes(term));
+}
 
 function loadInitialSaved() {
   try {
@@ -42,45 +112,59 @@ function loadInitialSaved() {
   }
 }
 
-function App() {
-  const [activeView, setActiveView] = useState("explore");
-  const [discoveryMode, setDiscoveryMode] = useState("belagavi-preview");
-  const [showCustomize, setShowCustomize] = useState(false);
-  const [quickPrompt, setQuickPrompt] = useState("");
-  const [selectedVisualInterest, setSelectedVisualInterest] = useState(null);
-  const [selectedVenueId, setSelectedVenueId] = useState(null);
-  const [detailModalTarget, setDetailModalTarget] = useState(null);
+function getDefaultDateString() {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
 
-  const [savedRecommendations, setSavedRecommendations] =
-    useState(loadInitialSaved);
+function AppContent() {
+  const globalLoc = useGlobalLocation();
+  const {
+    originLabel: vLocation,
+    coordinates: globalCoordinates,
+    latitude,
+    longitude,
+    coordsVerified,
+    useCoordinates,
+    gpsStatusMsg,
+    gpsLoading,
+    gpsError: onboardingGpsError,
+    hydrateFromUser,
+    clearLocationState,
+    setManualOrigin,
+    requestBrowserLocation,
+    setGpsError: setOnboardingGpsError,
+  } = globalLoc;
 
-  const [healthState, setHealthState] = useState({
-    loading: true,
-    ok: false,
-    data: null,
-    error: null,
-  });
+  // Navigation & Modal States
+  const [activeView, setActiveView] = useState("home"); // "home" | "results" | "discoveries" | "about"
+  const [resultsMode, setResultsMode] = useState("explore"); // "explore" | "planner"
+  const [exploreModalOpen, setExploreModalOpen] = useState(false);
+  const [plannerModalOpen, setPlannerModalOpen] = useState(false);
 
-  // Venue Discovery State (Belagavi Preview default; Sample Demo in About -> Sample Venues)
-  const [vLocation, setVLocation] = useState("Belagavi");
-  const [useCoordinates, setUseCoordinates] = useState(false);
-  const [latitude, setLatitude] = useState("");
-  const [longitude, setLongitude] = useState("");
-  const [coordsVerified, setCoordsVerified] = useState(false);
-  const [gpsStatusMsg, setGpsStatusMsg] = useState(null);
-  const [gpsLoading, setGpsLoading] = useState(false);
+  // Journey 1: Explore Destinations (Quick Discovery)
+  const [exploreDestination, setExploreDestination] = useState("");
+  const [exploreDestinationLabel, setExploreDestinationLabel] = useState("");
+  const [exploreLoading, setExploreLoading] = useState(false);
+  const [exploreError, setExploreError] = useState(null);
+
+  // Journey 2: What Can I Do Right Now? (Feature 1 Personalized Planner)
+  const [travelDestination, setTravelDestination] = useState("Belagavi");
+
+  const [selectedInterestIds, setSelectedInterestIds] = useState([]);
+  const [customInterestsText, setCustomInterestsText] = useState("");
+  const [travelDate, setTravelDate] = useState(getDefaultDateString);
+  const [visitingHour, setVisitingHour] = useState(11);
   const [vAvailableTime, setVAvailableTime] = useState("180");
   const [vBudget, setVBudget] = useState("500");
   const [vGroupSize, setVGroupSize] = useState("2");
-  const [vMaxDistance, setVMaxDistance] = useState("15");
-  const [vInterestsText, setVInterestsText] = useState("");
-  const [vPreferredCategories, setVPreferredCategories] = useState([]);
-  const [vSurpriseMe, setVSurpriseMe] = useState(false);
+  const [vMaxDistance, setVMaxDistance] = useState("30");
   const [vWeatherCondition, setVWeatherCondition] = useState("");
   const [vExperiencePreference, setVExperiencePreference] = useState("");
-  const [vDepartureMode, setVDepartureMode] = useState("now");
-  const [vCustomDeparture, setVCustomDeparture] = useState("");
-  const [vSelectedOfferingsText, setVSelectedOfferingsText] = useState("");
+  const [vSurpriseMe, setVSurpriseMe] = useState(false);
   const [vIncludeUnknownPrices, setVIncludeUnknownPrices] = useState(true);
   const [vFacilityFilters, setVFacilityFilters] = useState({
     pet_friendly: null,
@@ -90,19 +174,45 @@ function App() {
     outdoor_seating: null,
   });
 
+  // Shared / Sample / Legacy Demo States (for About & Demos view)
+  const [discoveryMode, setDiscoveryMode] = useState("belagavi-preview");
+  const [vInterestsText, setVInterestsText] = useState("");
+  const [vPreferredCategories, setVPreferredCategories] = useState([]);
+  const [vDepartureMode, setVDepartureMode] = useState("now");
+  const [vCustomDeparture, setVCustomDeparture] = useState("");
+  const [vSelectedOfferingsText, setVSelectedOfferingsText] = useState("");
+
   const [vLoading, setVLoading] = useState(false);
   const [vValidationError, setVValidationError] = useState(null);
   const [vApiError, setVApiError] = useState(null);
   const [vResponse, setVResponse] = useState(null);
+  const [sampleResponse, setSampleResponse] = useState(null);
   const [syntheticPreview, setSyntheticPreview] = useState(false);
-  const [travelDate, setTravelDate] = useState(() => {
-    const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, "0");
-    const dd = String(d.getDate()).padStart(2, "0");
-    return `${yyyy}-${mm}-${dd}`;
+
+  const [selectedVenueId, setSelectedVenueId] = useState(null);
+  const [deckIndex, setDeckIndex] = useState(0);
+  const [revealMapNonce, setRevealMapNonce] = useState(0);
+  // Authentication & One-Time Location Onboarding states
+  const [authChecking, setAuthChecking] = useState(true);
+  const [authUser, setAuthUser] = useState(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authInitialMode, setAuthInitialMode] = useState("login");
+  const [onboardingModalOpen, setOnboardingModalOpen] = useState(false);
+  const [crowdInviteDismissed, setCrowdInviteDismissed] = useState(false);
+  const liveCrowdState = useOptInLiveCrowd({
+    isAuthenticated: Boolean(authUser),
   });
-  const [visitingHour, setVisitingHour] = useState(11);
+  const [homeScrollProgress, setHomeScrollProgress] = useState(0);
+  const [detailModalTarget, setDetailModalTarget] = useState(null);
+  const [savedRecommendations, setSavedRecommendations] =
+    useState(loadInitialSaved);
+
+  const [healthState, setHealthState] = useState({
+    loading: true,
+    ok: false,
+    data: null,
+    error: null,
+  });
 
   // Legacy POST /recommendations state
   const [legacyLocation, setLegacyLocation] = useState("Sample City Center");
@@ -125,8 +235,6 @@ function App() {
   const [actError, setActError] = useState(null);
   const [actResponse, setActResponse] = useState(null);
 
-  const isBelagaviTab = discoveryMode === "belagavi-preview";
-
   async function checkHealth() {
     setHealthState((prev) => ({ ...prev, loading: true, error: null }));
     try {
@@ -144,36 +252,122 @@ function App() {
 
   useEffect(() => {
     checkHealth();
-  }, []);
-
-  useEffect(() => {
-    if (
-      typeof navigator === "undefined" ||
-      !navigator.permissions?.query ||
-      !navigator.geolocation
-    ) {
-      return;
-    }
-    let cancelled = false;
-    navigator.permissions
-      .query({ name: "geolocation" })
-      .then((permStatus) => {
-        if (cancelled) return;
-        if (permStatus.state === "granted") {
-          handleUseBrowserGps();
-        } else if (permStatus.state === "denied") {
-          setGpsStatusMsg(
-            "Location permission denied — using manual locality."
-          );
+    let mounted = true;
+    fetchCurrentUser()
+      .then((user) => {
+        if (!mounted) return;
+        if (!user) {
+          setAuthUser(null);
+          clearLocationState();
+          return;
+        }
+        setAuthUser(user);
+        setCrowdInviteDismissed(false);
+        hydrateFromUser(user, "restore");
+        if (!user.onboarding_completed) {
+          setOnboardingModalOpen(true);
         }
       })
-      .catch(() => {
-        // Ignore browsers where permissions query for geolocation is unsupported
+      .catch(() => {})
+      .finally(() => {
+        if (mounted) setAuthChecking(false);
       });
     return () => {
-      cancelled = true;
+      mounted = false;
     };
-  }, []);
+  }, [clearLocationState, hydrateFromUser]);
+
+  async function persistUserOrigin({
+    originLabel,
+    coordinates = null,
+    source = "manual",
+    onboardingCompleted = true,
+  }) {
+    if (!authUser) return;
+    try {
+      const updated = await updateUserLocation({
+        origin_label: originLabel || null,
+        latitude: coordinates ? Number(coordinates.latitude) : null,
+        longitude: coordinates ? Number(coordinates.longitude) : null,
+        is_verified: Boolean(coordinates?.is_verified),
+        source,
+        onboarding_completed: onboardingCompleted,
+      });
+      setAuthUser(updated);
+    } catch {
+      // keep local state even if background persistence fails transiently
+    }
+  }
+
+  function handleAuthSuccess(user) {
+    setAuthUser(user);
+    setAuthModalOpen(false);
+    setCrowdInviteDismissed(false);
+    setVResponse(null);
+    setExploreModalOpen(false);
+    setPlannerModalOpen(false);
+    setDetailModalTarget(null);
+    setActiveView("home");
+    hydrateFromUser(user, "login");
+    const needsOnboarding =
+      !user?.onboarding_completed ||
+      (!user?.preferred_origin_label && !user?.preferred_origin_coordinates);
+    if (needsOnboarding) {
+      setOnboardingGpsError("");
+      setOnboardingModalOpen(true);
+    } else {
+      setOnboardingModalOpen(false);
+    }
+  }
+
+  async function handleLogout() {
+    try {
+      await logoutUser();
+    } catch {
+      // proceed clearing local state
+    }
+    if (liveCrowdState?.sharingActive) {
+      await liveCrowdState.stopSharing();
+    }
+    clearLocationState();
+    setAuthUser(null);
+    setOnboardingModalOpen(false);
+    setCrowdInviteDismissed(false);
+    setExploreModalOpen(false);
+    setPlannerModalOpen(false);
+    setDetailModalTarget(null);
+    setVResponse(null);
+    setSampleResponse(null);
+    setActiveView("home");
+  }
+
+  useEffect(() => {
+    if (activeView !== "home") {
+      setHomeScrollProgress(1);
+      return undefined;
+    }
+
+    let rafId = null;
+    function syncScroll() {
+      rafId = null;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const progress = Math.max(0, Math.min(1, y / 340));
+      setHomeScrollProgress(progress);
+    }
+
+    function onScroll() {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(syncScroll);
+      }
+    }
+
+    syncScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [activeView]);
 
   useEffect(() => {
     try {
@@ -186,59 +380,52 @@ function App() {
     }
   }, [savedRecommendations]);
 
-  function switchDiscoveryMode(nextMode) {
-    setDiscoveryMode(nextMode);
-    setSelectedVisualInterest(null);
-    setGpsStatusMsg(null);
-    setUseCoordinates(false);
-    setLatitude("");
-    setLongitude("");
-    setCoordsVerified(false);
-    setVPreferredCategories([]);
-    setVSurpriseMe(false);
-    setVWeatherCondition("");
-    setVExperiencePreference("");
-    setVDepartureMode("now");
-    setVCustomDeparture("");
-    setVSelectedOfferingsText("");
-    setVFacilityFilters({
-      pet_friendly: null,
-      wheelchair_accessible: null,
-      parking_available: null,
-      wifi_available: null,
-      outdoor_seating: null,
-    });
-    setVResponse(null);
+  function openExploreHub() {
+    setPlannerModalOpen(false);
+    setExploreModalOpen(false);
+    if (resultsMode === "explore" && vResponse) {
+      setActiveView("results");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const target = (exploreDestination || "").trim() || "Belagavi";
+    setExploreDestination(target);
+    runExploreDestinationQuery(target);
+  }
+
+  function openExploreModal() {
+    setExploreError(null);
+    setPlannerModalOpen(false);
+    setExploreModalOpen(true);
+  }
+
+  function openPlannerModal() {
     setVValidationError(null);
     setVApiError(null);
-    setSelectedVenueId(null);
-    setDetailModalTarget(null);
-
-    if (nextMode === "belagavi-preview") {
-      setVLocation("Belagavi");
-      setVAvailableTime("180");
-      setVBudget("500");
-      setVGroupSize("2");
-      setVMaxDistance("15");
-      setVInterestsText("");
-      setVIncludeUnknownPrices(true);
-    } else {
-      setVLocation("Sample Central Zone");
-      setVAvailableTime("120");
-      setVBudget("500");
-      setVGroupSize("2");
-      setVMaxDistance("15");
-      setVInterestsText("board games, coffee");
-      setVIncludeUnknownPrices(false);
-    }
+    setExploreModalOpen(false);
+    setPlannerModalOpen(true);
   }
 
   function handleNavigate(view) {
-    if (view === "explore" && discoveryMode !== "belagavi-preview") {
-      switchDiscoveryMode("belagavi-preview");
-    }
+    setExploreModalOpen(false);
+    setPlannerModalOpen(false);
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleOpenAboutSection() {
+    setExploreModalOpen(false);
+    setPlannerModalOpen(false);
+    if (activeView !== "home") {
+      setActiveView("home");
+      setTimeout(() => {
+        const el = document.getElementById("about-wander-ai");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 90);
+    } else {
+      const el = document.getElementById("about-wander-ai");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function toggleListItem(setter, value) {
@@ -265,199 +452,311 @@ function App() {
     setVFacilityFilters((prev) => ({ ...prev, [key]: parsed }));
   }
 
-  function validateVenueForm(locVal, timeVal, budgetVal, groupVal, distVal) {
-    if (locVal.trim().length < 2) {
-      return "Starting location must contain at least 2 characters.";
-    }
-    if (useCoordinates) {
-      const lat = Number(latitude);
-      const lon = Number(longitude);
-      if (
-        latitude.trim() === "" ||
-        longitude.trim() === "" ||
-        Number.isNaN(lat) ||
-        Number.isNaN(lon) ||
-        lat < -90 ||
-        lat > 90 ||
-        lon < -180 ||
-        lon > 180
-      ) {
-        return "Valid latitude (-90 to 90) and longitude (-180 to 180) are required when coordinates are enabled.";
-      }
-    }
-    const parsedTime = Number(timeVal);
-    if (!Number.isInteger(parsedTime) || parsedTime < 1 || parsedTime > 1440) {
-      return "Available time must be a whole number between 1 and 1440 minutes.";
-    }
-    const parsedBudget = Number(budgetVal);
-    if (budgetVal.trim() === "" || Number.isNaN(parsedBudget) || parsedBudget < 0) {
-      return "Budget per person must be 0 or greater.";
-    }
-    const parsedGroup = Number(groupVal);
-    if (!Number.isInteger(parsedGroup) || parsedGroup < 1 || parsedGroup > 50) {
-      return "Group size must be between 1 and 50 people.";
-    }
-    const parsedDist = Number(distVal);
-    if (Number.isNaN(parsedDist) || parsedDist <= 0 || parsedDist > 200) {
-      return "Travel radius must be between 0.1 and 200 km.";
-    }
-    return null;
+  function handleToggleInterestPill(pillId) {
+    setSelectedInterestIds((prev) =>
+      prev.includes(pillId)
+        ? prev.filter((id) => id !== pillId)
+        : [...prev, pillId]
+    );
   }
 
-  async function submitVenueQuery(overrides = {}) {
-    if (vLoading) return;
-    setVValidationError(null);
-    setVApiError(null);
+  async function handleUseBrowserGps() {
+    await requestBrowserLocation({
+      persist: Boolean(authUser),
+      onboardingCompleted: true,
+      onUserUpdated: setAuthUser,
+    });
+  }
 
-    const effMode = overrides.mode ?? discoveryMode;
-    const effLocation = overrides.location ?? vLocation;
-    const effTime = overrides.availableTime ?? vAvailableTime;
-    const effBudget = overrides.budget ?? vBudget;
-    const effMaxDist = overrides.maxDistance ?? vMaxDistance;
-    const effInterestsText = overrides.interestsText ?? vInterestsText;
-    const effCategories = overrides.preferredCategories ?? vPreferredCategories;
-    const effSurpriseMe =
-      overrides.surpriseMe !== undefined ? overrides.surpriseMe : vSurpriseMe;
-    const effExperience =
-      overrides.experiencePreference !== undefined
-        ? overrides.experiencePreference
-        : vExperiencePreference;
-    const effOfferingsText =
-      overrides.selectedOfferingsText ?? vSelectedOfferingsText;
-    const effSynthetic =
-      overrides.syntheticPreview !== undefined
-        ? overrides.syntheticPreview
-        : syntheticPreview;
+  function handleClearCoordinates() {
+    setManualOrigin(vLocation === "Current GPS Location" ? "Belagavi" : vLocation);
+  }
 
-    const validationIssue = validateVenueForm(
-      effLocation,
-      effTime,
-      effBudget,
-      vGroupSize,
-      effMaxDist
-    );
-    if (validationIssue) {
-      setVResponse(null);
-      setVValidationError(validationIssue);
+  function handleManualLocationChange(nextVal) {
+    setManualOrigin(nextVal);
+  }
+
+  // =========================================================================
+  // JOURNEY 1: EXPLORE DESTINATIONS (Shared routing/crowd/verification backend)
+  // =========================================================================
+  async function runExploreDestinationQuery(
+    destText,
+    overrideSynthetic = syntheticPreview,
+    originOpts = null
+  ) {
+    const trimmed = (destText || "").trim();
+    if (trimmed.length < 2) {
+      setExploreError("Please enter a destination name (at least 2 characters).");
       return;
     }
 
-    const usePayloadCoords = overrides.overrideCoordinatesNull
-      ? false
-      : useCoordinates;
+    setExploreError(null);
+    setExploreLoading(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 45000);
 
-    const belagaviScopeTerms = [
-      "belagavi",
-      "belgaum",
-      "tilakwadi",
-      "hindwadi",
-      "sadashiv",
-      "khade bazar",
-      "gokak",
-      "kittur",
-      "saundatti",
-      "savadatti",
-      "khanapur",
-      "desur",
-      "rakkasakoppa",
-      "yellur",
-      "bhimgad",
-      "camp",
-      "shahapur",
-      "vadgaon",
-    ];
-    const locLower = effLocation.trim().toLowerCase();
-    const isBelagaviLocality =
-      usePayloadCoords ||
-      belagaviScopeTerms.some((term) => locLower.includes(term));
-
-    const useIndiaHeatmapEndpoint =
-      effMode === "belagavi-preview" && (!isBelagaviLocality || effSynthetic);
-
-    const endpointPath =
-      effMode === "belagavi-preview"
-        ? "/belagavi-preview-recommendations"
-        : "/venue-recommendations";
-
-    const payload = {
-      location: effLocation.trim(),
-      coordinates: usePayloadCoords
+    const effUseCoords =
+      originOpts?.useCoordinates !== undefined
+        ? originOpts.useCoordinates
+        : useCoordinates && coordsVerified;
+    const effOriginCoords = originOpts?.coordinates || (
+      effUseCoords
         ? {
             latitude: Number(latitude),
             longitude: Number(longitude),
-            is_verified: coordsVerified,
+            is_verified: true,
           }
-        : null,
-      available_time_minutes: Number(effTime),
-      budget: effBudget.trim(),
-      group_size: Number(vGroupSize),
-      interests: parseCommaList(effInterestsText, true),
-      preferred_categories: effSurpriseMe ? [] : effCategories,
-      surprise_me: effSurpriseMe,
-      selected_offering_ids: parseCommaList(effOfferingsText, false),
-      facility_filters: vFacilityFilters,
-      max_distance_km: Number(effMaxDist),
-      weather_condition: vWeatherCondition || null,
-      include_unknown_prices: vIncludeUnknownPrices,
-      experience_preference: (effExperience || "").trim() || null,
-      departure_time:
-        vDepartureMode === "custom" && vCustomDeparture.trim()
-          ? vCustomDeparture.trim()
-          : "now",
-    };
+        : null
+    );
+    const rawOriginInput =
+      originOpts?.originText !== undefined ? originOpts.originText : vLocation;
+    const cleanOriginText = (rawOriginInput || "").trim();
+    const hasSpecificOriginText =
+      cleanOriginText.length >= 2 &&
+      cleanOriginText.toLowerCase() !== "belagavi" &&
+      cleanOriginText.toLowerCase() !== trimmed.toLowerCase();
 
-    setVLoading(true);
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 45000);
     try {
-      const data = useIndiaHeatmapEndpoint
-        ? await postIndiaHeatmap(
+      const useBelagaviCurated =
+        isBelagaviScopeText(trimmed) && !overrideSynthetic;
+
+      const data = useBelagaviCurated
+        ? await postVenueDiscovery(
+            "/belagavi-preview-recommendations",
             {
-              destination: effLocation.trim(),
-              date: travelDate,
-              hour: visitingHour,
-              preferred_categories: effSurpriseMe ? [] : effCategories,
-              interests: parseCommaList(effInterestsText, true),
-              include_synthetic_preview: Boolean(effSynthetic),
+              location: effOriginCoords
+                ? cleanOriginText || "Current GPS Location"
+                : hasSpecificOriginText
+                ? cleanOriginText
+                : trimmed,
+              coordinates: effOriginCoords,
+              available_time_minutes: 480,
+              budget: "2000",
+              group_size: 2,
+              interests: [],
+              preferred_categories: [],
+              surprise_me: true,
+              selected_offering_ids: [],
+              facility_filters: {
+                pet_friendly: null,
+                wheelchair_accessible: null,
+                parking_available: null,
+                wifi_available: null,
+                outdoor_seating: null,
+              },
+              max_distance_km: 150,
+              weather_condition: null,
+              include_unknown_prices: true,
+              departure_time: "now",
             },
             controller.signal
           )
-        : await postVenueDiscovery(
-            endpointPath,
-            payload,
+        : await postIndiaHeatmap(
+            {
+              destination: trimmed,
+              origin_location:
+                effOriginCoords || hasSpecificOriginText ? cleanOriginText : null,
+              origin_coordinates: effOriginCoords,
+              max_distance_km: 150,
+              departure_time: "now",
+              include_synthetic_preview: Boolean(overrideSynthetic),
+            },
             controller.signal
           );
+
       setVResponse(data);
-      const focusId = overrides.focusVenueId || null;
-      const focusRec = focusId
-        ? (data.recommendations || []).find((r) => r.venue?.id === focusId)
-        : null;
+      setResultsMode("explore");
+      setExploreDestinationLabel(trimmed);
+      setDetailModalTarget(null);
       const firstMapped = (data.recommendations || []).find(
         (r) =>
           r.venue?.coordinates &&
           typeof r.venue.coordinates.latitude === "number"
       );
-      if (focusRec) {
-        setSelectedVenueId(focusRec.venue.id);
-        setDetailModalTarget({ source: "explore", venueId: focusRec.venue.id });
-        setTimeout(() => {
-          const el = document.getElementById(`venue-${focusRec.venue.id}`);
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }, 80);
-      } else {
-        setDetailModalTarget(null);
-        setSelectedVenueId(firstMapped ? firstMapped.venue.id : null);
-        setTimeout(() => {
-          const resultsEl = document.querySelector(".results-workspace");
-          if (resultsEl) {
-            resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }, 80);
-      }
+      setSelectedVenueId(firstMapped ? firstMapped.venue.id : null);
+      setExploreModalOpen(false);
+      setActiveView("results");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      setVResponse(null);
+      if (err.name === "AbortError") {
+        setExploreError("Request timed out while loading destinations. Please try again.");
+      } else {
+        setExploreError(
+          err.message || "Unable to load places for this destination right now."
+        );
+      }
+    } finally {
+      clearTimeout(timeoutId);
+      setExploreLoading(false);
+    }
+  }
+
+  async function handleExploreDestinationsSubmit(event) {
+    if (event) event.preventDefault();
+    if (exploreLoading) return;
+    await runExploreDestinationQuery(exploreDestination);
+  }
+
+  // =========================================================================
+  // JOURNEY 2: WHAT CAN I DO RIGHT NOW? (Existing Feature 1 Context Engine)
+  // =========================================================================
+  function buildPlannerInterestsAndCategories() {
+    const categories = new Set();
+    const tags = new Set(parseCommaList(customInterestsText, true));
+    for (const pillId of selectedInterestIds) {
+      const pill = PLANNER_INTEREST_PILLS.find((p) => p.id === pillId);
+      if (!pill) continue;
+      if (pill.category) categories.add(pill.category);
+      for (const t of pill.tags) tags.add(t);
+    }
+    return {
+      preferredCategories: Array.from(categories),
+      interests: Array.from(tags),
+    };
+  }
+
+  function buildDepartureTimestamp() {
+    if (!travelDate) return "now";
+    const hh = String(Number(visitingHour) || 11).padStart(2, "0");
+    return `${travelDate}T${hh}:00:00+05:30`;
+  }
+
+  async function runPlannerQuery(overrides = {}) {
+    setVValidationError(null);
+    setVApiError(null);
+
+    const effLocation = (overrides.location ?? vLocation).trim();
+    const effDest = (overrides.travelDestination ?? travelDestination).trim();
+    const effTime = overrides.availableTime ?? vAvailableTime;
+    const effBudget = overrides.budget ?? vBudget;
+    const effGroup = overrides.groupSize ?? vGroupSize;
+    const effDist = overrides.maxDistance ?? vMaxDistance;
+    const effSynthetic =
+      overrides.syntheticPreview !== undefined
+        ? overrides.syntheticPreview
+        : syntheticPreview;
+    const effOfferingsText =
+      overrides.selectedOfferingsText ?? vSelectedOfferingsText;
+
+    if (effLocation.length < 2) {
+      setVValidationError("Starting location must contain at least 2 characters.");
+      return;
+    }
+    if (effDest && effDest.length < 2) {
+      setVValidationError("Travel destination must contain at least 2 characters.");
+      return;
+    }
+    const parsedTime = Number(effTime);
+    if (!Number.isInteger(parsedTime) || parsedTime < 1 || parsedTime > 1440) {
+      setVValidationError(
+        "Available time must be a whole number between 1 and 1440 minutes."
+      );
+      return;
+    }
+    const parsedBudget = Number(effBudget);
+    if (String(effBudget).trim() === "" || Number.isNaN(parsedBudget) || parsedBudget < 0) {
+      setVValidationError("Budget per person must be 0 or greater.");
+      return;
+    }
+    const parsedGroup = Number(effGroup);
+    if (!Number.isInteger(parsedGroup) || parsedGroup < 1 || parsedGroup > 50) {
+      setVValidationError("Group size must be between 1 and 50 people.");
+      return;
+    }
+    const parsedDist = Number(effDist);
+    if (Number.isNaN(parsedDist) || parsedDist <= 0 || parsedDist > 200) {
+      setVValidationError("Max distance must be between 0.1 and 200 km.");
+      return;
+    }
+
+    const { preferredCategories, interests } = buildPlannerInterestsAndCategories();
+    const targetDestination = effDest || effLocation;
+    const useBelagaviEngine =
+      !effSynthetic &&
+      (isBelagaviScopeText(targetDestination) ||
+        (!effDest && (useCoordinates || isBelagaviScopeText(effLocation))));
+
+    setVLoading(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 45000);
+
+    try {
+      let data;
+      if (useBelagaviEngine) {
+        // Keep starting location for route estimates; if user entered a Belagavi sub-destination
+        // distinct from their origin (e.g. origin="Tilakwadi", destination="Gokak"), fold it into interests if helpful
+        const originForEngine = isBelagaviScopeText(effLocation) || useCoordinates
+          ? effLocation
+          : targetDestination;
+
+        const payload = {
+          location: originForEngine,
+          coordinates: useCoordinates
+            ? {
+                latitude: Number(latitude),
+                longitude: Number(longitude),
+                is_verified: coordsVerified,
+              }
+            : null,
+          available_time_minutes: parsedTime,
+          budget: String(effBudget).trim(),
+          group_size: parsedGroup,
+          interests,
+          preferred_categories: vSurpriseMe ? [] : preferredCategories,
+          surprise_me: vSurpriseMe,
+          selected_offering_ids: parseCommaList(effOfferingsText, false),
+          facility_filters: vFacilityFilters,
+          max_distance_km: parsedDist,
+          weather_condition: vWeatherCondition || null,
+          include_unknown_prices: vIncludeUnknownPrices,
+          experience_preference: (vExperiencePreference || "").trim() || null,
+          departure_time: buildDepartureTimestamp(),
+        };
+        data = await postVenueDiscovery(
+          "/belagavi-preview-recommendations",
+          payload,
+          controller.signal
+        );
+      } else {
+        data = await postIndiaHeatmap(
+          {
+            destination: targetDestination,
+            date: travelDate,
+            hour: Number(visitingHour) || 11,
+            preferred_categories: vSurpriseMe ? [] : preferredCategories,
+            interests,
+            origin_location: effLocation,
+            origin_coordinates:
+              useCoordinates && coordsVerified
+                ? {
+                    latitude: Number(latitude),
+                    longitude: Number(longitude),
+                    is_verified: true,
+                  }
+                : null,
+            available_time_minutes: parsedTime,
+            max_distance_km: parsedDist,
+            departure_time: buildDepartureTimestamp(),
+            include_synthetic_preview: Boolean(effSynthetic),
+          },
+          controller.signal
+        );
+      }
+
+      setVResponse(data);
+      setResultsMode("planner");
+      setDeckIndex(0);
+      setDetailModalTarget(null);
+      const firstMapped = (data.recommendations || []).find(
+        (r) =>
+          r.venue?.coordinates &&
+          typeof r.venue.coordinates.latitude === "number"
+      );
+      setSelectedVenueId(firstMapped ? firstMapped.venue.id : null);
+      setPlannerModalOpen(false);
+      setActiveView("results");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
       if (err.name === "AbortError") {
         setVApiError(
           "Request timed out while waiting for the backend (45s limit). Try narrowing your radius or filters."
@@ -474,215 +773,10 @@ function App() {
     }
   }
 
-  async function handleExploreNow(event) {
+  async function handlePlanExperienceSubmit(event) {
     if (event) event.preventDefault();
-    const parsed = parseQuickDiscoveryPrompt(quickPrompt);
-    const nextLocation = parsed.location ?? vLocation;
-    const nextInterests =
-      parsed.interests !== undefined ? parsed.interests : vInterestsText;
-    const nextTime = parsed.availableTime ?? vAvailableTime;
-    const nextDist = parsed.maxDistance ?? vMaxDistance;
-    const nextExp =
-      parsed.experiencePreference !== undefined
-        ? parsed.experiencePreference
-        : vExperiencePreference;
-
-    if (parsed.location) {
-      setVLocation(parsed.location);
-      if (useCoordinates || latitude || longitude) {
-        setUseCoordinates(false);
-        setLatitude("");
-        setLongitude("");
-        setCoordsVerified(false);
-        setGpsStatusMsg(null);
-      }
-    }
-    if (parsed.interests !== undefined) setVInterestsText(parsed.interests);
-    if (parsed.availableTime) setVAvailableTime(parsed.availableTime);
-    if (parsed.maxDistance) setVMaxDistance(parsed.maxDistance);
-    if (parsed.experiencePreference !== undefined) {
-      setVExperiencePreference(parsed.experiencePreference);
-    }
-
-    setVSurpriseMe(false);
-    await submitVenueQuery({
-      mode: "belagavi-preview",
-      location: nextLocation,
-      interestsText: nextInterests,
-      availableTime: nextTime,
-      maxDistance: nextDist,
-      experiencePreference: nextExp,
-      surpriseMe: false,
-      overrideCoordinatesNull: Boolean(parsed.location),
-    });
-  }
-
-  async function handleSelectVisualInterest(option) {
-    const togglingOff = selectedVisualInterest === option.id;
-    if (togglingOff) {
-      setSelectedVisualInterest(null);
-      setVPreferredCategories([]);
-      setVInterestsText("");
-      setVSurpriseMe(false);
-      await submitVenueQuery({
-        mode: "belagavi-preview",
-        preferredCategories: [],
-        interestsText: "",
-        surpriseMe: false,
-      });
-      return;
-    }
-
-    setSelectedVisualInterest(option.id);
-    setQuickPrompt("");
-    const nextCategories = [option.category];
-    const nextInterests = option.interestTags.join(", ");
-    setVPreferredCategories(nextCategories);
-    setVInterestsText(nextInterests);
-    setVSurpriseMe(false);
-
-    await submitVenueQuery({
-      mode: "belagavi-preview",
-      preferredCategories: nextCategories,
-      interestsText: nextInterests,
-      surpriseMe: false,
-    });
-  }
-
-  async function handleSelectFeaturedDestination(dest) {
-    const currentDist = Number(vMaxDistance) || 15;
-    const nextDist = String(Math.max(currentDist, dest.minDistanceKm || 15));
-    const nextCategories = [dest.category];
-
-    setSelectedVisualInterest(dest.visualInterestId || null);
-    setQuickPrompt("");
-    if (dest.locationOverride) {
-      setVLocation(dest.locationOverride);
-    }
-    setVPreferredCategories(nextCategories);
-    setVInterestsText(dest.interestsText);
-    setVMaxDistance(nextDist);
-    setVSurpriseMe(false);
-
-    await submitVenueQuery({
-      mode: "belagavi-preview",
-      location: dest.locationOverride || vLocation,
-      preferredCategories: nextCategories,
-      interestsText: dest.interestsText,
-      maxDistance: nextDist,
-      surpriseMe: false,
-      focusVenueId: dest.venueId || null,
-      overrideCoordinatesNull: Boolean(dest.locationOverride),
-    });
-  }
-
-  async function handleExploreEverything() {
-    setSelectedVisualInterest(null);
-    setQuickPrompt("");
-    setVPreferredCategories([]);
-    setVInterestsText("");
-    setVSurpriseMe(true);
-    await submitVenueQuery({
-      mode: "belagavi-preview",
-      preferredCategories: [],
-      interestsText: "",
-      surpriseMe: true,
-    });
-  }
-
-  function handleUseBrowserGps() {
-    setGpsStatusMsg(null);
-    if (!navigator.geolocation) {
-      setGpsStatusMsg(
-        "Browser GPS unavailable here. Enter a Belagavi locality or open Customize for manual coordinates."
-      );
-      return;
-    }
-    setGpsLoading(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const latFixed = pos.coords.latitude.toFixed(6);
-        const lonFixed = pos.coords.longitude.toFixed(6);
-        const acc =
-          typeof pos.coords.accuracy === "number"
-            ? ` (±${Math.round(pos.coords.accuracy)}m)`
-            : "";
-        setUseCoordinates(true);
-        setLatitude(latFixed);
-        setLongitude(lonFixed);
-        setCoordsVerified(true);
-        setGpsLoading(false);
-        setGpsStatusMsg(`GPS active: ${latFixed}, ${lonFixed}${acc}`);
-      },
-      (geoErr) => {
-        setGpsLoading(false);
-        if (geoErr && geoErr.code === 1) {
-          setGpsStatusMsg(
-            "GPS permission denied. Type a Belagavi locality (e.g. Tilakwadi) or enter manual coordinates in Customize."
-          );
-        } else if (geoErr && geoErr.code === 3) {
-          setGpsStatusMsg(
-            "GPS request timed out. You can still search with a Belagavi area name."
-          );
-        } else {
-          setGpsStatusMsg(
-            "Could not detect GPS right now. Enter a Belagavi area name instead."
-          );
-        }
-      },
-      { enableHighAccuracy: true, maximumAge: 60000, timeout: 10000 }
-    );
-  }
-
-  function handleClearCoordinates() {
-    setUseCoordinates(false);
-    setLatitude("");
-    setLongitude("");
-    setCoordsVerified(false);
-    setGpsStatusMsg(null);
-  }
-
-  function handleManualLocationChange(nextVal) {
-    setVLocation(nextVal);
-    if (useCoordinates || latitude || longitude) {
-      setUseCoordinates(false);
-      setLatitude("");
-      setLongitude("");
-      setCoordsVerified(false);
-      setGpsStatusMsg(null);
-    }
-  }
-
-  async function handleExploreNearSaved(areaLabel) {
-    const cleanArea = (areaLabel || "").trim() || "Belagavi";
-    setActiveView("explore");
-    setDiscoveryMode("belagavi-preview");
-    setShowCustomize(false);
-    setSelectedVisualInterest(null);
-    setQuickPrompt("");
-    setVLocation(cleanArea);
-    setUseCoordinates(false);
-    setLatitude("");
-    setLongitude("");
-    setCoordsVerified(false);
-    setGpsStatusMsg(null);
-    setVPreferredCategories([]);
-    setVInterestsText("");
-    setVSurpriseMe(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    await submitVenueQuery({
-      mode: "belagavi-preview",
-      location: cleanArea,
-      preferredCategories: [],
-      interestsText: "",
-      surpriseMe: true,
-      overrideCoordinatesNull: true,
-    });
-  }
-
-  async function handleApplyCustomize(event) {
-    event.preventDefault();
-    await submitVenueQuery();
+    if (vLoading) return;
+    await runPlannerQuery();
   }
 
   async function handleToggleCardOffering(offeringId) {
@@ -692,7 +786,11 @@ function App() {
       : [...current, offeringId];
     const nextText = updated.join(", ");
     setVSelectedOfferingsText(nextText);
-    await submitVenueQuery({ selectedOfferingsText: nextText });
+    if (activeView === "about" && discoveryMode === "venue-recommendations") {
+      await handleSampleVenueQuery({ selectedOfferingsText: nextText });
+    } else {
+      await runPlannerQuery({ selectedOfferingsText: nextText });
+    }
   }
 
   function handleToggleSaveVenue(rec) {
@@ -704,11 +802,63 @@ function App() {
       return [
         {
           ...rec,
-          _savedOriginLabel: vResponse?.request_summary?.location || vLocation,
+          _savedOriginLabel:
+            vResponse?.request_summary?.location ||
+            exploreDestinationLabel ||
+            vLocation,
         },
         ...prev,
       ];
     });
+  }
+
+  async function handleExploreNearSaved(areaLabel) {
+    const cleanArea = (areaLabel || "").trim() || "Belagavi";
+    setExploreDestination(cleanArea);
+    await runExploreDestinationQuery(cleanArea);
+  }
+
+  // =========================================================================
+  // ABOUT -> SAMPLE VENUES & LEGACY API DEMOS (Preserved)
+  // =========================================================================
+  async function handleSampleVenueQuery(overrides = {}) {
+    if (vLoading) return;
+    setVValidationError(null);
+    setVApiError(null);
+    const effOfferingsText =
+      overrides.selectedOfferingsText ?? vSelectedOfferingsText;
+
+    const payload = {
+      location: (vLocation || "Sample Central Zone").trim(),
+      coordinates: null,
+      available_time_minutes: Number(vAvailableTime) || 120,
+      budget: String(vBudget || "500").trim(),
+      group_size: Number(vGroupSize) || 2,
+      interests: parseCommaList(vInterestsText, true),
+      preferred_categories: vSurpriseMe ? [] : vPreferredCategories,
+      surprise_me: vSurpriseMe,
+      selected_offering_ids: parseCommaList(effOfferingsText, false),
+      facility_filters: vFacilityFilters,
+      max_distance_km: Number(vMaxDistance) || 15,
+      weather_condition: vWeatherCondition || null,
+      include_unknown_prices: vIncludeUnknownPrices,
+      experience_preference: (vExperiencePreference || "").trim() || null,
+      departure_time:
+        vDepartureMode === "custom" && vCustomDeparture.trim()
+          ? vCustomDeparture.trim()
+          : "now",
+    };
+
+    setVLoading(true);
+    try {
+      const data = await postVenueDiscovery("/venue-recommendations", payload);
+      setSampleResponse(data);
+    } catch (err) {
+      setSampleResponse(null);
+      setVApiError(err.message || "Failed to load sample recommendations.");
+    } finally {
+      setVLoading(false);
+    }
   }
 
   async function handleLegacyRecommendations(event) {
@@ -728,9 +878,7 @@ function App() {
     const parsedDist = Number(legacyMaxDistance);
     if (!Number.isInteger(parsedTime) || parsedTime < 1 || parsedTime > 1440) {
       setLegacyResponse(null);
-      setLegacyValidationError(
-        "Available time must be between 1 and 1440 minutes."
-      );
+      setLegacyValidationError("Available time must be between 1 and 1440 minutes.");
       return;
     }
     if (Number.isNaN(parsedBudget) || parsedBudget < 0) {
@@ -749,26 +897,22 @@ function App() {
       return;
     }
 
-    const payload = {
-      location: legacyLocation.trim(),
-      available_time_minutes: parsedTime,
-      budget: parsedBudget,
-      group_size: parsedGroup,
-      interests: parseCommaList(legacyInterestsText, true),
-      preferred_categories: legacyCategories,
-      max_distance_km: parsedDist,
-      weather_condition: legacyWeather || null,
-    };
-
     setLegacyLoading(true);
     try {
-      const data = await postLegacyRecommendations(payload);
+      const data = await postLegacyRecommendations({
+        location: legacyLocation.trim(),
+        available_time_minutes: parsedTime,
+        budget: parsedBudget,
+        group_size: parsedGroup,
+        interests: parseCommaList(legacyInterestsText, true),
+        preferred_categories: legacyCategories,
+        max_distance_km: parsedDist,
+        weather_condition: legacyWeather || null,
+      });
       setLegacyResponse(data);
     } catch (err) {
       setLegacyResponse(null);
-      setLegacyApiError(
-        err.message || "Failed to connect to FastAPI /recommendations."
-      );
+      setLegacyApiError(err.message || "Failed to connect to FastAPI /recommendations.");
     } finally {
       setLegacyLoading(false);
     }
@@ -793,75 +937,112 @@ function App() {
     }
   }
 
-  const activeVenueInterests = parseCommaList(vInterestsText, true);
   const activeSelectedOfferings = parseCommaList(vSelectedOfferingsText, false);
   const activeLegacyInterests = parseCommaList(legacyInterestsText, true);
-  const locationLooksLikeActivity = hasActivityKeywordWithoutPlace(vLocation);
-  const shortTimeWarning =
-    vAvailableTime.trim() !== "" &&
-    Number(vAvailableTime) > 0 &&
-    Number(vAvailableTime) < 15;
-
-  const interestSuggestions = isBelagaviTab
-    ? BELAGAVI_INTEREST_SUGGESTIONS
-    : SAMPLE_INTEREST_SUGGESTIONS;
-  const offeringPresets = isBelagaviTab
-    ? BELAGAVI_OFFERING_IDS
-    : SAMPLE_OFFERING_IDS;
+  const savedVenueIds = new Set(savedRecommendations.map((r) => r.venue.id));
 
   const zeroInterestOverlap =
     vResponse &&
     vResponse.total_matches > 0 &&
     vResponse.request_summary?.interests?.length > 0 &&
+    (vResponse.extended_interest_matches || []).length === 0 &&
     vResponse.recommendations.every(
       (rec) => rec.interest_match_type === "general_fallback"
     );
-
-  const savedVenueIds = new Set(savedRecommendations.map((r) => r.venue.id));
 
   const activeDetailRec = detailModalTarget
     ? detailModalTarget.source === "saved"
       ? savedRecommendations.find(
           (r) => r.venue?.id === detailModalTarget.venueId
         ) || null
-      : (vResponse?.recommendations || []).find(
+      : detailModalTarget.source === "sample"
+      ? (sampleResponse?.recommendations || []).find(
           (r) => r.venue?.id === detailModalTarget.venueId
         ) || null
+      : [
+          ...(vResponse?.recommendations || []),
+          ...(vResponse?.extended_interest_matches || []),
+        ].find((r) => r.venue?.id === detailModalTarget.venueId) ||
+        (() => {
+          const ex = (vResponse?.excluded_interest_matches || []).find(
+            (e) => e.venue_id === detailModalTarget.venueId
+          );
+          if (!ex?.venue) return null;
+          return {
+            venue: ex.venue,
+            recommendation_mode: "venue_only",
+            primary_offering: null,
+            mandatory_offerings: [],
+            selected_offerings: [],
+            optional_offerings: [],
+            cost_breakdown: {
+              venue_entry_group_cost: "0.00",
+              mandatory_offerings_group_cost: "0.00",
+              selected_offerings_group_cost: "0.00",
+              total_group_cost: "0.00",
+              total_per_person_cost: "0.00",
+              has_unknown_price_component:
+                ex.venue.entry_charge?.verification_status !== "verified",
+              is_final_total_confirmed:
+                ex.venue.entry_charge?.verification_status === "verified",
+              budget_fit_status: "conditional_unknown_prices",
+            },
+            distance_km: ex.distance_km ?? null,
+            distance_type: ex.distance_type || "unavailable",
+            approximate_proximity_km: ex.approximate_proximity_km ?? null,
+            outbound_travel_minutes: ex.outbound_travel_minutes ?? null,
+            expected_arrival_at_ist: ex.expected_arrival_at_ist ?? null,
+            interest_match_type: "direct_match",
+            constraint_warnings:
+              Array.isArray(ex.constraint_warnings) &&
+              ex.constraint_warnings.length > 0
+                ? ex.constraint_warnings
+                : ex.constraint_label
+                ? [ex.constraint_label]
+                : [],
+            suitability_reasons: [ex.exclusion_reason],
+          };
+        })()
     : null;
 
   function handleLocateFromModal(venueId) {
     setSelectedVenueId(venueId);
+    setRevealMapNonce((n) => n + 1);
     setTimeout(() => {
       const targetId =
-        typeof window !== "undefined" && window.innerWidth <= 1040
+        resultsMode === "planner" ||
+        (typeof window !== "undefined" && window.innerWidth <= 1040)
           ? "results-map-panel"
           : `venue-${venueId}`;
       const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-    }, 60);
+    }, 90);
   }
 
-  const sharedPlannerProps = {
+  const sharedSamplePlannerProps = {
     vLocation,
     setVLocation: handleManualLocationChange,
-    locationLooksLikeActivity,
+    locationLooksLikeActivity: hasActivityKeywordWithoutPlace(vLocation),
     useCoordinates,
-    setUseCoordinates,
+    setUseCoordinates: () => {},
     latitude,
-    setLatitude,
+    setLatitude: () => {},
     longitude,
-    setLongitude,
+    setLongitude: () => {},
     coordsVerified,
-    setCoordsVerified,
+    setCoordsVerified: () => {},
     gpsStatusMsg,
     gpsLoading,
     onUseBrowserGps: handleUseBrowserGps,
     onClearCoordinates: handleClearCoordinates,
     vAvailableTime,
     setVAvailableTime,
-    shortTimeWarning,
+    shortTimeWarning:
+      vAvailableTime.trim() !== "" &&
+      Number(vAvailableTime) > 0 &&
+      Number(vAvailableTime) < 15,
     vBudget,
     setVBudget,
     vGroupSize,
@@ -874,8 +1055,11 @@ function App() {
     setVCustomDeparture,
     vInterestsText,
     setVInterestsText,
-    activeVenueInterests,
-    interestSuggestions,
+    activeVenueInterests: parseCommaList(vInterestsText, true),
+    interestSuggestions:
+      discoveryMode === "belagavi-preview"
+        ? BELAGAVI_INTEREST_SUGGESTIONS
+        : SAMPLE_INTEREST_SUGGESTIONS,
     onToggleCommaTag: toggleCommaTag,
     vPreferredCategories,
     setVPreferredCategories,
@@ -891,253 +1075,470 @@ function App() {
     vSelectedOfferingsText,
     setVSelectedOfferingsText,
     activeSelectedOfferings,
-    offeringPresets,
+    offeringPresets:
+      discoveryMode === "belagavi-preview"
+        ? BELAGAVI_OFFERING_IDS
+        : SAMPLE_OFFERING_IDS,
     vIncludeUnknownPrices,
     setVIncludeUnknownPrices,
     vLoading,
-    onApply: handleApplyCustomize,
+    onApply: (e) => {
+      e.preventDefault();
+      handleSampleVenueQuery();
+    },
   };
+
+  if (authChecking) {
+    return (
+      <div className="auth-gateway-screen" role="status">
+        <div className="wander-modal-card auth-modal-card is-standalone-gate">
+          <div className="wander-modal-header">
+            <span className="wander-modal-eyebrow">WANDER-AI</span>
+            <h2>Restoring your session...</h2>
+            <p>Checking authentication and saved travel origin.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <AuthModal
+        isOpen
+        standalone
+        initialMode={authInitialMode}
+        onAuthSuccess={handleAuthSuccess}
+      />
+    );
+  }
+
+  const onboardingIncomplete =
+    onboardingModalOpen || !authUser.onboarding_completed;
+
+  if (onboardingIncomplete) {
+    return (
+      <LocationOnboardingModal
+        isOpen
+        standalone
+        initialOrigin={vLocation !== "Belagavi" ? vLocation : ""}
+        gpsLoading={gpsLoading}
+        gpsError={onboardingGpsError}
+        onUseBrowserGps={async () => {
+          const res = await requestBrowserLocation({
+            persist: true,
+            onboardingCompleted: true,
+            onUserUpdated: setAuthUser,
+          });
+          if (res.ok) {
+            setOnboardingModalOpen(false);
+          }
+        }}
+        onSaveManualOrigin={async (manualOrigin) => {
+          await setManualOrigin(manualOrigin, {
+            persist: true,
+            onboardingCompleted: true,
+            onUserUpdated: setAuthUser,
+          });
+          setOnboardingModalOpen(false);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="page-root">
       <Navbar
         activeView={activeView}
+        scrollProgress={homeScrollProgress}
         onNavigate={handleNavigate}
-        currentLocationLabel={vLocation}
+        onOpenExploreModal={openExploreHub}
+        onOpenAboutSection={handleOpenAboutSection}
         savedCount={savedRecommendations.length}
-        useCoordinates={useCoordinates}
+        authUser={authUser}
+        liveCrowdState={liveCrowdState}
+        onOpenAuthModal={(mode = "login") => {
+          setAuthInitialMode(mode);
+          setAuthModalOpen(true);
+        }}
+        onLogout={handleLogout}
       />
 
-      <main className="app-shell">
-        {activeView === "explore" && (
-          <div className="explore-stack">
-            <LandingHome
-              quickPrompt={quickPrompt}
-              setQuickPrompt={setQuickPrompt}
-              selectedVisualInterest={selectedVisualInterest}
-              onSelectVisualInterest={handleSelectVisualInterest}
-              onSelectFeaturedDestination={handleSelectFeaturedDestination}
-              vLocation={vLocation}
-              setVLocation={handleManualLocationChange}
-              travelDate={travelDate}
-              setTravelDate={setTravelDate}
-              visitingHour={visitingHour}
-              setVisitingHour={setVisitingHour}
-              useCoordinates={useCoordinates}
-              gpsLoading={gpsLoading}
-              gpsStatusMsg={gpsStatusMsg}
-              onUseBrowserGps={handleUseBrowserGps}
-              onClearCoordinates={handleClearCoordinates}
-              vLoading={vLoading}
-              onExploreNow={handleExploreNow}
-              onExploreEverything={handleExploreEverything}
-              onToggleCustomize={() => setShowCustomize((prev) => !prev)}
-              showCustomize={showCustomize}
+      {activeView === "home" ? (
+        <main className="home-fullbleed">
+          <LandingHome
+            scrollProgress={homeScrollProgress}
+            onOpenExploreModal={openExploreModal}
+            onOpenPlannerModal={openPlannerModal}
+            onOpenFullAbout={() => handleNavigate("about")}
+          />
+        </main>
+      ) : (
+        <main className="app-shell with-nav-offset">
+          {activeView === "results" && (
+            <div className="explore-stack">
+              {vLoading && (
+                <div className="loading-state" role="status">
+                  Finding matching experiences and computing route estimates...
+                </div>
+              )}
+
+              {!vLoading && vResponse && (
+                <ResultsSection
+                  vResponse={vResponse}
+                  resultsMode={resultsMode}
+                  exploreDestinationLabel={exploreDestinationLabel}
+                  deckIndex={deckIndex}
+                  onChangeDeckIndex={setDeckIndex}
+                  revealMapNonce={revealMapNonce}
+                  zeroInterestOverlap={zeroInterestOverlap}
+                  activeSelectedOfferings={activeSelectedOfferings}
+                  onToggleCardOffering={handleToggleCardOffering}
+                  selectedVenueId={selectedVenueId}
+                  onSelectVenueId={setSelectedVenueId}
+                  onOpenDetails={(rec) =>
+                    setDetailModalTarget({
+                      source: "results",
+                      venueId: rec.venue.id,
+                    })
+                  }
+                  savedVenueIds={savedVenueIds}
+                  onToggleSaveVenue={handleToggleSaveVenue}
+                  showMap
+                  liveCrowdState={liveCrowdState}
+                  originLabel={vLocation}
+                  onApplyOriginInExplore={async (nextOrigin) => {
+                    const cleaned = (nextOrigin || "").trim();
+                    await setManualOrigin(cleaned, {
+                      persist: true,
+                      onboardingCompleted: true,
+                      onUserUpdated: setAuthUser,
+                    });
+                    await runExploreDestinationQuery(
+                      exploreDestinationLabel || exploreDestination || "Belagavi",
+                      syntheticPreview,
+                      { originText: cleaned, useCoordinates: false, coordinates: null }
+                    );
+                  }}
+                  onUseGpsInExplore={async () => {
+                    const res = await requestBrowserLocation({
+                      persist: true,
+                      onboardingCompleted: true,
+                      onUserUpdated: setAuthUser,
+                    });
+                    if (res.ok && res.coordinates) {
+                      await runExploreDestinationQuery(
+                        exploreDestinationLabel || exploreDestination || "Belagavi",
+                        syntheticPreview,
+                        {
+                          originText: res.originLabel,
+                          useCoordinates: true,
+                          coordinates: res.coordinates,
+                        }
+                      );
+                    }
+                  }}
+                  onUseBrowserGps={handleUseBrowserGps}
+                  onApplyOriginInPlanner={async (nextOrigin) => {
+                    const cleaned = (nextOrigin || "").trim();
+                    await setManualOrigin(cleaned, {
+                      persist: cleaned.length >= 2,
+                      onboardingCompleted: true,
+                      onUserUpdated: setAuthUser,
+                    });
+                    if (cleaned.length >= 2) {
+                      await runPlannerQuery({ location: cleaned });
+                    }
+                  }}
+                  onUseGpsInPlanner={async () => {
+                    const res = await requestBrowserLocation({
+                      persist: true,
+                      onboardingCompleted: true,
+                      onUserUpdated: setAuthUser,
+                    });
+                    if (res.ok && res.coordinates) {
+                      await runPlannerQuery({ location: res.originLabel });
+                    }
+                  }}
+                  gpsLoading={gpsLoading}
+                  onOpenExploreModal={openExploreModal}
+                  onSearchExploreDestination={(nextDest) =>
+                    runExploreDestinationQuery(nextDest)
+                  }
+                  onOpenPlannerModal={openPlannerModal}
+                  onExpandRadius={async (nextKm = 120) => {
+                    setVMaxDistance(String(nextKm));
+                    await runPlannerQuery({ maxDistance: nextKm });
+                  }}
+                  onBackHome={() => handleNavigate("home")}
+                  onToggleSyntheticPreview={async () => {
+                    const next = !syntheticPreview;
+                    setSyntheticPreview(next);
+                    if (resultsMode === "explore") {
+                      await runExploreDestinationQuery(
+                        exploreDestinationLabel || exploreDestination,
+                        next
+                      );
+                    } else {
+                      await runPlannerQuery({ syntheticPreview: next });
+                    }
+                  }}
+                />
+              )}
+            </div>
+          )}
+
+          {activeView === "discoveries" && (
+            <MyDiscoveriesView
+              savedRecommendations={savedRecommendations}
+              onToggleSaveVenue={handleToggleSaveVenue}
+              onOpenSavedDetails={(rec) =>
+                setDetailModalTarget({ source: "saved", venueId: rec.venue.id })
+              }
+              onExploreNearSaved={handleExploreNearSaved}
+              onClearSaved={() => setSavedRecommendations([])}
+              onBackToExplore={() => handleNavigate("home")}
             />
+          )}
 
-            {showCustomize && (
-              <CustomizeDrawer
-                {...sharedPlannerProps}
-                isBelagaviTab
-                onClose={() => setShowCustomize(false)}
-              />
-            )}
-
-            {vValidationError && (
-              <div className="alert error" role="alert">
-                <strong>Please check inputs:</strong> {vValidationError}
-              </div>
-            )}
-
-            {vApiError && (
-              <div className="alert error" role="alert">
-                <strong>Unable to load recommendations right now:</strong>{" "}
-                {vApiError}
-              </div>
-            )}
-
-            {vLoading && (
-              <div className="loading-state" role="status">
-                Finding matching Belagavi destinations and computing road route
-                estimates...
-              </div>
-            )}
-
-            {!vLoading && isBelagaviTab && (
-              <ResultsSection
-                vResponse={vResponse}
-                zeroInterestOverlap={zeroInterestOverlap}
-                activeSelectedOfferings={activeSelectedOfferings}
-                onToggleCardOffering={handleToggleCardOffering}
-                selectedVenueId={selectedVenueId}
-                onSelectVenueId={setSelectedVenueId}
-                onOpenDetails={(rec) =>
+          {activeView === "about" && (
+            <AboutAndDemosView
+              healthState={healthState}
+              onRecheckHealth={checkHealth}
+              demoProps={{
+                onActivateSampleVenues: () => {
+                  setDiscoveryMode("venue-recommendations");
+                  setVLocation("Sample Central Zone");
+                  setVAvailableTime("120");
+                  setVBudget("500");
+                  setVGroupSize("2");
+                  setVMaxDistance("15");
+                  setVInterestsText("board games, coffee");
+                  setVIncludeUnknownPrices(false);
+                },
+                vValidationError,
+                vApiError,
+                vLoading,
+                vResponse: sampleResponse,
+                zeroInterestOverlap: false,
+                activeSelectedOfferings,
+                onToggleCardOffering: handleToggleCardOffering,
+                selectedVenueId,
+                onSelectVenueId: setSelectedVenueId,
+                onOpenDetails: (rec) =>
                   setDetailModalTarget({
-                    source: "explore",
+                    source: "sample",
                     venueId: rec.venue.id,
-                  })
-                }
-                savedVenueIds={savedVenueIds}
-                onToggleSaveVenue={handleToggleSaveVenue}
-                showMap
-                onUseBrowserGps={handleUseBrowserGps}
-                gpsLoading={gpsLoading}
-                onToggleSyntheticPreview={async () => {
-                  const next = !syntheticPreview;
-                  setSyntheticPreview(next);
-                  await submitVenueQuery({
-                    mode: "belagavi-preview",
-                    syntheticPreview: next,
-                  });
-                }}
-              />
-            )}
+                  }),
+                savedVenueIds,
+                onToggleSaveVenue: handleToggleSaveVenue,
+              }}
+              sampleProps={sharedSamplePlannerProps}
+              legacyFinderProps={{
+                legacyLocation,
+                setLegacyLocation,
+                legacyTime,
+                setLegacyTime,
+                legacyBudget,
+                setLegacyBudget,
+                legacyGroupSize,
+                setLegacyGroupSize,
+                legacyMaxDistance,
+                setLegacyMaxDistance,
+                legacyWeather,
+                setLegacyWeather,
+                legacyInterestsText,
+                setLegacyInterestsText,
+                activeLegacyInterests,
+                onToggleCommaTag: toggleCommaTag,
+                legacyCategories,
+                setLegacyCategories,
+                onToggleListItem: toggleListItem,
+                legacyLoading,
+                legacyValidationError,
+                legacyApiError,
+                legacyResponse,
+                onSubmit: handleLegacyRecommendations,
+              }}
+              legacyDatasetProps={{
+                actCategoryFilter,
+                setActCategoryFilter,
+                actInterestFilter,
+                setActInterestFilter,
+                actLoading,
+                actError,
+                actResponse,
+                onSubmit: handleLoadActivities,
+              }}
+            />
+          )}
+        </main>
+      )}
+
+      {activeView !== "home" && (
+        <footer className="app-footer">
+          <div className="footer-brand-col">
+            <strong>WANDER-AI</strong>
+            <p>
+              Don&apos;t just travel. Discover what the world has waiting for you.
+            </p>
           </div>
-        )}
+          <div className="footer-links-col">
+            <button
+              type="button"
+              className="footer-link-btn"
+              onClick={() => handleNavigate("home")}
+            >
+              Home
+            </button>
+            <button
+              type="button"
+              className="footer-link-btn"
+              onClick={openExploreModal}
+            >
+              Explore
+            </button>
+            <button
+              type="button"
+              className="footer-link-btn"
+              onClick={() => handleNavigate("discoveries")}
+            >
+              My Discoveries ({savedRecommendations.length})
+            </button>
+            <button
+              type="button"
+              className="footer-link-btn"
+              onClick={() => handleNavigate("about")}
+            >
+              About
+            </button>
+          </div>
+          <div className="footer-meta-col">
+            <span>
+              OpenStreetMap · Geoapify Places · Belagavi Peak Crowd ML Model
+            </span>
+            <span>
+              Road route estimates &amp; annual/modeled crowd insights are not live
+              sensor feeds
+            </span>
+          </div>
+        </footer>
+      )}
 
-        {activeView === "discoveries" && (
-          <MyDiscoveriesView
-            savedRecommendations={savedRecommendations}
-            onToggleSaveVenue={handleToggleSaveVenue}
-            onOpenSavedDetails={(rec) =>
-              setDetailModalTarget({ source: "saved", venueId: rec.venue.id })
-            }
-            onExploreNearSaved={handleExploreNearSaved}
-            onClearSaved={() => setSavedRecommendations([])}
-            onBackToExplore={() => handleNavigate("explore")}
-          />
-        )}
+      {/* Button 1 Modal: Quick Destination Discovery */}
+      <ExploreDestinationsModal
+        isOpen={exploreModalOpen}
+        destination={exploreDestination}
+        setDestination={setExploreDestination}
+        loading={exploreLoading}
+        error={exploreError}
+        onSubmit={handleExploreDestinationsSubmit}
+        onClose={() => setExploreModalOpen(false)}
+      />
 
-        {activeView === "about" && (
-          <AboutAndDemosView
-            healthState={healthState}
-            onRecheckHealth={checkHealth}
-            demoProps={{
-              onActivateSampleVenues: () =>
-                switchDiscoveryMode("venue-recommendations"),
-              vValidationError,
-              vApiError,
-              vLoading,
-              vResponse,
-              zeroInterestOverlap,
-              activeSelectedOfferings,
-              onToggleCardOffering: handleToggleCardOffering,
-              selectedVenueId,
-              onSelectVenueId: setSelectedVenueId,
-              onOpenDetails: (rec) =>
-                setDetailModalTarget({
-                  source: "explore",
-                  venueId: rec.venue.id,
-                }),
-              savedVenueIds,
-              onToggleSaveVenue: handleToggleSaveVenue,
-            }}
-            sampleProps={sharedPlannerProps}
-            legacyFinderProps={{
-              legacyLocation,
-              setLegacyLocation,
-              legacyTime,
-              setLegacyTime,
-              legacyBudget,
-              setLegacyBudget,
-              legacyGroupSize,
-              setLegacyGroupSize,
-              legacyMaxDistance,
-              setLegacyMaxDistance,
-              legacyWeather,
-              setLegacyWeather,
-              legacyInterestsText,
-              setLegacyInterestsText,
-              activeLegacyInterests,
-              onToggleCommaTag: toggleCommaTag,
-              legacyCategories,
-              setLegacyCategories,
-              onToggleListItem: toggleListItem,
-              legacyLoading,
-              legacyValidationError,
-              legacyApiError,
-              legacyResponse,
-              onSubmit: handleLegacyRecommendations,
-            }}
-            legacyDatasetProps={{
-              actCategoryFilter,
-              setActCategoryFilter,
-              actInterestFilter,
-              setActInterestFilter,
-              actLoading,
-              actError,
-              actResponse,
-              onSubmit: handleLoadActivities,
-            }}
-          />
-        )}
-      </main>
+      {/* Button 2 Modal: Personalized Feature 1 Context Engine Planner */}
+      <PlanExperienceModal
+        isOpen={plannerModalOpen}
+        onClose={() => setPlannerModalOpen(false)}
+        onSubmit={handlePlanExperienceSubmit}
+        vLocation={vLocation}
+        setVLocation={handleManualLocationChange}
+        travelDestination={travelDestination}
+        setTravelDestination={setTravelDestination}
+        useCoordinates={useCoordinates}
+        gpsLoading={gpsLoading}
+        gpsStatusMsg={gpsStatusMsg}
+        onUseBrowserGps={handleUseBrowserGps}
+        onClearCoordinates={handleClearCoordinates}
+        selectedInterestIds={selectedInterestIds}
+        onToggleInterestPill={handleToggleInterestPill}
+        customInterestsText={customInterestsText}
+        setCustomInterestsText={setCustomInterestsText}
+        travelDate={travelDate}
+        setTravelDate={setTravelDate}
+        visitingHour={visitingHour}
+        setVisitingHour={setVisitingHour}
+        vAvailableTime={vAvailableTime}
+        setVAvailableTime={setVAvailableTime}
+        vBudget={vBudget}
+        setVBudget={setVBudget}
+        vGroupSize={vGroupSize}
+        setVGroupSize={setVGroupSize}
+        vMaxDistance={vMaxDistance}
+        setVMaxDistance={setVMaxDistance}
+        vWeatherCondition={vWeatherCondition}
+        setVWeatherCondition={setVWeatherCondition}
+        vExperiencePreference={vExperiencePreference}
+        setVExperiencePreference={setVExperiencePreference}
+        vSurpriseMe={vSurpriseMe}
+        setVSurpriseMe={setVSurpriseMe}
+        vFacilityFilters={vFacilityFilters}
+        onSetFacilityFilter={setFacilityFilter}
+        vIncludeUnknownPrices={vIncludeUnknownPrices}
+        setVIncludeUnknownPrices={setVIncludeUnknownPrices}
+        loading={vLoading}
+        validationError={vValidationError}
+        apiError={vApiError}
+      />
 
-      <footer className="app-footer">
-        <div className="footer-brand-col">
-          <strong>WANDER-AI · The Living Atlas</strong>
-          <p>
-            Explore smarter across Belagavi, Karnataka &amp; India — context-aware
-            discovery, verified provenance, and annual crowd intelligence.
-          </p>
-        </div>
-        <div className="footer-links-col">
-          <button
-            type="button"
-            className="footer-link-btn"
-            onClick={() => handleNavigate("explore")}
-          >
-            Explore
-          </button>
-          <button
-            type="button"
-            className="footer-link-btn"
-            onClick={() => handleNavigate("discoveries")}
-          >
-            My Discoveries ({savedRecommendations.length})
-          </button>
-          <button
-            type="button"
-            className="footer-link-btn"
-            onClick={() => handleNavigate("about")}
-          >
-            About &amp; Provenance
-          </button>
-        </div>
-        <div className="footer-meta-col">
-          <span>
-            OpenStreetMap · Geoapify Places · Ministry of Tourism &amp; ASI
-            Annual Statistics
-          </span>
-          <span>
-            Road route estimates &amp; annual crowd benchmarks are not live
-            traffic or live sensor counts
-          </span>
-        </div>
-      </footer>
+      <AuthModal
+        isOpen={authModalOpen}
+        initialMode={authInitialMode}
+        onAuthSuccess={handleAuthSuccess}
+        onClose={() => setAuthModalOpen(false)}
+      />
+
+      <LiveCrowdInvitation
+        isOpen={
+          Boolean(authUser) &&
+          !onboardingIncomplete &&
+          authUser.crowd_consent_status === "unset" &&
+          !crowdInviteDismissed &&
+          !liveCrowdState.sharingActive
+        }
+        onEnableSharing={async () => {
+          const updated = await updateCrowdConsent("accepted");
+          setAuthUser(updated);
+          setCrowdInviteDismissed(true);
+          liveCrowdState.startSharing();
+        }}
+        onNotNow={async () => {
+          const updated = await updateCrowdConsent("declined");
+          setAuthUser(updated);
+          setCrowdInviteDismissed(true);
+        }}
+      />
 
       <VenueDetailModal
         rec={activeDetailRec}
+        liveCrowdState={liveCrowdState}
         originLabel={
           detailModalTarget?.source === "saved"
             ? activeDetailRec?._savedOriginLabel || "Saved origin"
             : vResponse?.request_summary?.location || vLocation
         }
-        activeSelectedOfferings={activeSelectedOfferings}
-        onToggleOffering={
-          detailModalTarget?.source === "saved" ? null : handleToggleCardOffering
+        originCoordinates={
+          detailModalTarget?.source === "saved"
+            ? null
+            : vResponse?.resolved_origin_coordinates || globalCoordinates
+        }
+        departureTime={
+          resultsMode === "planner" ? buildDepartureTimestamp() : "now"
         }
         isSaved={
           activeDetailRec ? savedVenueIds.has(activeDetailRec.venue.id) : false
         }
         onToggleSave={handleToggleSaveVenue}
-        onLocateOnMap={
-          detailModalTarget?.source === "saved" ? null : handleLocateFromModal
-        }
         onClose={() => setDetailModalTarget(null)}
       />
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <LocationProvider>
+      <AppContent />
+    </LocationProvider>
+  );
+}

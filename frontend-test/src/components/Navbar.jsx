@@ -1,75 +1,122 @@
 import React, { useState } from "react";
+import { useGlobalLocation } from "../context/LocationContext";
 
 export default function Navbar({
   activeView,
+  scrollProgress = 0,
   onNavigate,
-  currentLocationLabel,
+  onOpenExploreModal,
+  onOpenAboutSection,
   savedCount,
-  useCoordinates = false,
+  authUser = null,
+  liveCrowdState = null,
+  onOpenAuthModal,
+  onLogout,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const globalLoc = useGlobalLocation();
+
+  const isHome = activeView === "home";
+  const clampedP = isHome ? Math.max(0, Math.min(1, scrollProgress)) : 1;
+  // Navbar background fades in smoothly during the second half of the scroll morph
+  const bgAlpha = isHome ? Math.max(0, Math.min(1, (clampedP - 0.42) / 0.45)) : 1;
+  const isLightBar = bgAlpha > 0.55;
+
+  // On medium tablets, gently shift centered links slightly right as top-left wordmark arrives
+  const navShiftPx = isHome ? Math.round(bgAlpha * 36) : 0;
 
   function go(view) {
     onNavigate(view);
     setMobileOpen(false);
   }
 
-  function handleJumpToLocation() {
-    go("explore");
-    setTimeout(() => {
-      const el = document.getElementById("heroLocationInput");
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        el.focus();
-      }
-    }, 80);
+  function handleExploreNav() {
+    setMobileOpen(false);
+    if (onOpenExploreModal) {
+      onOpenExploreModal();
+    } else {
+      go("results");
+    }
+  }
+
+  function handleAboutNav() {
+    setMobileOpen(false);
+    if (onOpenAboutSection) {
+      onOpenAboutSection();
+    } else {
+      go("about");
+    }
   }
 
   return (
-    <header className="top-nav-wrap">
-      <div className="top-nav">
-        <button
-          type="button"
-          className="brand-btn"
-          onClick={() => go("explore")}
-          aria-label="WANDER-AI Home"
-        >
-          <span className="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <circle
-                cx="12"
-                cy="12"
-                r="9.25"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <circle
-                cx="12"
-                cy="12"
-                r="2.2"
-                fill="#F36F52"
-              />
-              <path
-                d="M16.4 7.6L13.5 13.5L7.6 16.4L10.5 10.5L16.4 7.6Z"
-                stroke="#F2BD55"
-                strokeWidth="1.35"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span className="brand-text">
-            <strong>WANDER-AI</strong>
-            <span>Living Atlas · India &amp; Karnataka</span>
-          </span>
-        </button>
-
-        <nav className="nav-links" aria-label="Main navigation">
+    <header
+      className={`top-nav-wrap ${
+        isHome && bgAlpha < 0.05 ? "transparent-hero" : ""
+      } ${isLightBar ? "solid-bar" : "morphing-bar"}`}
+      style={
+        isHome
+          ? {
+              backgroundColor: `rgba(252, 253, 255, ${(0.95 * bgAlpha).toFixed(3)})`,
+              backdropFilter: bgAlpha > 0.1 ? `blur(${(14 * bgAlpha).toFixed(1)}px)` : "none",
+              borderBottom:
+                bgAlpha > 0.25
+                  ? `1px solid rgba(10, 22, 128, ${(0.12 * bgAlpha).toFixed(3)})`
+                  : "none",
+              boxShadow:
+                bgAlpha > 0.5
+                  ? `0 4px 20px rgba(10, 22, 128, ${(0.07 * bgAlpha).toFixed(3)})`
+                  : "none",
+            }
+          : undefined
+      }
+    >
+      <div className={`top-nav ${isHome ? "home-centered-nav" : ""}`}>
+        {/* On non-home views, render the settled top-left wordmark immediately */}
+        {!isHome ? (
           <button
             type="button"
-            className={`nav-link ${activeView === "explore" ? "active" : ""}`}
-            onClick={() => go("explore")}
+            className="brand-btn"
+            onClick={() => go("home")}
+            aria-label="WANDER-AI Home"
+          >
+            <span className="brand-wordmark-compact">WANDER-AI</span>
+          </button>
+        ) : (
+          <div className="brand-slot-spacer" aria-hidden="true" />
+        )}
+
+        <nav
+          className="nav-links"
+          aria-label="Main navigation"
+          style={
+            isHome && navShiftPx > 0
+              ? { transform: `translate3d(${navShiftPx}px, 0, 0)` }
+              : undefined
+          }
+        >
+          <button
+            type="button"
+            className={`nav-link ${activeView === "home" ? "active" : ""}`}
+            onClick={() => {
+              go("home");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            className={`nav-link ${activeView === "results" ? "active" : ""}`}
+            onClick={handleExploreNav}
           >
             Explore
+          </button>
+          <button
+            type="button"
+            className={`nav-link ${activeView === "about" ? "active" : ""}`}
+            onClick={handleAboutNav}
+          >
+            About
           </button>
           <button
             type="button"
@@ -80,34 +127,68 @@ export default function Navbar({
           >
             My Discoveries{savedCount > 0 ? ` (${savedCount})` : ""}
           </button>
-          <button
-            type="button"
-            className={`nav-link ${activeView === "about" ? "active" : ""}`}
-            onClick={() => go("about")}
-          >
-            About
-          </button>
         </nav>
 
         <div className="nav-right">
-          <button
-            type="button"
-            className={`loc-indicator ${useCoordinates ? "gps" : ""}`}
-            onClick={handleJumpToLocation}
-            title={
-              useCoordinates
-                ? "Using Browser GPS — click to change starting location"
-                : "Click to change starting location"
-            }
-          >
-            <span className="loc-pin-dot" aria-hidden="true" />
-            <span>
-              {useCoordinates
-                ? `GPS · ${currentLocationLabel || "Belagavi"}`
-                : currentLocationLabel || "Belagavi"}
-            </span>
-          </button>
-
+          {authUser ? (
+            <div className="nav-auth-group">
+              {authUser.onboarding_completed && (
+                <span
+                  className="nav-location-pill"
+                  title={
+                    globalLoc.coordinates
+                      ? `Global GPS: ${globalLoc.coordinates.latitude.toFixed(4)}, ${globalLoc.coordinates.longitude.toFixed(4)}`
+                      : `Global origin: ${globalLoc.originLabel}`
+                  }
+                >
+                  {globalLoc.coordinates
+                    ? "GPS Active"
+                    : globalLoc.originLabel || "Manual Origin"}
+                </span>
+              )}
+              {liveCrowdState?.sharingActive && (
+                <button
+                  type="button"
+                  className="nav-crowd-live-pill"
+                  onClick={liveCrowdState.stopSharing}
+                  title="Live Crowd Sharing Active — Click to Stop Sharing"
+                >
+                  ● Live Sharing · Stop Sharing
+                </button>
+              )}
+              <span className="nav-user-pill" title={authUser.email}>
+                {authUser.full_name}
+              </span>
+              {onLogout && (
+                <button
+                  type="button"
+                  className="nav-auth-btn subtle"
+                  onClick={onLogout}
+                >
+                  Logout
+                </button>
+              )}
+            </div>
+          ) : (
+            onOpenAuthModal && (
+              <div className="nav-auth-group">
+                <button
+                  type="button"
+                  className="nav-auth-btn subtle"
+                  onClick={() => onOpenAuthModal("login")}
+                >
+                  Log In
+                </button>
+                <button
+                  type="button"
+                  className="nav-auth-btn primary"
+                  onClick={() => onOpenAuthModal("signup")}
+                >
+                  Sign Up
+                </button>
+              </div>
+            )
+          )}
           <button
             type="button"
             className="mobile-menu-btn"
@@ -125,11 +206,32 @@ export default function Navbar({
           <button
             type="button"
             className={`mobile-nav-item ${
-              activeView === "explore" ? "active" : ""
+              activeView === "home" ? "active" : ""
             }`}
-            onClick={() => go("explore")}
+            onClick={() => {
+              go("home");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
           >
-            Explore India &amp; Karnataka
+            Home
+          </button>
+          <button
+            type="button"
+            className={`mobile-nav-item ${
+              activeView === "results" ? "active" : ""
+            }`}
+            onClick={handleExploreNav}
+          >
+            Explore
+          </button>
+          <button
+            type="button"
+            className={`mobile-nav-item ${
+              activeView === "about" ? "active" : ""
+            }`}
+            onClick={handleAboutNav}
+          >
+            About
           </button>
           <button
             type="button"
@@ -138,17 +240,59 @@ export default function Navbar({
             }`}
             onClick={() => go("discoveries")}
           >
-            My Discoveries ({savedCount})
+            My Discoveries{savedCount > 0 ? ` (${savedCount})` : ""}
           </button>
-          <button
-            type="button"
-            className={`mobile-nav-item ${
-              activeView === "about" ? "active" : ""
-            }`}
-            onClick={() => go("about")}
-          >
-            About
-          </button>
+          {authUser ? (
+            <>
+              {liveCrowdState?.sharingActive && (
+                <button
+                  type="button"
+                  className="mobile-nav-item"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    liveCrowdState.stopSharing();
+                  }}
+                >
+                  ● Live Crowd Sharing Active · Stop Sharing
+                </button>
+              )}
+              <button
+                type="button"
+                className="mobile-nav-item"
+                onClick={() => {
+                  setMobileOpen(false);
+                  if (onLogout) onLogout();
+                }}
+              >
+                Logout ({authUser.full_name})
+              </button>
+            </>
+          ) : (
+            onOpenAuthModal && (
+              <>
+                <button
+                  type="button"
+                  className="mobile-nav-item"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenAuthModal("login");
+                  }}
+                >
+                  Log In
+                </button>
+                <button
+                  type="button"
+                  className="mobile-nav-item"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenAuthModal("signup");
+                  }}
+                >
+                  Sign Up
+                </button>
+              </>
+            )
+          )}
         </div>
       )}
     </header>

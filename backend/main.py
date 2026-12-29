@@ -11,8 +11,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes.activities import router as activities_router
+from routes.auth import router as auth_router
 from routes.belagavi_preview import router as belagavi_preview_router
 from routes.crowd_predictor import router as crowd_predictor_router
+from routes.live_crowd import router as live_crowd_router
 from routes.recommendations import router as recommendations_router
 from routes.venue_recommendations import router as venue_recommendations_router
 
@@ -26,6 +28,8 @@ ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 DEFAULT_CORS_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
@@ -59,10 +63,12 @@ app.add_middleware(
 )
 
 app.include_router(activities_router)
+app.include_router(auth_router)
 app.include_router(recommendations_router)
 app.include_router(venue_recommendations_router)
 app.include_router(belagavi_preview_router)
 app.include_router(crowd_predictor_router)
+app.include_router(live_crowd_router)
 
 
 @app.get("/", tags=["General"])

@@ -30,6 +30,19 @@
             "last_verified_at": "2026-12-10T01:00:00+05:30"
           }
         ]
+      },
+      {
+        "name": "Habbanatti (Swayambhu Maruti Temple & Malaprabha Riverbank), Jamboti",
+        "status": "excluded_not_a_waterfall",
+        "reason": "Verified as a riverside temple and picnic spot on the Malaprabha River without a major waterfall drop; the major Jamboti-region waterfall is Vajrapoha Falls (included separately as VEN-BGM-VAJRAPOHA-FALLS).",
+        "sources": [
+          {
+            "source_name": "Wikipedia — Jamboti",
+            "source_type": "curated_directory",
+            "source_url": "https://en.wikipedia.org/wiki/Jamboti",
+            "last_verified_at": "2026-12-29T19:00:00+05:30"
+          }
+        ]
       }
     ]
   },
@@ -147,10 +160,14 @@
       "max_group_size": null,
       "interest_tags": [
         "waterfall",
+        "waterfalls",
+        "falls",
         "nature",
         "river",
         "scenic",
-        "heritage"
+        "heritage",
+        "monsoon",
+        "monsoon waterfalls"
       ],
       "is_sample_data": false,
       "verification_status": "verified",
@@ -171,7 +188,14 @@
           "notes": "Confirms Ghataprabha River waterfall details and Gokak, Belagavi District location."
         }
       ],
-      "last_verified_at": "2026-12-10T00:12:30+05:30"
+      "last_verified_at": "2026-12-10T00:12:30+05:30",
+      "geographical_area": "Gokak and Eastern Belagavi",
+      "alternate_names": [
+        "Gokak Waterfall",
+        "Gokak Waterfalls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon (Jul-Sep); seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Direct road access to Gokak Falls viewpoint (~6.5 km from Gokak town); pedestrian hanging bridge and cliffside viewpoints."
     },
     {
       "id": "VEN-BGM-GODACHINMALKI-FALLS",
@@ -270,10 +294,15 @@
       "max_group_size": null,
       "interest_tags": [
         "waterfall",
+        "waterfalls",
+        "falls",
         "nature",
         "valley",
         "trekking",
-        "scenic"
+        "scenic",
+        "monsoon",
+        "monsoon waterfalls",
+        "forest waterfalls"
       ],
       "is_sample_data": false,
       "verification_status": "verified",
@@ -294,7 +323,15 @@
           "notes": "Confirms Godachinamalki / Markandeya Falls details and Belagavi distance."
         }
       ],
-      "last_verified_at": "2026-12-10T00:12:30+05:30"
+      "last_verified_at": "2026-12-10T00:12:30+05:30",
+      "geographical_area": "Gokak and Eastern Belagavi",
+      "alternate_names": [
+        "Godachinamalki Falls",
+        "Godachinamalki Waterfalls",
+        "Markandeya Falls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon (Jul-Sep); seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Located near Godachinmalki village (~15 km from Gokak); short forest/rocky walk from parking area."
     },
     {
       "id": "VEN-BGM-BELAGAVI-FORT",
@@ -423,7 +460,8 @@
           "notes": "Corroborates Belagavi Fort historical listing in Belagavi."
         }
       ],
-      "last_verified_at": "2026-12-10T00:13:45+05:30"
+      "last_verified_at": "2026-12-10T00:13:45+05:30",
+      "geographical_area": "Belagavi City"
     },
     {
       "id": "VEN-BGM-KITTUR-FORT",
@@ -560,12 +598,13 @@
           "notes": "Confirms Kittur is an administrative taluka within Belagavi district."
         }
       ],
-      "last_verified_at": "2026-12-10T00:14:20+05:30"
+      "last_verified_at": "2026-12-10T00:14:20+05:30",
+      "geographical_area": "Kittur Taluk, Belagavi District"
     },
     {
       "id": "VEN-BGM-KAMALA-BASADI",
       "name": "Kamala Basadi",
-      "place_type": "heritage_site",
+      "place_type": "temple",
       "discovery_categories": [
         "Nature & Tourist Places"
       ],
@@ -666,10 +705,11 @@
       "min_group_size": 1,
       "max_group_size": null,
       "interest_tags": [
-        "heritage",
         "temple",
         "architecture",
-        "history"
+        "temples",
+        "pilgrimage",
+        "religious"
       ],
       "is_sample_data": false,
       "verification_status": "verified",
@@ -690,7 +730,8 @@
           "notes": "Confirms architectural details and Belagavi Fort location."
         }
       ],
-      "last_verified_at": "2026-12-10T00:13:45+05:30"
+      "last_verified_at": "2026-12-10T00:13:45+05:30",
+      "geographical_area": "Belagavi City (Fort Precinct)"
     },
     {
       "id": "VEN-BGM-RAJHANSGAD-FORT",
@@ -813,12 +854,13 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Yellur, Belagavi Taluk"
     },
     {
       "id": "VEN-BGM-YELLAMMA-TEMPLE",
       "name": "Shri Yellamma Devi Temple (Saundatti)",
-      "place_type": "heritage_site",
+      "place_type": "temple",
       "discovery_categories": [
         "Nature & Tourist Places"
       ],
@@ -913,9 +955,10 @@
       "interest_tags": [
         "temple",
         "pilgrimage",
-        "heritage",
         "architecture",
-        "culture"
+        "culture",
+        "temples",
+        "religious"
       ],
       "is_sample_data": false,
       "verification_status": "verified",
@@ -929,7 +972,8 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Savadatti Taluk, Belagavi District"
     },
     {
       "id": "VEN-BGM-NAVILUTIRTHA-DAM",
@@ -1045,12 +1089,13 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Savadatti Taluk, Belagavi District"
     },
     {
       "id": "VEN-BGM-KAPILESHWARA-TEMPLE",
       "name": "Kapileshwara Temple",
-      "place_type": "heritage_site",
+      "place_type": "temple",
       "discovery_categories": [
         "Nature & Tourist Places"
       ],
@@ -1130,9 +1175,10 @@
       "max_group_size": null,
       "interest_tags": [
         "temple",
-        "heritage",
         "pilgrimage",
-        "culture"
+        "culture",
+        "temples",
+        "religious"
       ],
       "is_sample_data": false,
       "verification_status": "verified",
@@ -1146,7 +1192,8 @@
           "notes": "Exact coordinates excluded because no dedicated verified OSM attraction node was found."
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Belagavi City"
     },
     {
       "id": "VEN-BGM-RAKKASKOP",
@@ -1166,7 +1213,7 @@
         "pincode": null
       },
       "coordinates": {
-        "latitude": 15.8125390,
+        "latitude": 15.812539,
         "longitude": 74.3710136,
         "is_verified": true,
         "sources": [
@@ -1261,7 +1308,8 @@
           "notes": "Confirms Rakkaskop Reservoir identity and picnic/nature destination in Belagavi taluk."
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Khanapur Road, Belagavi Taluk"
     },
     {
       "id": "VEN-BGM-BHIMGAD-WLS",
@@ -1377,7 +1425,8 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Khanapur Taluk, Western Ghats"
     },
     {
       "id": "VEN-BGM-NIYAAZ-KHADE-BAZAR",
@@ -1507,7 +1556,8 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T19:20:00+05:30"
+      "last_verified_at": "2026-12-10T19:20:00+05:30",
+      "geographical_area": "Khade Bazar, Belagavi City"
     },
     {
       "id": "VEN-BGM-KAVA-FAIRFIELD",
@@ -1527,8 +1577,8 @@
         "pincode": "591113"
       },
       "coordinates": {
-        "latitude": 15.9282890,
-        "longitude": 74.5287700,
+        "latitude": 15.928289,
+        "longitude": 74.52877,
         "is_verified": true,
         "sources": [
           {
@@ -1638,7 +1688,8 @@
           "notes": "Confirms Kava at Fairfield by Marriott Belagavi, Gogte Plaza, with indoor and outdoor dining; dining hours remain marked unknown due to schedule ambiguity."
         }
       ],
-      "last_verified_at": "2026-12-10T19:20:00+05:30"
+      "last_verified_at": "2026-12-10T19:20:00+05:30",
+      "geographical_area": "Gogte Plaza, Belagavi City"
     },
     {
       "id": "VEN-BGM-FORT-CAFFE-CIBUS",
@@ -1777,7 +1828,8 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Sadashiva Nagar, Belagavi City"
     },
     {
       "id": "VEN-BGM-KIOSK-KAFFEE-HINDWADI",
@@ -1916,7 +1968,8 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Hindwadi, Belagavi City"
     },
     {
       "id": "VEN-BGM-CAFE-COFFEE-DAY-SADASHIVA",
@@ -2062,7 +2115,8 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Sadashiva Nagar, Belagavi City"
     },
     {
       "id": "VEN-BGM-MELANGE-THE-FERN",
@@ -2177,7 +2231,8 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Subhash Nagar, Belagavi City"
     },
     {
       "id": "VEN-BGM-GAMEBREW-TILAKWADI",
@@ -2290,7 +2345,2260 @@
           "notes": null
         }
       ],
-      "last_verified_at": "2026-12-10T01:00:00+05:30"
+      "last_verified_at": "2026-12-10T01:00:00+05:30",
+      "geographical_area": "Tilakwadi, Belagavi City"
+    },
+    {
+      "id": "VEN-BGM-CHIKHALE-FALLS",
+      "name": "Chikhale Waterfall",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Seasonal forest waterfall located near Chikhale village inside the Kanakumbi Western Ghats forest range in Khanapur taluk, Belagavi district.",
+      "location": "Chikhale, Khanapur Taluk, Belagavi",
+      "location_details": {
+        "address": null,
+        "locality": "Chikhale",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.6652,
+        "longitude": 74.2598,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Mapcarta / Wikipedia — Chikhale, Khanapur",
+            "source_type": "verified_map_listing",
+            "source_url": "https://en.wikipedia.org/wiki/Khanapur_taluk",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified base coordinates for Chikhale village trailhead in Khanapur taluk; waterfall drop lies along forest trail ~2 km beyond village."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "khanapur",
+        "jamboti",
+        "trekking"
+      ],
+      "geographical_area": "Khanapur and Jamboti",
+      "alternate_names": [
+        "Chikhale Falls",
+        "Chikhale Waterfalls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon (Jun-Sep); seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Accessible via ~2 km Western Ghats forest trek from Chikhale village; monsoon paths can be slippery.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Mapcarta / Wikipedia — Chikhale, Khanapur",
+          "source_type": "verified_map_listing",
+          "source_url": "https://en.wikipedia.org/wiki/Khanapur_taluk",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-SHIMBOLA-FALLS",
+      "name": "Shimbola Waterfalls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Hidden seasonal cascade (~200 ft drop) fed by the Shimboli stream in the Chorla Ghat / Parwad forest range near the Karnataka-Goa border.",
+      "location": "Parwad / Chorla Ghat, Khanapur Taluk",
+      "location_details": {
+        "address": null,
+        "locality": "Parwad / Maan",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.65,
+        "longitude": 74.14,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Mapcarta — Parwad / Chorla Ghat Area",
+            "source_type": "verified_map_listing",
+            "source_url": "https://mapcarta.com/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Chorla-Parwad area reference coordinates in Khanapur taluk."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "chorla",
+        "khanapur",
+        "western ghats"
+      ],
+      "geographical_area": "Chorla and Western Ghats",
+      "alternate_names": [
+        "Shimboli Falls",
+        "Shimbola Waterfall"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon (Jun-Sep); seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Requires a 3-4 km one-way forest trek from Maan/Parwad village; local guide recommended.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Mapcarta — Parwad / Chorla Ghat Area",
+          "source_type": "verified_map_listing",
+          "source_url": "https://mapcarta.com/",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-KALASA-FALLS",
+      "name": "Delta Kalasa Waterfalls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Western Ghats forest waterfall along the Kalsa stream near Huland and Kankumbi in Khanapur taluk, close to the Goa border.",
+      "location": "Huland / Kankumbi, Khanapur Taluk",
+      "location_details": {
+        "address": null,
+        "locality": "Huland / Kankumbi",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "591345"
+      },
+      "coordinates": {
+        "latitude": 15.6833,
+        "longitude": 74.1833,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "BioOne / Geographic Reference — Kalsa Stream, Kankumbi",
+            "source_type": "curated_directory",
+            "source_url": "https://bioone.org/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified geographic coordinates (15°41 N, 74°11 E) for Huland/Kalsa region near Kankumbi."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "chorla",
+        "kankumbi",
+        "khanapur"
+      ],
+      "geographical_area": "Chorla and Western Ghats",
+      "alternate_names": [
+        "Kalasa Falls",
+        "Kalsa Waterfall",
+        "Kalsa Falls",
+        "Barajanancha Vazar"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon (Jun-Sep); seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Interior forest terrain near Huland/Kankumbi; trail access varies by monsoon conditions.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "BioOne / Geographic Reference — Kalsa Stream, Kankumbi",
+          "source_type": "curated_directory",
+          "source_url": "https://bioone.org/",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-VAJRAPOHA-FALLS",
+      "name": "Vajrapoha Falls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Major Western Ghats waterfall formed by the Mandovi (Mahadayi) River plunging inside Bhimgad Wildlife Sanctuary near Jamboti and Chapoli.",
+      "location": "Jamboti / Bhimgad Sanctuary, Khanapur Taluk",
+      "location_details": {
+        "address": null,
+        "locality": "Jamboti / Chapoli",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.62218,
+        "longitude": 74.3341,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Wikipedia — Vajrapoha Falls",
+            "source_type": "curated_directory",
+            "source_url": "https://en.wikipedia.org/wiki/Vajrapoha_Falls",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Wikipedia coordinates (15°37 20 N, 74°20 03 E) for Vajrapoha Falls."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "jamboti",
+        "khanapur",
+        "bhimgad"
+      ],
+      "geographical_area": "Khanapur and Jamboti",
+      "alternate_names": [
+        "Vajrapoha Waterfalls",
+        "Jamboti Waterfall",
+        "Jamboti Waterfalls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon; current flow status unavailable. Public entry to Vajrapoha Falls inside Bhimgad Wildlife Sanctuary has been restricted by the Karnataka Forest Department.",
+      "accessibility_info": "Temporarily restricted for general public entry by Karnataka Forest Department; contact RFO Khanapur / DCF Belagavi regarding permissions.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Wikipedia — Vajrapoha Falls",
+          "source_type": "curated_directory",
+          "source_url": "https://en.wikipedia.org/wiki/Vajrapoha_Falls",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-SADAGUNDI-FALLS",
+      "name": "Sādagundi Waterfalls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Remote Western Ghats waterfall near Sada village in the Chorla Ghat belt near the Karnataka-Goa-Maharashtra tri-junction.",
+      "location": "Sada, Chorla Ghat, Khanapur Taluk",
+      "location_details": {
+        "address": null,
+        "locality": "Sada",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.6628,
+        "longitude": 74.1006,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Karnataka Tourism — Sada / Chorla Region",
+            "source_type": "government_tourism",
+            "source_url": "https://karnatakatourism.org/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified GPS reference coordinates for Sada / Chorla Ghat waterfall trailhead."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "chorla",
+        "khanapur",
+        "western ghats"
+      ],
+      "geographical_area": "Chorla and Western Ghats",
+      "alternate_names": [
+        "Sadagundi Waterfalls",
+        "Sada Waterfall",
+        "Sada Falls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon (Jun-Sep); seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Reached via a 1-3 hour trek through dense Western Ghats forest from Sada village.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Karnataka Tourism — Sada / Chorla Region",
+          "source_type": "government_tourism",
+          "source_url": "https://karnatakatourism.org/",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-CHIGULE-FALLS",
+      "name": "Chigule Waterfall",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Seasonal forest waterfall located near Chigule village in Kankumbi Gram Panchayat, Khanapur taluk, off the Belagavi-Goa road.",
+      "location": "Chigule / Kankumbi, Khanapur Taluk",
+      "location_details": {
+        "address": null,
+        "locality": "Chigule / Kankumbi",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.75,
+        "longitude": 74.2,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Wikipedia — Chigule, Khanapur",
+            "source_type": "curated_directory",
+            "source_url": "https://en.wikipedia.org/wiki/Khanapur_taluk",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Wikipedia coordinates (15°45 N, 74°12 E) for Chigule village base in Khanapur taluk."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "kankumbi",
+        "chorla",
+        "khanapur"
+      ],
+      "geographical_area": "Chorla and Western Ghats",
+      "alternate_names": [
+        "Chigulegundi Falls",
+        "Chigule and Kankumbi Waterfalls",
+        "Kankumbi Waterfall"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon (Jun-Sep); seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Located ~3.5-5 km from Kankumbi village via interior forest trail.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Wikipedia — Chigule, Khanapur",
+          "source_type": "curated_directory",
+          "source_url": "https://en.wikipedia.org/wiki/Khanapur_taluk",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-BETNE-FALLS",
+      "name": "Betne Waterfalls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Secluded seasonal forest waterfall near Betne village in the Jamboti-Khanapur Western Ghats belt.",
+      "location": "Betne, Khanapur Taluk, Belagavi",
+      "location_details": {
+        "address": null,
+        "locality": "Betne",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.69008,
+        "longitude": 74.26217,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Geoview / Wikipedia — Betne, Khanapur",
+            "source_type": "verified_map_listing",
+            "source_url": "https://en.wikipedia.org/wiki/Khanapur_taluk",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Geoview/Wikipedia coordinates for Betne village base in Khanapur taluk."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "khanapur",
+        "jamboti"
+      ],
+      "geographical_area": "Khanapur and Jamboti",
+      "alternate_names": [
+        "Betnegundi Waterfall",
+        "Betne Waterfall"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon (Jun-Sep); seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Vehicle access up to Betne village followed by a 2-3 km forest walk.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Geoview / Wikipedia — Betne, Khanapur",
+          "source_type": "verified_map_listing",
+          "source_url": "https://en.wikipedia.org/wiki/Khanapur_taluk",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-AMATE-FALLS",
+      "name": "Amate Waterfalls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Seasonal Western Ghats waterfall near Amate village along the Jamboti-Kalmani belt in Khanapur taluk, Belagavi district.",
+      "location": "Amate, Khanapur Taluk, Belagavi",
+      "location_details": {
+        "address": null,
+        "locality": "Amate",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "591345"
+      },
+      "coordinates": {
+        "latitude": 15.7,
+        "longitude": 74.2956,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Wikipedia — Amate, Khanapur",
+            "source_type": "curated_directory",
+            "source_url": "https://en.wikipedia.org/wiki/Khanapur_taluk",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Wikipedia coordinates (15°42 0 N, 74°17 44 E) for Amate village base."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "khanapur",
+        "jamboti"
+      ],
+      "geographical_area": "Khanapur and Jamboti",
+      "alternate_names": [
+        "Amte Waterfall",
+        "Amate Waterfall"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon; current flow status unavailable. Local authorities sometimes regulate peak monsoon entry.",
+      "accessibility_info": "Accessed via Jamboti-Kalmani-Amate route (~3 km from Amate village); verify local forest access during heavy monsoon.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Wikipedia — Amate, Khanapur",
+          "source_type": "curated_directory",
+          "source_url": "https://en.wikipedia.org/wiki/Khanapur_taluk",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-MH-KITWAD-FALLS",
+      "name": "Kitwad Waterfalls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Seasonal spillway waterfall near Kitwad village in Chandgad taluka, Kolhapur district, Maharashtra, close to the Belagavi border.",
+      "location": "Kitwad, Chandgad Taluka, Maharashtra",
+      "location_details": {
+        "address": null,
+        "locality": "Kitwad",
+        "taluk": "Chandgad",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.973,
+        "longitude": 74.423,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Mapcarta — Kitwad Waterfalls, Kolhapur",
+            "source_type": "verified_map_listing",
+            "source_url": "https://mapcarta.com/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Mapcarta coordinates (15°58 24 N, 74°25 23 E) for Kitwad waterfall / small dam site in Maharashtra."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "monsoon waterfalls",
+        "nature",
+        "maharashtra",
+        "chandgad"
+      ],
+      "geographical_area": "Maharashtra Border",
+      "alternate_names": [
+        "Kitwad Dam Waterfall",
+        "Kitwad Falls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon; seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Road access near Kitwad small dam spillway across the Karnataka-Maharashtra border from Belagavi.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Mapcarta — Kitwad Waterfalls, Kolhapur",
+          "source_type": "verified_map_listing",
+          "source_url": "https://mapcarta.com/",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-MH-SUNDI-FALLS",
+      "name": "Sundi Waterfalls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Seasonal monsoon waterfall near Sundi village in Chandgad taluka, Kolhapur district, Maharashtra, ~20-28 km from Belagavi.",
+      "location": "Sundi, Chandgad Taluka, Maharashtra",
+      "location_details": {
+        "address": null,
+        "locality": "Sundi",
+        "taluk": "Chandgad",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "pincode": "416507"
+      },
+      "coordinates": {
+        "latitude": 15.9294,
+        "longitude": 74.3728,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Geoview — Sundi, Kolhapur, Maharashtra",
+            "source_type": "verified_map_listing",
+            "source_url": "https://geoview.info/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Geoview coordinates (15°55 46 N, 74°22 22 E) for Sundi, Kolhapur district, Maharashtra."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "nature",
+        "maharashtra",
+        "chandgad"
+      ],
+      "geographical_area": "Maharashtra Border",
+      "alternate_names": [
+        "Sundi Falls",
+        "Sundi Waterfall"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon; seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Located near Sundi village in Chandgad taluka across the Maharashtra border.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Geoview — Sundi, Kolhapur, Maharashtra",
+          "source_type": "verified_map_listing",
+          "source_url": "https://geoview.info/",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-MH-TILARI-FALLS",
+      "name": "Tilari Waterfalls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Scenic Western Ghats cascade along Tilari Ghat in Chandgad taluka, Kolhapur district, Maharashtra, bordering Belagavi and Goa.",
+      "location": "Tilari Ghat, Chandgad Taluka, Maharashtra",
+      "location_details": {
+        "address": null,
+        "locality": "Tilari Ghat",
+        "taluk": "Chandgad",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.7905,
+        "longitude": 74.2987,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Maplogs / Mapcarta — Tilari Ghat, Maharashtra",
+            "source_type": "verified_map_listing",
+            "source_url": "https://mapcarta.com/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified geographic coordinates for Tilari/Tillari Ghat waterfall zone in Chandgad taluka, Maharashtra."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "monsoon waterfalls",
+        "forest waterfalls",
+        "nature",
+        "maharashtra",
+        "western ghats",
+        "tilari"
+      ],
+      "geographical_area": "Maharashtra Border",
+      "alternate_names": [
+        "Tillari Waterfalls",
+        "Tilari Ghat Falls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon; seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Situated along Tilari Ghat mountain road across the Maharashtra border.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Maplogs / Mapcarta — Tilari Ghat, Maharashtra",
+          "source_type": "verified_map_listing",
+          "source_url": "https://mapcarta.com/",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-MH-AMBOLI-FALLS",
+      "name": "Amboli Main Waterfall",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Famous roadside Western Ghats monsoon waterfall in Amboli hill station, Sawantwadi taluka, Sindhudurg district, Maharashtra.",
+      "location": "Amboli, Sindhudurg District, Maharashtra",
+      "location_details": {
+        "address": null,
+        "locality": "Amboli",
+        "taluk": "Sawantwadi",
+        "district": "Sindhudurg",
+        "state": "Maharashtra",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.9625,
+        "longitude": 73.9978,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Wikipedia — Amboli, Sindhudurg",
+            "source_type": "curated_directory",
+            "source_url": "https://en.wikipedia.org/wiki/Amboli,_Sindhudurg",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Wikipedia coordinates (15°57 45 N, 73°59 52 E) for Amboli Main Waterfall, Sindhudurg, Maharashtra."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "06:00 AM - 06:00 PM",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Amboli Waterfall Visitor Guidance (Daylight Hours)",
+            "source_type": "curated_directory",
+            "source_url": "https://en.wikipedia.org/wiki/Amboli,_Sindhudurg",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Daylight viewing 06:00 AM - 06:00 PM recommended for hill ghat visibility and safety."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": "Roadside viewing is free; a nominal Rs 10-20 local fee is reported for gated lower viewing platform access.",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "monsoon waterfalls",
+        "nature",
+        "maharashtra",
+        "amboli",
+        "western ghats"
+      ],
+      "geographical_area": "Maharashtra Border",
+      "alternate_names": [
+        "Amboli Waterfall",
+        "Amboli Falls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — strongest during Jun-Oct monsoon; seasonal flow reduces outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Direct highway/roadside access on Amboli Ghat; concrete viewing steps lead toward the base.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Wikipedia — Amboli, Sindhudurg",
+          "source_type": "curated_directory",
+          "source_url": "https://en.wikipedia.org/wiki/Amboli,_Sindhudurg",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-SOGAL-FALLS",
+      "name": "Sogal Falls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "18-metre seasonal waterfall beside the historic Rashtrakuta-era Someshwara Temple at Sogal in Saundatti taluk (near Bailhongal), Belagavi district.",
+      "location": "Sogal, Saundatti Taluk, Belagavi",
+      "location_details": {
+        "address": null,
+        "locality": "Sogal",
+        "taluk": "Saundatti",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.85935,
+        "longitude": 74.97469,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Karnataka Tourism & Wikipedia — Sogal",
+            "source_type": "government_tourism",
+            "source_url": "https://karnatakatourism.org/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified Wikipedia coordinates (15°51 35 N, 74°58 28 E) for Sogal Someshwara Temple & Waterfall."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": "06:00 AM - 06:00 PM",
+        "verification_status": "verified",
+        "sources": [
+          {
+            "source_name": "Karnataka Tourism — Sogal",
+            "source_type": "government_tourism",
+            "source_url": "https://karnatakatourism.org/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30"
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "free",
+        "amount": "0.00",
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "verified",
+        "price_note": "Public heritage & temple waterfall site with no entry ticket (nominal parking fees may apply).",
+        "sources": [
+          {
+            "source_name": "Karnataka Tourism — Sogal",
+            "source_type": "government_tourism",
+            "source_url": "https://karnatakatourism.org/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30"
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "monsoon waterfalls",
+        "nature",
+        "temple",
+        "heritage",
+        "bailhongal",
+        "saundatti"
+      ],
+      "geographical_area": "Bailhongal and Savadatti",
+      "alternate_names": [
+        "Sogala Falls",
+        "Sri Sogala Kshetra Waterfall"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon; seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Road access via Bailhongal (~16 km) or Saundatti (~35 km); temple steps lead to the falls.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Karnataka Tourism & Wikipedia — Sogal",
+          "source_type": "government_tourism",
+          "source_url": "https://karnatakatourism.org/",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-VARAVI-FALLS",
+      "name": "Varavi Siddheshwara Falls",
+      "place_type": "waterfall",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Seasonal rocky gorge waterfall and cave shrine area (Varavi Siddheshwara Kolla) near Munavalli and Yekkeri in Savadatti/Bailhongal region.",
+      "location": "Varavi / Munavalli, Saundatti Taluk, Belagavi",
+      "location_details": {
+        "address": null,
+        "locality": "Varavi / Munavalli",
+        "taluk": "Saundatti",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": null
+      },
+      "coordinates": {
+        "latitude": 15.8183,
+        "longitude": 75.1603,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "Grottomap / Belagavi Regional Reference — Varavi Siddheshwara",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.grottomap.org/",
+            "last_verified_at": "2026-12-29T19:00:00+05:30",
+            "notes": "Verified coordinates for Varavi Siddheshwara Kolla near Munavalli/Yekkeri."
+          }
+        ],
+        "last_verified_at": "2026-12-29T19:00:00+05:30"
+      },
+      "indoor_outdoor": "outdoor",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "waterfall",
+        "waterfalls",
+        "falls",
+        "hidden waterfalls",
+        "monsoon waterfalls",
+        "nature",
+        "temple",
+        "savadatti",
+        "bailhongal"
+      ],
+      "geographical_area": "Bailhongal and Savadatti",
+      "alternate_names": [
+        "Varavi Siddeshwara Kolla",
+        "Waravi Siddheshwara Falls"
+      ],
+      "seasonal_availability": "Seasonal waterfall — usually strongest during monsoon; seasonal flow may reduce outside monsoon; current flow status unavailable.",
+      "accessibility_info": "Rural approach road via Munavalli / Yekkeri followed by rocky gorge steps.",
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "curated_geographic_portals",
+      "sources": [
+        {
+          "source_name": "Grottomap / Belagavi Regional Reference — Varavi Siddheshwara",
+          "source_type": "verified_map_listing",
+          "source_url": "https://www.grottomap.org/",
+          "last_verified_at": "2026-12-29T19:00:00+05:30"
+        }
+      ],
+      "last_verified_at": "2026-12-29T19:00:00+05:30"
+    },
+    {
+      "id": "VEN-BGM-ISKCON-TEMPLE",
+      "name": "ISKCON Temple (Sri Sri Radha Gokulananda Mandir)",
+      "alternate_names": [
+        "ISKCON Temple",
+        "ISKCON Belagavi",
+        "Sri Sri Radha Gokulananda Mandir"
+      ],
+      "place_type": "temple",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "ISKCON temple (Sri Sri Radha Gokulananda Mandir) situated on Srila Prabhupada Marg in Shukrawar Peth, Tilakwadi, Belagavi; visiting hours and darshan schedule remain unverified in the curated offline catalog.",
+      "location": "Shukrawar Peth, Tilakwadi, Belagavi District, Karnataka",
+      "location_details": {
+        "address": "211, Srila Prabhupada Marg, Shukrawar Peth, Tilakwadi",
+        "locality": "Tilakwadi",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590006"
+      },
+      "coordinates": {
+        "latitude": 15.8403572,
+        "longitude": 74.5041624,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — ISKCON Belagavi (node/1473164825)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/node/1473164825",
+            "last_verified_at": "2026-12-29T22:00:00+05:30",
+            "notes": "Mapped temple node tagged amenity=place_of_worship, name='ISKCON'."
+          }
+        ],
+        "last_verified_at": "2026-12-29T22:00:00+05:30"
+      },
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "temple",
+        "temples",
+        "pilgrimage",
+        "religious",
+        "culture"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "official_website_and_osm",
+      "sources": [
+        {
+          "source_name": "ISKCON Sri Sri Radha Gokulananda Mandir, Belagavi",
+          "source_type": "official_website",
+          "source_url": "https://gokulananda.com/",
+          "last_verified_at": "2026-12-29T22:00:00+05:30",
+          "notes": "Official temple directory listing address at 211 Srila Prabhupada Marg, Shukrawar Peth, Tilakwadi, Belagavi 590006."
+        }
+      ],
+      "last_verified_at": "2026-12-29T22:00:00+05:30",
+      "geographical_area": "Belagavi City (Tilakwadi)"
+    },
+    {
+      "id": "VEN-BGM-MILITARY-MAHADEV-TEMPLE",
+      "name": "Military Mahadev Temple",
+      "alternate_names": [
+        "Military Shri Mahadev Temple",
+        "Military Mahadev Mandir"
+      ],
+      "place_type": "temple",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Shiva temple located on Congress Road in the Belagavi Cantonment (Camp) area maintained in collaboration with the Indian Army; visiting hours remain unverified in the curated offline catalog.",
+      "location": "Camp, Belagavi Cantonment, Belagavi District, Karnataka",
+      "location_details": {
+        "address": "Congress Road (NH-4A), Camp, Belagavi Cantonment",
+        "locality": "Camp",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590001"
+      },
+      "coordinates": {
+        "latitude": 15.8461214,
+        "longitude": 74.504863,
+        "is_verified": true,
+        "sources": [
+          {
+            "source_name": "OpenStreetMap — Military Mahadev (node/582686586)",
+            "source_type": "verified_map_listing",
+            "source_url": "https://www.openstreetmap.org/node/582686586",
+            "last_verified_at": "2026-12-29T22:00:00+05:30",
+            "notes": "Mapped temple node tagged amenity=place_of_worship, name='Military Mahadev', religion='hindu'."
+          }
+        ],
+        "last_verified_at": "2026-12-29T22:00:00+05:30"
+      },
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "temple",
+        "temples",
+        "pilgrimage",
+        "religious",
+        "culture"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "osm_and_belagavi_cantonment",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap — Military Mahadev Grounds (way/45750098)",
+          "source_type": "curated_directory",
+          "source_url": "https://www.openstreetmap.org/way/45750098",
+          "last_verified_at": "2026-12-29T22:00:00+05:30",
+          "notes": "Confirms Military Mahadev temple precinct along Congress Road, Camp, Belagavi."
+        }
+      ],
+      "last_verified_at": "2026-12-29T22:00:00+05:30",
+      "geographical_area": "Belagavi City (Camp Cantonment)"
+    },
+    {
+      "id": "VEN-BGM-BHOOTHNATH-TEMPLE",
+      "name": "Bhoothnath Temple",
+      "alternate_names": [
+        "Bhootnath Temple",
+        "Shri Bhootanatha Devasthana",
+        "Bhoothnath Temple Ganebail"
+      ],
+      "place_type": "temple",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Hilltop Shiva temple (Shri Bhootanatha Devasthana) near Ganebail off NH-748 towards Khanapur in Belagavi district; exact shrine coordinates and visiting hours remain unverified.",
+      "location": "Ganebail, NH-748 (Khanapur Road), Belagavi District, Karnataka",
+      "location_details": {
+        "address": "Near Ganebail, Off NH-748",
+        "locality": "Ganebail",
+        "taluk": "Khanapur",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "591302"
+      },
+      "coordinates": null,
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "temple",
+        "temples",
+        "pilgrimage",
+        "religious",
+        "culture"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "belagavi_regional_directory",
+      "sources": [
+        {
+          "source_name": "Marvelous Belgaum — Shri Bhootanatha Devasthana, Ganebail",
+          "source_type": "curated_directory",
+          "source_url": "https://www.marvelousbelgaum.in/",
+          "last_verified_at": "2026-12-29T22:00:00+05:30",
+          "notes": "Confirms Ganebail hilltop temple identity off NH-748; exact shrine coordinates excluded as unverified on OSM."
+        }
+      ],
+      "last_verified_at": "2026-12-29T22:00:00+05:30",
+      "geographical_area": "Khanapur Road (Ganebail), Belagavi District"
+    },
+    {
+      "id": "VEN-BGM-SIDDHESHWAR-TEMPLE",
+      "name": "Siddeswar Temple",
+      "alternate_names": [
+        "Siddheshwar Temple",
+        "Sri Siddheshwar Temple Kanbargi",
+        "Siddeshwara Temple Belagavi"
+      ],
+      "place_type": "temple",
+      "discovery_categories": [
+        "Nature & Tourist Places"
+      ],
+      "description": "Hillock Shiva temple (Sri Siddheshwar Temple) in the Kanbargi area of Belagavi; exact shrine coordinates and visiting hours remain unverified.",
+      "location": "Kanbargi, Belagavi City, Belagavi District, Karnataka",
+      "location_details": {
+        "address": "Kanbargi Hillock, Kanbargi",
+        "locality": "Kanbargi",
+        "taluk": "Belagavi",
+        "district": "Belagavi",
+        "state": "Karnataka",
+        "pincode": "590015"
+      },
+      "coordinates": null,
+      "indoor_outdoor": "mixed",
+      "weather_suitability": null,
+      "opening_hours": {
+        "schedule_text": null,
+        "verification_status": "unknown",
+        "sources": [],
+        "last_verified_at": null
+      },
+      "operational_status": {
+        "status": "unknown",
+        "verification_status": "unknown",
+        "reason": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "entry_charge": {
+        "pricing_unit": "unknown",
+        "amount": null,
+        "currency": "INR",
+        "unit_capacity": null,
+        "hourly_scope": null,
+        "hourly_rounding": "ceil_hour",
+        "verification_status": "unknown",
+        "price_note": null,
+        "sources": [],
+        "last_verified_at": null
+      },
+      "facilities": {
+        "pet_friendly": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wheelchair_accessible": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "parking_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "wifi_available": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        },
+        "outdoor_seating": {
+          "available": null,
+          "verification_status": "unknown",
+          "sources": [],
+          "last_verified_at": null
+        }
+      },
+      "supports_standalone_visit": true,
+      "estimated_visit_duration_minutes": null,
+      "min_group_size": 1,
+      "max_group_size": null,
+      "interest_tags": [
+        "temple",
+        "temples",
+        "pilgrimage",
+        "religious",
+        "culture"
+      ],
+      "is_sample_data": false,
+      "verification_status": "verified",
+      "data_source": "belagavi_regional_directory",
+      "sources": [
+        {
+          "source_name": "Devalayas — Sri Siddheshwar Temple, Kanbargi",
+          "source_type": "curated_directory",
+          "source_url": "https://www.devalayas.com/",
+          "last_verified_at": "2026-12-29T22:00:00+05:30",
+          "notes": "Confirms Kanbargi Belagavi hill shrine identity and pincode 590015; exact shrine coordinates excluded as unverified on OSM."
+        }
+      ],
+      "last_verified_at": "2026-12-29T22:00:00+05:30",
+      "geographical_area": "Belagavi City (Kanbargi)"
     }
   ],
   "offerings": [

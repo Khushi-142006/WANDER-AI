@@ -45,7 +45,7 @@ def test_waterfall_query_eliminates_16_5_collapse_and_ranks_tiers_properly(
             include_unknown_prices=True,
         )
     )
-    assert resp.total_matches == 18
+    assert resp.total_matches == 36
 
     tier_order = {"direct_match": 0, "related_match": 1, "no_preferences_neutral": 2, "general_fallback": 3}
     tiers = [tier_order[rec.interest_match_type] for rec in resp.recommendations]
@@ -100,7 +100,7 @@ def test_surprise_me_preserves_direct_and_related_match_priority(
     first_fallback_idx = next(
         idx for idx, rec in enumerate(resp.recommendations) if rec.interest_match_type == "general_fallback"
     )
-    assert first_fallback_idx == 2
+    assert first_fallback_idx == 16
 
 
 def test_data_confidence_metrics_and_facility_zero_default_padding(
@@ -222,19 +222,18 @@ def test_opening_hours_and_ors_distance_differentiate_scores() -> None:
 
 
 def test_enriched_belagavi_dataset_provenance_and_unknown_preservation() -> None:
-    """Verify enriched Belagavi dataset holds 16/18 coords, 8/18 hours, and honest unknown pricing."""
+    """Verify enriched Belagavi dataset holds 32/36 coords, 10/36 hours, and honest unknown pricing."""
     ds = load_real_world_venues_and_offerings()
-    assert len(ds.venues) == 18
+    assert len(ds.venues) == 36
     assert len(ds.offerings) == 4
 
     mapped = [v for v in ds.venues if v.coordinates is not None]
     scheduled = [v for v in ds.venues if v.opening_hours.verification_status == VerificationStatus.VERIFIED]
     known_entry = [v for v in ds.venues if v.entry_charge.pricing_unit != PricingUnit.UNKNOWN]
 
-    assert len(mapped) == 16
-    assert len(scheduled) == 8
-    assert len(known_entry) == 1
-    assert known_entry[0].id == "VEN-BGM-GOKAK-FALLS"
+    assert len(mapped) == 32
+    assert len(scheduled) == 10
+    assert {v.id for v in known_entry} == {"VEN-BGM-GOKAK-FALLS", "VEN-BGM-SOGAL-FALLS"}
 
     for v in mapped:
         assert v.coordinates.is_verified is True

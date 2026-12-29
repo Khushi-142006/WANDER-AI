@@ -8,10 +8,10 @@ from our dataset, and structured JSON responses sent back by FastAPI.
 from datetime import datetime
 from decimal import Decimal
 from enum import Enum
-from typing import Literal, Optional
+from typing import Annotated, Any, Literal, Optional
 from urllib.parse import urlparse
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, SkipValidation, field_validator, model_validator
 
 
 class ActivityCategory(str, Enum):
@@ -454,6 +454,7 @@ class PlaceType(str, Enum):
 
     WATERFALL = "waterfall"
     VIEWPOINT = "viewpoint"
+    TEMPLE = "temple"
     HERITAGE_SITE = "heritage_site"
     BOTANICAL_GARDEN = "botanical_garden"
     CAFE = "cafe"
@@ -807,6 +808,11 @@ class Venue(BaseModel):
     min_group_size: int = Field(default=1, ge=1)
     max_group_size: Optional[int] = Field(default=None, ge=1)
     interest_tags: list[str] = Field(default_factory=list)
+    geographical_area: Optional[str] = None
+    alternate_names: list[str] = Field(default_factory=list)
+    seasonal_availability: Optional[str] = None
+    accessibility_info: Optional[str] = None
+    geofence_geojson: Optional[dict[str, Any]] = None
     is_sample_data: bool = True
     verification_status: VerificationStatus = VerificationStatus.SAMPLE_DEMO
     data_source: str = "sample_demo_data"
@@ -1385,6 +1391,50 @@ class CrowdPredictorSummary(BaseModel):
     methodology_note: str
 
 
+class BelagaviPeakCrowdInterval(BaseModel):
+    """95% predictive confidence interval from the Bayesian Ridge model."""
+
+    lower: int = Field(..., ge=0)
+    upper: int = Field(..., ge=0)
+
+
+class BelagaviPeakCrowdDatasetRef(BaseModel):
+    """Dataset ground/modeled reference when (site, year) exists in belagavi_peak_crowd_2010_2030.csv."""
+
+    modeled_peak_crowd: int = Field(..., ge=0)
+    data_status: Literal["synthetic_baseline", "estimated_current", "projected"]
+    confidence_tier: str
+    notes: str
+    prediction_residual: int
+    prediction_error_pct: float
+    used_in_training: bool
+
+
+class BelagaviPeakCrowdPrediction(BaseModel):
+    """ML crowd prediction produced by the Log-Linear Bayesian Ridge model trained on belagavi_peak_crowd_2010_2030.csv."""
+
+    site: str
+    matched_dataset_site: bool = True
+    venue_id: Optional[str] = None
+    year: int = Field(..., ge=2000, le=2100)
+    category: str
+    peak_season: Optional[str] = None
+    peak_window: Optional[str] = None
+    peak_months: list[int] = Field(default_factory=list)
+    requested_month: Optional[int] = Field(default=None, ge=1, le=12)
+    in_peak_window: Optional[bool] = None
+    predicted_peak_crowd: int = Field(..., ge=0)
+    prediction_interval_95: BelagaviPeakCrowdInterval
+    crowd_level: Literal["Low", "Moderate", "High", "Very High"]
+    normalized_crowd_score: float = Field(..., ge=0.0, le=1.0)
+    estimated_annual_growth_pct: Optional[float] = None
+    model_name: str
+    prediction_target: str
+    training_years: str
+    dataset_reference: Optional[BelagaviPeakCrowdDatasetRef] = None
+    provenance_note: str
+
+
 class RecommendedVenue(BaseModel):
     """Deduplicated venue recommendation with primary offering and separate optional offerings."""
 
@@ -1397,6 +1447,7 @@ class RecommendedVenue(BaseModel):
     cost_breakdown: CostBreakdown
     match_score: float = Field(..., ge=0.0, le=100.0)
     crowd_estimate: Optional[CrowdEstimate] = None
+    belagavi_peak_crowd_prediction: Optional[BelagaviPeakCrowdPrediction] = None
     total_selected_duration_minutes: Optional[int] = Field(default=None, gt=0, le=1440)
     distance_km: Optional[float] = Field(default=None, ge=0.0)
     distance_type: Literal["straight_line_haversine", "road_routing", "unavailable"] = "unavailable"
@@ -1417,6 +1468,7 @@ class RecommendedVenue(BaseModel):
     outbound_distance_km: Optional[float] = Field(default=None, ge=0.0)
     return_distance_km: Optional[float] = Field(default=None, ge=0.0)
     total_round_trip_distance_km: Optional[float] = Field(default=None, ge=0.0)
+    outbound_route_geometry: Optional[list[list[float]]] = None
     remaining_available_time_minutes: Optional[int] = Field(default=None, ge=0)
     total_outing_minutes: Optional[int] = Field(default=None, ge=0)
     departure_time_ist: Optional[datetime] = None
@@ -1451,6 +1503,7 @@ class RecommendedVenue(BaseModel):
     data_confidence_level: Literal["high", "medium", "low"] = "low"
     verified_facts: list[str] = Field(default_factory=list)
     unknown_or_unverified_facts: list[str] = Field(default_factory=list)
+    constraint_warnings: list[str] = Field(default_factory=list)
     score_breakdown: dict[str, float] = Field(default_factory=dict)
     suitability_reasons: list[str] = Field(default_factory=list)
 
@@ -1592,6 +1645,18 @@ class ExcludedInterestMatch(BaseModel):
     venue_name: str
     matched_interests: list[str] = Field(default_factory=list)
     exclusion_reason: str
+    constraint_category: Literal[
+        "radius", "budget", "available_time", "missing_coordinates", "other"
+    ] = "other"
+    constraint_label: Optional[str] = None
+    constraint_warnings: list[str] = Field(default_factory=list)
+    unavailable_warnings: list[str] = Field(default_factory=list)
+    distance_km: Optional[float] = None
+    distance_type: Literal["road_routing", "straight_line_haversine", "unavailable"] = "unavailable"
+    approximate_proximity_km: Optional[float] = None
+    outbound_travel_minutes: Optional[int] = None
+    expected_arrival_at_ist: Optional[datetime] = None
+    venue: Optional[Annotated[Venue, SkipValidation]] = None
 
 
 class VenueRecommendationResponse(BaseModel):
@@ -1604,6 +1669,8 @@ class VenueRecommendationResponse(BaseModel):
     total_matches: int = Field(..., ge=0)
     recommendations: list[RecommendedVenue] = Field(default_factory=list)
     excluded_interest_matches: list[ExcludedInterestMatch] = Field(default_factory=list)
+    extended_interest_matches: list[RecommendedVenue] = Field(default_factory=list)
+    all_waterfalls_catalogue: list[RecommendedVenue] = Field(default_factory=list)
     origin_resolution_status: Literal[
         "user_coordinates",
         "geocoded_locality",

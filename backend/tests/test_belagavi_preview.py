@@ -427,7 +427,7 @@ def test_weather_handling_unknown_verified_unsuitable_and_sample_isolation(
     from models.schemas import SourceReference, SourceType, VenueRecommendationRequest, VerificationStatus
     from datetime import datetime, timezone
 
-    # 1. Concrete weather_condition='rainy' on real-world Belagavi dataset (all 18 have weather_suitability=None)
+    # 1. Concrete weather_condition='rainy' on real-world Belagavi dataset (all 36 have weather_suitability=None)
     rainy_real = client.post(
         "/belagavi-preview-recommendations",
         json={
@@ -441,7 +441,7 @@ def test_weather_handling_unknown_verified_unsuitable_and_sample_isolation(
     )
     assert rainy_real.status_code == 200
     rainy_data = rainy_real.json()
-    assert rainy_data["total_matches"] == 18
+    assert rainy_data["total_matches"] == 36
     assert rainy_data["contains_sample_data"] is False
     assert rainy_data["weather_context"]["status"] == "user_supplied"
     assert rainy_data["weather_context"]["condition"] == "rainy"

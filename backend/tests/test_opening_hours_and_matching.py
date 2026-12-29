@@ -240,9 +240,16 @@ def test_waterfall_singular_plural_and_alias_matching_without_restrictive_radius
     # Unrelated venues remain general fallback (never falsely claimed as waterfall matches)
     assert by_id["VEN-BGM-BELAGAVI-FORT"].interest_match_type == "general_fallback"
     assert by_id["VEN-BGM-BELAGAVI-FORT"].score_breakdown["interests"] == 0.0
-    # Top 2 ranked venues must be the two waterfalls
-    top_two_ids = {resp.recommendations[0].venue.id, resp.recommendations[1].venue.id}
-    assert top_two_ids == {"VEN-BGM-GOKAK-FALLS", "VEN-BGM-GODACHINMALKI-FALLS"}
+    # Top ranked venues must be waterfalls
+    assert resp.recommendations[0].venue.place_type.value == "waterfall"
+    assert resp.recommendations[1].venue.place_type.value == "waterfall"
+    direct_waterfall_ids = {
+        rec.venue.id
+        for rec in resp.recommendations
+        if rec.interest_match_type == "direct_match"
+    }
+    assert {"VEN-BGM-GOKAK-FALLS", "VEN-BGM-GODACHINMALKI-FALLS"}.issubset(direct_waterfall_ids)
+    assert len(direct_waterfall_ids) == 16
 
 
 def test_waterfall_15km_radius_from_tilakwadi_reports_exclusions_and_fallback_honestly() -> None:

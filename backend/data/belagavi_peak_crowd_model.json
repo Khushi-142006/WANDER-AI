@@ -1,0 +1,288 @@
+{
+  "model_name": "Log-Linear Bayesian Ridge Panel Regression",
+  "target_column": "Modeled_Peak_Crowd",
+  "dataset_path": "/Users/khushi/WANDER-AI-INTEGRATED/belagavi_peak_crowd_2010_2030.csv",
+  "dataset_total_rows": 210,
+  "training_rows": 170,
+  "training_years": "2010-2026",
+  "held_out_projected_rows": 40,
+  "feature_count": 46,
+  "features": [
+    "Site_Belagavi Fort & Fort Lake",
+    "Site_Godachinmalki Falls",
+    "Site_Gokak Falls",
+    "Site_Halasi (Bhuvaraha Narasimha)",
+    "Site_Kapileshwar Temple",
+    "Site_Kittur Fort",
+    "Site_Rajahamsagad (Yellur) Fort",
+    "Site_Sangolli Rayanna Rock Garden",
+    "Site_Saundatti (Yellamma Temple)",
+    "Site_Vajrapoha Falls",
+    "Category_Heritage",
+    "Category_Heritage / Religious",
+    "Category_Recreation",
+    "Category_Religious",
+    "Category_Waterfall",
+    "Peak_Season_Kittur Utsava",
+    "Peak_Season_Mahashivaratri",
+    "Peak_Season_Monsoon",
+    "Peak_Season_Navaratri / Jatra",
+    "Peak_Season_Winter / Festivals",
+    "Peak_Season_Winter / Holidays",
+    "Peak_Season_Winter / Weekends",
+    "Peak_Window_Feb-Mar",
+    "Peak_Window_Jul-Sep",
+    "Peak_Window_Oct",
+    "Peak_Window_Oct-Jan",
+    "Peak_Window_Oct-Nov",
+    "Site_Belagavi Fort & Fort Lake_x_t",
+    "Site_Godachinmalki Falls_x_t",
+    "Site_Gokak Falls_x_t",
+    "Site_Halasi (Bhuvaraha Narasimha)_x_t",
+    "Site_Kapileshwar Temple_x_t",
+    "Site_Kittur Fort_x_t",
+    "Site_Rajahamsagad (Yellur) Fort_x_t",
+    "Site_Sangolli Rayanna Rock Garden_x_t",
+    "Site_Saundatti (Yellamma Temple)_x_t",
+    "Site_Vajrapoha Falls_x_t",
+    "Category_Heritage_x_t",
+    "Category_Heritage / Religious_x_t",
+    "Category_Recreation_x_t",
+    "Category_Religious_x_t",
+    "Category_Waterfall_x_t",
+    "t_global",
+    "is_2020",
+    "is_2021",
+    "is_2022"
+  ],
+  "hyperparameters_inferred_by_evidence": {
+    "noise_precision_alpha": 1626.5123,
+    "weight_precision_lambda": 3.9274,
+    "intercept_log": 11.692001
+  },
+  "crowd_level_thresholds_from_dataset": {
+    "low_max_p25": 80925.0,
+    "moderate_max_p50": 155800.0,
+    "high_max_p75": 413450.0,
+    "min_observed": 17300,
+    "max_observed": 988600
+  },
+  "evaluation_metrics": {
+    "baseline_to_2024_2025": {
+      "train_years": "2010-2023",
+      "test_years": "2024-2025",
+      "count": 20,
+      "mae": 11364.33,
+      "rmse": 16050.31,
+      "mape_pct": 3.0,
+      "r2": 0.99665
+    },
+    "baseline_to_estimated_2026": {
+      "train_years": "2010-2025",
+      "test_years": "2026-2026",
+      "count": 10,
+      "mae": 8609.92,
+      "rmse": 13360.03,
+      "mape_pct": 2.42,
+      "r2": 0.99793
+    },
+    "observed_to_projected_2027_2030": {
+      "train_years": "2010-2026",
+      "test_years": "2027-2030",
+      "count": 40,
+      "mae": 7877.46,
+      "rmse": 11047.22,
+      "mape_pct": 2.33,
+      "r2": 0.9989
+    },
+    "training_fit": {
+      "train_years": "2010-2026",
+      "count": 170,
+      "mae": 5236.73,
+      "rmse": 7886.59,
+      "mape_pct": 2.02,
+      "r2": 0.99875
+    }
+  },
+  "sites": [
+    {
+      "site": "Belagavi Fort & Fort Lake",
+      "venue_id": "VEN-BGM-BELAGAVI-FORT",
+      "category": "Heritage",
+      "peak_season": "Winter / Holidays",
+      "peak_window": "Oct-Jan",
+      "peak_months": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "learned_annual_growth_pct": 3.36
+    },
+    {
+      "site": "Godachinmalki Falls",
+      "venue_id": "VEN-BGM-GODACHINMALKI-FALLS",
+      "category": "Waterfall",
+      "peak_season": "Monsoon",
+      "peak_window": "Jul-Sep",
+      "peak_months": [
+        7,
+        8,
+        9
+      ],
+      "learned_annual_growth_pct": 4.15
+    },
+    {
+      "site": "Gokak Falls",
+      "venue_id": "VEN-BGM-GOKAK-FALLS",
+      "category": "Waterfall",
+      "peak_season": "Monsoon",
+      "peak_window": "Jul-Sep",
+      "peak_months": [
+        7,
+        8,
+        9
+      ],
+      "learned_annual_growth_pct": 3.68
+    },
+    {
+      "site": "Halasi (Bhuvaraha Narasimha)",
+      "venue_id": null,
+      "category": "Heritage / Religious",
+      "peak_season": "Winter / Festivals",
+      "peak_window": "Oct-Jan",
+      "peak_months": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "learned_annual_growth_pct": 2.91
+    },
+    {
+      "site": "Kapileshwar Temple",
+      "venue_id": "VEN-BGM-KAPILESHWARA-TEMPLE",
+      "category": "Religious",
+      "peak_season": "Mahashivaratri",
+      "peak_window": "Feb-Mar",
+      "peak_months": [
+        2,
+        3
+      ],
+      "learned_annual_growth_pct": 3.77
+    },
+    {
+      "site": "Kittur Fort",
+      "venue_id": "VEN-BGM-KITTUR-FORT",
+      "category": "Heritage",
+      "peak_season": "Kittur Utsava",
+      "peak_window": "Oct",
+      "peak_months": [
+        10
+      ],
+      "learned_annual_growth_pct": 3.24
+    },
+    {
+      "site": "Rajahamsagad (Yellur) Fort",
+      "venue_id": "VEN-BGM-RAJHANSGAD-FORT",
+      "category": "Heritage",
+      "peak_season": "Winter / Holidays",
+      "peak_window": "Oct-Jan",
+      "peak_months": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "learned_annual_growth_pct": 4.06
+    },
+    {
+      "site": "Sangolli Rayanna Rock Garden",
+      "venue_id": null,
+      "category": "Recreation",
+      "peak_season": "Winter / Weekends",
+      "peak_window": "Oct-Jan",
+      "peak_months": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "learned_annual_growth_pct": 3.29
+    },
+    {
+      "site": "Saundatti (Yellamma Temple)",
+      "venue_id": "VEN-BGM-YELLAMMA-TEMPLE",
+      "category": "Religious",
+      "peak_season": "Navaratri / Jatra",
+      "peak_window": "Oct-Nov",
+      "peak_months": [
+        10,
+        11
+      ],
+      "learned_annual_growth_pct": 2.93
+    },
+    {
+      "site": "Vajrapoha Falls",
+      "venue_id": null,
+      "category": "Waterfall",
+      "peak_season": "Monsoon",
+      "peak_window": "Jul-Sep",
+      "peak_months": [
+        7,
+        8,
+        9
+      ],
+      "learned_annual_growth_pct": 4.19
+    }
+  ],
+  "trained_at_utc": "2026-12-28T18:50:19.672774+00:00",
+  "weights": {
+    "Site_Belagavi Fort & Fort Lake": 0.03652115,
+    "Site_Godachinmalki Falls": -0.15035942,
+    "Site_Gokak Falls": 1.12340954,
+    "Site_Halasi (Bhuvaraha Narasimha)": -0.2649375,
+    "Site_Kapileshwar Temple": 0.27091251,
+    "Site_Kittur Fort": -0.2116524,
+    "Site_Rajahamsagad (Yellur) Fort": 0.4649632,
+    "Site_Sangolli Rayanna Rock Garden": -0.01692572,
+    "Site_Saundatti (Yellamma Temple)": -0.31059115,
+    "Site_Vajrapoha Falls": -0.9413402,
+    "Category_Heritage": 0.28983195,
+    "Category_Heritage / Religious": -0.2649375,
+    "Category_Recreation": -0.01692572,
+    "Category_Religious": -0.03967864,
+    "Category_Waterfall": 0.03170991,
+    "Peak_Season_Kittur Utsava": -0.2116524,
+    "Peak_Season_Mahashivaratri": 0.27091251,
+    "Peak_Season_Monsoon": 0.03170991,
+    "Peak_Season_Navaratri / Jatra": -0.31059115,
+    "Peak_Season_Winter / Festivals": -0.2649375,
+    "Peak_Season_Winter / Holidays": 0.50148435,
+    "Peak_Season_Winter / Weekends": -0.01692572,
+    "Peak_Window_Feb-Mar": 0.27091251,
+    "Peak_Window_Jul-Sep": 0.03170991,
+    "Peak_Window_Oct": -0.2116524,
+    "Peak_Window_Oct-Jan": 0.21962112,
+    "Peak_Window_Oct-Nov": -0.31059115,
+    "Site_Belagavi Fort & Fort Lake_x_t": 0.00038287,
+    "Site_Godachinmalki Falls_x_t": 0.00468861,
+    "Site_Gokak Falls_x_t": 0.00017529,
+    "Site_Halasi (Bhuvaraha Narasimha)_x_t": 0.00135259,
+    "Site_Kapileshwar Temple_x_t": 0.00638911,
+    "Site_Kittur Fort_x_t": -0.00074352,
+    "Site_Rajahamsagad (Yellur) Fort_x_t": 0.00708193,
+    "Site_Sangolli Rayanna Rock Garden_x_t": 0.00321731,
+    "Site_Saundatti (Yellamma Temple)_x_t": -0.00171228,
+    "Site_Vajrapoha Falls_x_t": 0.00511857,
+    "Category_Heritage_x_t": 0.00672128,
+    "Category_Heritage / Religious_x_t": 0.00135259,
+    "Category_Recreation_x_t": 0.00321731,
+    "Category_Religious_x_t": 0.00467683,
+    "Category_Waterfall_x_t": 0.00998247,
+    "t_global": 0.02595047,
+    "is_2020": -1.25785151,
+    "is_2021": -0.60868633,
+    "is_2022": -0.12281193
+  }
+}

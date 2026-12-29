@@ -964,7 +964,7 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
     """Validate curated Belagavi real-world venues, strict provenance, and sample isolation."""
     belagavi = load_real_world_venues_and_offerings(DEFAULT_BELAGAVI_DATASET_PATH)
 
-    assert len(belagavi.venues) == 18
+    assert len(belagavi.venues) == 36
     assert len(belagavi.offerings) == 4
 
     original_five_ids = {
@@ -979,6 +979,10 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
         "VEN-BGM-YELLAMMA-TEMPLE",
         "VEN-BGM-NAVILUTIRTHA-DAM",
         "VEN-BGM-KAPILESHWARA-TEMPLE",
+        "VEN-BGM-ISKCON-TEMPLE",
+        "VEN-BGM-MILITARY-MAHADEV-TEMPLE",
+        "VEN-BGM-BHOOTHNATH-TEMPLE",
+        "VEN-BGM-SIDDHESHWAR-TEMPLE",
         "VEN-BGM-RAKKASKOP",
         "VEN-BGM-BHIMGAD-WLS",
         "VEN-BGM-NIYAAZ-KHADE-BAZAR",
@@ -988,6 +992,20 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
         "VEN-BGM-CAFE-COFFEE-DAY-SADASHIVA",
         "VEN-BGM-MELANGE-THE-FERN",
         "VEN-BGM-GAMEBREW-TILAKWADI",
+        "VEN-BGM-CHIKHALE-FALLS",
+        "VEN-BGM-SHIMBOLA-FALLS",
+        "VEN-BGM-KALASA-FALLS",
+        "VEN-BGM-VAJRAPOHA-FALLS",
+        "VEN-BGM-SADAGUNDI-FALLS",
+        "VEN-BGM-CHIGULE-FALLS",
+        "VEN-BGM-BETNE-FALLS",
+        "VEN-BGM-AMATE-FALLS",
+        "VEN-BGM-MH-KITWAD-FALLS",
+        "VEN-BGM-MH-SUNDI-FALLS",
+        "VEN-BGM-MH-TILARI-FALLS",
+        "VEN-BGM-MH-AMBOLI-FALLS",
+        "VEN-BGM-SOGAL-FALLS",
+        "VEN-BGM-VARAVI-FALLS",
     }
     assert {venue.id for venue in belagavi.venues} == expected_expanded_ids
     assert "VEN-BGM-BHIMGAD-ADVENTURE-CAMP" not in expected_expanded_ids
@@ -1017,8 +1035,12 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
         assert "sample" not in venue.data_source.lower()
         assert "demo" not in venue.data_source.lower()
         assert venue.location_details is not None
-        assert venue.location_details.district == "Belagavi"
-        assert venue.location_details.state == "Karnataka"
+        if venue.id.startswith("VEN-BGM-MH-"):
+            assert venue.location_details.state == "Maharashtra"
+            assert venue.location_details.district in {"Kolhapur", "Sindhudurg"}
+        else:
+            assert venue.location_details.district == "Belagavi"
+            assert venue.location_details.state == "Karnataka"
         assert len(venue.sources) >= 1
         assert venue.last_verified_at is not None and venue.last_verified_at.tzinfo is not None
         assert all(
@@ -1061,6 +1083,8 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
         "VEN-BGM-MELANGE-THE-FERN",
         "VEN-BGM-RAKKASKOP",
         "VEN-BGM-NIYAAZ-KHADE-BAZAR",
+        "VEN-BGM-ISKCON-TEMPLE",
+        "VEN-BGM-MILITARY-MAHADEV-TEMPLE",
     }
     coord_verified_ids = osm_verified_ids | {
         "VEN-BGM-GODACHINMALKI-FALLS",
@@ -1068,13 +1092,27 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
         "VEN-BGM-FORT-CAFFE-CIBUS",
         "VEN-BGM-KIOSK-KAFFEE-HINDWADI",
         "VEN-BGM-CAFE-COFFEE-DAY-SADASHIVA",
+        "VEN-BGM-CHIKHALE-FALLS",
+        "VEN-BGM-SHIMBOLA-FALLS",
+        "VEN-BGM-KALASA-FALLS",
+        "VEN-BGM-VAJRAPOHA-FALLS",
+        "VEN-BGM-SADAGUNDI-FALLS",
+        "VEN-BGM-CHIGULE-FALLS",
+        "VEN-BGM-BETNE-FALLS",
+        "VEN-BGM-AMATE-FALLS",
+        "VEN-BGM-MH-KITWAD-FALLS",
+        "VEN-BGM-MH-SUNDI-FALLS",
+        "VEN-BGM-MH-TILARI-FALLS",
+        "VEN-BGM-MH-AMBOLI-FALLS",
+        "VEN-BGM-SOGAL-FALLS",
+        "VEN-BGM-VARAVI-FALLS",
     }
     for vid in coord_verified_ids:
         venue = by_id[vid]
         assert venue.coordinates is not None
         assert venue.coordinates.is_verified is True
         assert 15.4 <= venue.coordinates.latitude <= 16.5
-        assert 74.2 <= venue.coordinates.longitude <= 75.2
+        assert 73.85 <= venue.coordinates.longitude <= 75.3
         assert len(venue.coordinates.sources) >= 1
         assert venue.coordinates.last_verified_at is not None
         assert venue.coordinates.last_verified_at.tzinfo is not None
@@ -1118,15 +1156,16 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
     assert godachinmalki.location_details is not None
     assert godachinmalki.location_details.pincode is None
 
-    # Entry charge: only Gokak Falls has an explicit FREE entry citation; no unknown price becomes free
-    gokak = by_id["VEN-BGM-GOKAK-FALLS"]
-    assert gokak.entry_charge.pricing_unit == PricingUnit.FREE
-    assert gokak.entry_charge.amount == Decimal("0.00")
-    assert gokak.entry_charge.verification_status == VerificationStatus.VERIFIED
-    assert len(gokak.entry_charge.sources) == 1
-    assert gokak.entry_charge.last_verified_at is not None
+    # Entry charge: only venues with an explicit FREE entry citation; no unknown price becomes free
+    for free_id in ("VEN-BGM-GOKAK-FALLS", "VEN-BGM-SOGAL-FALLS"):
+        free_venue = by_id[free_id]
+        assert free_venue.entry_charge.pricing_unit == PricingUnit.FREE
+        assert free_venue.entry_charge.amount == Decimal("0.00")
+        assert free_venue.entry_charge.verification_status == VerificationStatus.VERIFIED
+        assert len(free_venue.entry_charge.sources) >= 1
+        assert free_venue.entry_charge.last_verified_at is not None
 
-    for other_id in expected_expanded_ids - {"VEN-BGM-GOKAK-FALLS"}:
+    for other_id in expected_expanded_ids - {"VEN-BGM-GOKAK-FALLS", "VEN-BGM-SOGAL-FALLS"}:
         venue = by_id[other_id]
         assert venue.entry_charge.pricing_unit == PricingUnit.UNKNOWN
         assert venue.entry_charge.amount is None
@@ -1157,7 +1196,7 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
     assert "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2091194" in deferred_urls
     assert "https://www.junglelodges.com/resort/bhimgad-adventure-camp/" in deferred_urls
 
-    # Opening hours: verified only where explicitly published & unambiguous (8 venues)
+    # Opening hours: verified only where explicitly published & unambiguous (10 venues)
     verified_hours_ids = {
         "VEN-BGM-GOKAK-FALLS",
         "VEN-BGM-KITTUR-FORT",
@@ -1167,6 +1206,8 @@ def test_curated_belagavi_dataset_integrity_and_provenance() -> None:
         "VEN-BGM-KIOSK-KAFFEE-HINDWADI",
         "VEN-BGM-CAFE-COFFEE-DAY-SADASHIVA",
         "VEN-BGM-GAMEBREW-TILAKWADI",
+        "VEN-BGM-MH-AMBOLI-FALLS",
+        "VEN-BGM-SOGAL-FALLS",
     }
     for verified_hours_id in verified_hours_ids:
         hours = by_id[verified_hours_id].opening_hours
@@ -1458,6 +1499,8 @@ def test_stage_9e1_missing_coordinates_distance_and_radius_safeguards(
         "VEN-BGM-FORT-CAFFE-CIBUS",
         "VEN-BGM-KIOSK-KAFFEE-HINDWADI",
         "VEN-BGM-CAFE-COFFEE-DAY-SADASHIVA",
+        "VEN-BGM-ISKCON-TEMPLE",
+        "VEN-BGM-MILITARY-MAHADEV-TEMPLE",
     }
     assert "VEN-BGM-GODACHINMALKI-FALLS" not in ids_10km
     assert "VEN-BGM-GOKAK-FALLS" not in ids_10km

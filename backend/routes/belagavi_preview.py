@@ -6,7 +6,9 @@ load_real_world_venues_and_offerings(). Never merges or falls back to
 sample/demo or legacy data, and keeps POST /venue-recommendations untouched.
 """
 
+from decimal import Decimal
 import re
+from typing import Optional
 
 from fastapi import APIRouter, HTTPException
 from pydantic import ValidationError
@@ -14,9 +16,14 @@ from pydantic import ValidationError
 from data.venue_loader import VenueDataset, load_real_world_venues_and_offerings
 from models.schemas import (
     Coordinates,
+    CostBreakdown,
+    PlaceType,
     PricingUnit,
+    RecommendedVenue,
+    Venue,
     VenueRecommendationRequest,
     VenueRecommendationResponse,
+    VerificationStatus,
     WeatherCondition,
     WeatherContext,
 )
@@ -46,8 +53,26 @@ def _extract_belagavi_scope_terms(dataset: VenueDataset) -> set[str]:
         "belgaum district",
         "savadatti",
         "saundatti",
+        "bailhongal",
         "desur",
         "rakkasakoppa",
+        "khanapur",
+        "jamboti",
+        "chorla",
+        "chorla ghat",
+        "kankumbi",
+        "chikhale",
+        "sadagundi",
+        "betne",
+        "amate",
+        "kitwad",
+        "sundi",
+        "tilari",
+        "tillari",
+        "amboli",
+        "chandgad",
+        "sogal",
+        "varavi",
     }
     for venue in dataset.venues:
         terms.add(venue.name.lower())
@@ -137,6 +162,147 @@ def _summarize_preview_exclusions(
     return reasons
 
 
+def _build_complete_waterfall_catalogue(
+    dataset: VenueDataset,
+    response: VenueRecommendationResponse,
+    *,
+    effective_max_distance_km: Optional[float] = None,
+    origin_coords: Optional[Coordinates] = None,
+) -> list[RecommendedVenue]:
+    """Return all unique dataset waterfalls regardless of radius, time, budget, or data completeness."""
+    by_id: dict[str, RecommendedVenue] = {}
+
+    for rec in response.recommendations:
+        if rec.venue.place_type == PlaceType.WATERFALL and rec.venue.id not in by_id:
+            by_id[rec.venue.id] = rec
+
+    for ext in response.extended_interest_matches:
+        if ext.venue.place_type == PlaceType.WATERFALL and ext.venue.id not in by_id:
+            by_id[ext.venue.id] = ext
+
+    excluded_by_id = {
+        ex.venue_id: ex
+        for ex in response.excluded_interest_matches
+        if ex.venue is not None and ex.venue.place_type == PlaceType.WATERFALL
+    }
+
+    from services.pricing_service import evaluate_price_info
+    from services.location_service import haversine_km
+
+    ordered_catalogue: list[RecommendedVenue] = []
+    seen_ids: set[str] = set()
+
+    # Keep qualifying matches first, then remaining dataset waterfalls
+    dataset_waterfalls = [
+        v for v in dataset.venues if v.place_type == PlaceType.WATERFALL
+    ]
+    dataset_by_id = {v.id: v for v in dataset_waterfalls}
+
+    def _build_fallback_rec(v: Venue) -> RecommendedVenue:
+        ex = excluded_by_id.get(v.id)
+        price_eval = evaluate_price_info(
+            v.entry_charge, group_size=response.request_summary.group_size or 2
+        )
+        entry_known = bool(price_eval.is_known and v.entry_charge.pricing_unit != PricingUnit.UNKNOWN)
+        entry_per_person = (
+            price_eval.display_per_person_cost
+            if entry_known and price_eval.display_per_person_cost is not None
+            else (Decimal("0.00") if v.entry_charge.pricing_unit == PricingUnit.FREE else None)
+        )
+        warnings: list[str] = list(ex.constraint_warnings) if ex else []
+        approx_km = ex.approximate_proximity_km if ex else None
+        if (
+            approx_km is None
+            and origin_coords is not None
+            and origin_coords.is_verified
+            and v.coordinates is not None
+            and v.coordinates.is_verified
+        ):
+            approx_km = round(haversine_km(origin_coords, v.coordinates), 2)
+        if (
+            not warnings
+            and effective_max_distance_km is not None
+            and approx_km is not None
+            and approx_km > effective_max_distance_km
+        ):
+            warnings.append("Outside selected radius.")
+
+        return RecommendedVenue(
+            venue=v,
+            recommendation_mode="venue_only",
+            cost_breakdown=CostBreakdown(
+                venue_entry_group_cost=price_eval.display_group_cost if entry_known else None,
+                venue_entry_per_person_cost=entry_per_person,
+                total_group_cost=price_eval.display_group_cost or Decimal("0.00"),
+                total_per_person_cost=entry_per_person or Decimal("0.00"),
+                has_unknown_price_component=not entry_known,
+                venue_entry_price_known=entry_known,
+                budget_fit_status="not_evaluated"
+                if entry_known
+                else "conditional_partial_known_only",
+                is_final_total_confirmed=entry_known,
+            ),
+            match_score=70.0 if not warnings else 52.0,
+            distance_km=ex.distance_km if ex else None,
+            distance_type=ex.distance_type if ex else "unavailable",
+            approximate_proximity_km=approx_km,
+            outbound_distance_km=ex.distance_km if ex else None,
+            outbound_travel_minutes=ex.outbound_travel_minutes if ex else None,
+            expected_arrival_at_ist=ex.expected_arrival_at_ist if ex else None,
+            interest_match_type="direct_match",
+            constraint_warnings=warnings,
+            suitability_reasons=(
+                [ex.exclusion_reason]
+                if ex
+                else ["Included from the complete waterfall dataset catalogue."]
+            ),
+        )
+
+    # First append recommendations that already matched & passed constraints
+    for rec in response.recommendations:
+        if rec.venue.place_type == PlaceType.WATERFALL and rec.venue.id not in seen_ids:
+            seen_ids.add(rec.venue.id)
+            ordered_catalogue.append(rec)
+
+    # Then append any remaining waterfalls from extended/excluded or directly from dataset
+    remaining_items: list[RecommendedVenue] = []
+    for v in dataset_waterfalls:
+        if v.id in seen_ids:
+            continue
+        seen_ids.add(v.id)
+        item = by_id.get(v.id) or _build_fallback_rec(dataset_by_id[v.id])
+        remaining_items.append(item)
+
+    remaining_items.sort(
+        key=lambda item: (
+            item.distance_km
+            if item.distance_km is not None
+            else (
+                item.approximate_proximity_km
+                if item.approximate_proximity_km is not None
+                else 999999.0
+            ),
+            item.venue.id,
+        )
+    )
+    return ordered_catalogue + remaining_items
+
+
+@router.get(
+    "/waterfalls",
+    summary="Complete waterfall dataset catalogue (unfiltered)",
+)
+def get_all_waterfalls_catalogue() -> dict:
+    """Return all waterfalls from the verified dataset without recommendation filtering."""
+    dataset = load_real_world_venues_and_offerings()
+    waterfalls = [v for v in dataset.venues if v.place_type == PlaceType.WATERFALL]
+    return {
+        "total_waterfalls": len(waterfalls),
+        "waterfall_ids": [v.id for v in waterfalls],
+        "waterfalls": [v.model_dump() for v in waterfalls],
+    }
+
+
 @router.post(
     "",
     response_model=VenueRecommendationResponse,
@@ -188,7 +354,7 @@ def get_belagavi_preview_recommendations(
     ):
         service = VenueRecommendationService(dataset=dataset)
         weather_ctx: WeatherContext = service._resolve_weather_context(request)
-        return VenueRecommendationResponse(
+        empty_resp = VenueRecommendationResponse(
             request_summary=request,
             weather_context=weather_ctx,
             travel_time_data_available=False,
@@ -207,6 +373,13 @@ def get_belagavi_preview_recommendations(
                 "(such as Belagavi, Tilakwadi, Sadashiv Nagar, Hindwadi, Khade Bazar, Gokak, Kittur, "
                 "Saundatti, or Khanapur). Enter a Belagavi district starting location or supply verified GPS coordinates."
             ),
+        )
+        return empty_resp.model_copy(
+            update={
+                "all_waterfalls_catalogue": _build_complete_waterfall_catalogue(
+                    dataset, empty_resp, effective_max_distance_km=request.max_distance_km
+                )
+            }
         )
 
     origin_resolution_status = "user_coordinates"
@@ -276,6 +449,13 @@ def get_belagavi_preview_recommendations(
     if exclusion_notes:
         notes.append("Filtered out: " + "; ".join(exclusion_notes) + ".")
 
+    waterfall_catalogue = _build_complete_waterfall_catalogue(
+        dataset,
+        response,
+        effective_max_distance_km=request.max_distance_km,
+        origin_coords=resolved_origin_coordinates,
+    )
+
     final_response = response.model_copy(
         update={
             "request_summary": request,
@@ -284,6 +464,7 @@ def get_belagavi_preview_recommendations(
             "resolved_origin_coordinates": resolved_origin_coordinates,
             "origin_coordinates_source": origin_coordinates_source,
             "origin_resolution_message": origin_resolution_message,
+            "all_waterfalls_catalogue": waterfall_catalogue,
             "message": " ".join(notes),
         }
     )

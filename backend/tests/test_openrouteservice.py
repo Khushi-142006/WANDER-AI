@@ -393,7 +393,7 @@ def test_ors_fallback_when_api_fails_never_fabricates_eta_and_keeps_belagavi_iso
     assert resp.status_code == 200
     payload = resp.json()
     assert payload["contains_sample_data"] is False
-    assert payload["total_matches"] == 8
+    assert payload["total_matches"] == 10
     for rec in payload["recommendations"]:
         assert rec["distance_type"] == "unavailable"
         assert rec["distance_km"] is None

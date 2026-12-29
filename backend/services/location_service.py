@@ -28,7 +28,7 @@ DEFAULT_ORS_TRAVEL_MODE = "driving-car"
 ORS_NO_ROUTE_ERROR_CODES = {2009, 2010}
 NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search"
 PHOTON_SEARCH_URL = "https://photon.komoot.io/api/"
-BELAGAVI_GEOCODING_BOUNDS: tuple[float, float, float, float] = (15.30, 16.65, 74.05, 75.55)
+BELAGAVI_GEOCODING_BOUNDS: tuple[float, float, float, float] = (15.25, 16.65, 73.85, 75.55)
 _GENERIC_DISTRICT_LOCATION_TERMS = {
     "belagavi",
     "belgaum",
@@ -229,6 +229,10 @@ class DistanceResult(BaseModel):
         default=None,
         description="Routing travel profile used (e.g., 'driving-car'), if any.",
     )
+    route_geometry: Optional[list[list[float]]] = Field(
+        default=None,
+        description="Ordered [latitude, longitude] road polyline coordinates returned by routing provider.",
+    )
     message: str = Field(
         ...,
         description="Clear explanation of how distance was computed or why it is unavailable.",
@@ -347,6 +351,74 @@ class OpenRouteServiceProvider:
                 str(raw_msg) if raw_msg is not None else None,
             )
         return None, None
+
+    @staticmethod
+    def _decode_polyline5(encoded: str) -> list[list[float]]:
+        """Decode an ORS/Google encoded polyline (precision 1e5) into [lat, lon] pairs."""
+        coords: list[list[float]] = []
+        index = 0
+        lat = 0
+        lng = 0
+        length = len(encoded)
+        while index < length:
+            shift = 0
+            result = 0
+            while index < length:
+                b = ord(encoded[index]) - 63
+                index += 1
+                result |= (b & 0x1F) << shift
+                shift += 5
+                if b < 0x20:
+                    break
+            dlat = ~(result >> 1) if (result & 1) else (result >> 1)
+            lat += dlat
+
+            shift = 0
+            result = 0
+            while index < length:
+                b = ord(encoded[index]) - 63
+                index += 1
+                result |= (b & 0x1F) << shift
+                shift += 5
+                if b < 0x20:
+                    break
+            dlng = ~(result >> 1) if (result & 1) else (result >> 1)
+            lng += dlng
+            coords.append([round(lat / 1e5, 6), round(lng / 1e5, 6)])
+        return coords
+
+    @classmethod
+    def _extract_route_geometry(cls, payload: Any) -> Optional[list[list[float]]]:
+        """Extract [lat, lon] road polyline from ORS JSON or GeoJSON if present."""
+        if not isinstance(payload, dict):
+            return None
+        routes = payload.get("routes")
+        if isinstance(routes, list) and len(routes) > 0 and isinstance(routes[0], dict):
+            geom = routes[0].get("geometry")
+            if isinstance(geom, str) and geom.strip():
+                try:
+                    pts = cls._decode_polyline5(geom.strip())
+                    return pts if len(pts) >= 2 else None
+                except Exception:
+                    return None
+            if isinstance(geom, dict) and isinstance(geom.get("coordinates"), list):
+                pts = [
+                    [round(float(c[1]), 6), round(float(c[0]), 6)]
+                    for c in geom["coordinates"]
+                    if isinstance(c, (list, tuple)) and len(c) >= 2
+                ]
+                return pts if len(pts) >= 2 else None
+        features = payload.get("features")
+        if isinstance(features, list) and len(features) > 0 and isinstance(features[0], dict):
+            geom = features[0].get("geometry")
+            if isinstance(geom, dict) and isinstance(geom.get("coordinates"), list):
+                pts = [
+                    [round(float(c[1]), 6), round(float(c[0]), 6)]
+                    for c in geom["coordinates"]
+                    if isinstance(c, (list, tuple)) and len(c) >= 2
+                ]
+                return pts if len(pts) >= 2 else None
+        return None
 
     @staticmethod
     def _parse_summary(payload: Any) -> Optional[tuple[float, float]]:
@@ -520,6 +592,7 @@ class OpenRouteServiceProvider:
             if duration_seconds > 0.0
             else 0
         )
+        geometry_pts = self._extract_route_geometry(data)
 
         result = DistanceResult(
             available=True,
@@ -530,6 +603,7 @@ class OpenRouteServiceProvider:
             is_live_maps_data=True,
             provider=self.provider_name,
             travel_mode=self.travel_mode,
+            route_geometry=geometry_pts,
             message=(
                 f"Estimated road distance ({road_km} km) and travel time ({duration_minutes} min) "
                 f"via OpenRouteService ({self.travel_mode} route-based estimate, not live traffic prediction)."
@@ -748,8 +822,156 @@ class OsmNominatimGeocodingProvider:
         return _run_with_client(_get_shared_geocoding_client())
 
 
+OSRM_PUBLIC_BASE_URL = "https://router.project-osrm.org/route/v1"
+
+
+class OsrmPublicRoutingProvider:
+    """
+    Key-free OpenStreetMap OSRM road-routing adapter used in live runtime when
+    OPENROUTESERVICE_API_KEY is not configured.
+    """
+
+    provider_name = "osrm_openstreetmap"
+
+    def __init__(
+        self,
+        travel_mode: str = "driving",
+        base_url: str = OSRM_PUBLIC_BASE_URL,
+        http_client: Optional[httpx.Client] = None,
+        use_cache: Optional[bool] = None,
+        route_cache: Optional[RouteTTLCache] = None,
+    ) -> None:
+        self.travel_mode = travel_mode
+        self.base_url = base_url.rstrip("/")
+        self._http_client = http_client
+        if use_cache is None:
+            self.use_cache = True if (route_cache is not None or http_client is None) else False
+        else:
+            self.use_cache = use_cache
+        self._route_cache = route_cache if route_cache is not None else _DEFAULT_ROUTE_CACHE
+
+    def _unavailable(self, message: str) -> DistanceResult:
+        return DistanceResult(
+            available=False,
+            distance_type="unavailable",
+            straight_line_distance_km=None,
+            road_distance_km=None,
+            estimated_travel_time_minutes=None,
+            is_live_maps_data=False,
+            provider=self.provider_name,
+            travel_mode=self.travel_mode,
+            route_geometry=None,
+            message=message,
+        )
+
+    def fetch_route_metrics(
+        self,
+        origin: Coordinates,
+        destination: Coordinates,
+        api_key: str = "",
+    ) -> DistanceResult:
+        if not origin.is_verified or not destination.is_verified:
+            return self._unavailable(
+                "Road distance and travel time unavailable: verified origin and destination coordinates are required."
+            )
+
+        cache_key: Optional[RouteCacheKey] = None
+        if self.use_cache:
+            cache_key = (
+                self.provider_name,
+                self.base_url,
+                self.travel_mode,
+                "osrm",
+                round(origin.latitude, 6),
+                round(origin.longitude, 6),
+                round(destination.latitude, 6),
+                round(destination.longitude, 6),
+            )
+            cached = self._route_cache.get(cache_key)
+            if cached is not None:
+                return cached
+
+        url = (
+            f"{self.base_url}/{self.travel_mode}/"
+            f"{origin.longitude},{origin.latitude};{destination.longitude},{destination.latitude}"
+        )
+        try:
+            client = (
+                self._http_client
+                if self._http_client is not None
+                else _get_shared_ors_client()
+            )
+            response = client.get(
+                url,
+                params={"overview": "full", "geometries": "geojson"},
+                headers={"User-Agent": "WANDER-AI/1.0 (Belagavi Context Engine)"},
+            )
+        except httpx.TimeoutException:
+            return self._unavailable("OSRM routing unavailable: request timed out.")
+        except (httpx.RequestError, OSError):
+            return self._unavailable("OSRM routing unavailable: network error while contacting OSRM.")
+
+        if response.status_code >= 400:
+            return self._unavailable(
+                f"OSRM routing unavailable: returned HTTP {response.status_code}."
+            )
+
+        try:
+            data = response.json()
+        except ValueError:
+            return self._unavailable("OSRM routing unavailable: invalid JSON response.")
+
+        routes = data.get("routes") if isinstance(data, dict) else None
+        if not isinstance(routes, list) or len(routes) == 0 or not isinstance(routes[0], dict):
+            return self._unavailable("OSRM routing unavailable: no drivable route found.")
+
+        route0 = routes[0]
+        dist_raw = route0.get("distance")
+        dur_raw = route0.get("duration")
+        if (
+            not isinstance(dist_raw, (int, float))
+            or not isinstance(dur_raw, (int, float))
+            or dist_raw <= 0
+            or dur_raw <= 0
+        ):
+            return self._unavailable("OSRM routing unavailable: malformed distance/duration.")
+
+        road_km = round(float(dist_raw) / 1000.0, 2)
+        duration_minutes = max(1, math.ceil(float(dur_raw) / 60.0))
+
+        geom_pts: Optional[list[list[float]]] = None
+        geom = route0.get("geometry")
+        if isinstance(geom, dict) and isinstance(geom.get("coordinates"), list):
+            pts = [
+                [round(float(c[1]), 6), round(float(c[0]), 6)]
+                for c in geom["coordinates"]
+                if isinstance(c, (list, tuple)) and len(c) >= 2
+            ]
+            if len(pts) >= 2:
+                geom_pts = pts
+
+        result = DistanceResult(
+            available=True,
+            distance_type="road_routing",
+            straight_line_distance_km=None,
+            road_distance_km=road_km,
+            estimated_travel_time_minutes=duration_minutes,
+            is_live_maps_data=True,
+            provider=self.provider_name,
+            travel_mode=self.travel_mode,
+            route_geometry=geom_pts,
+            message=(
+                f"Estimated road distance ({road_km} km) and travel time ({duration_minutes} min) "
+                "via OpenStreetMap OSRM (route-based estimate, not live traffic prediction)."
+            ),
+        )
+        if self.use_cache and cache_key is not None:
+            self._route_cache.set(cache_key, result)
+        return result
+
+
 class LocationService:
-    """Handles verified-coordinate distance checks, geocoding, and OpenRouteService routing."""
+    """Handles verified-coordinate distance checks, geocoding, and OpenRouteService/OSRM routing."""
 
     def __init__(
         self,
@@ -762,6 +984,9 @@ class LocationService:
             self.routing_provider: Optional[MapsRoutingProvider] = routing_provider
         elif self._should_use_openrouteservice(self.config):
             self.routing_provider = OpenRouteServiceProvider()
+        elif not os.getenv("PYTEST_CURRENT_TEST") and not self.config.maps_provider:
+            # Key-free OpenStreetMap OSRM fallback in live runtime when no ORS key is configured
+            self.routing_provider = OsrmPublicRoutingProvider()
         else:
             self.routing_provider = None
         self.geocoding_provider: GeocodingProvider = (
@@ -848,6 +1073,12 @@ class LocationService:
             )
 
         if not active_key:
+            if isinstance(self.routing_provider, OsrmPublicRoutingProvider):
+                return self.routing_provider.fetch_route_metrics(
+                    origin=origin,  # type: ignore[arg-type]
+                    destination=destination,  # type: ignore[arg-type]
+                    api_key="",
+                )
             return DistanceResult(
                 available=False,
                 distance_type="unavailable",
@@ -918,7 +1149,17 @@ class LocationService:
                 ),
             )
 
-        if "belagavi" not in norm_lower and "belgaum" not in norm_lower:
+        mh_border_terms = {"amboli", "chandgad", "tilari", "tillari", "kitwad", "sundi"}
+        if scope_bounds is None:
+            # Nationwide Indian / global geocoding without forcing Belagavi onto queries
+            search_query = f"{cleaned}, India" if "india" not in norm_lower else cleaned
+        elif any(t in norm_lower for t in mh_border_terms):
+            search_query = (
+                f"{cleaned}, Maharashtra, India"
+                if "maharashtra" not in norm_lower
+                else cleaned
+            )
+        elif "belagavi" not in norm_lower and "belgaum" not in norm_lower:
             search_query = f"{cleaned}, Belagavi, Karnataka, India"
         elif "karnataka" not in norm_lower:
             search_query = f"{cleaned}, Karnataka, India"

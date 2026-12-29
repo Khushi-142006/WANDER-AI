@@ -28,6 +28,7 @@ from models.schemas import (
     DiscoveryCategory,
     ExcludedInterestMatch,
     Offering,
+    PlaceType,
     RecommendedOffering,
     RecommendedVenue,
     Venue,
@@ -108,6 +109,15 @@ _CONTROLLED_INTEREST_ALIASES: dict[str, set[str]] = {
     "water fall": {"waterfall", "waterfalls", "water fall", "water falls", "falls"},
     "water falls": {"waterfall", "waterfalls", "water fall", "water falls", "falls"},
     "falls": {"waterfall", "waterfalls", "water fall", "water falls", "falls"},
+    "hidden waterfall": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "hidden waterfalls"},
+    "hidden waterfalls": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "hidden waterfalls"},
+    "monsoon waterfall": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "monsoon waterfalls"},
+    "monsoon waterfalls": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "monsoon waterfalls"},
+    "forest waterfall": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "forest waterfalls"},
+    "forest waterfalls": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "forest waterfalls"},
+    "nature and waterfalls": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "nature"},
+    "nature & waterfalls": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "nature"},
+    "nature waterfalls": {"waterfall", "waterfalls", "water fall", "water falls", "falls", "nature"},
     "fort": {"fort", "forts"},
     "forts": {"fort", "forts"},
     "temple": {"temple", "temples"},
@@ -168,10 +178,31 @@ def _venue_searchable_interest_tokens(
     venue: Venue,
     offerings: list[Offering],
 ) -> set[str]:
-    """Collect normalized interest terms from stored tags, place_type, and venue name words."""
+    """Collect normalized interest terms from stored tags, alternate names, location, place_type, and name."""
     tokens: set[str] = set()
     for tag in venue.interest_tags:
         tokens |= _expand_interest_variants(tag)
+    for alt in getattr(venue, "alternate_names", []) or []:
+        tokens |= _expand_interest_variants(alt)
+        for word in re.findall(r"[a-z0-9]+", _normalize_interest_term(alt)):
+            if len(word) >= 3:
+                tokens |= _expand_interest_variants(word)
+    geo_area = getattr(venue, "geographical_area", None)
+    if geo_area:
+        for word in re.findall(r"[a-z0-9]+", _normalize_interest_term(geo_area)):
+            if len(word) >= 3:
+                tokens |= _expand_interest_variants(word)
+    if venue.location_details is not None:
+        for loc_field in (
+            venue.location_details.locality,
+            venue.location_details.taluk,
+            venue.location_details.district,
+            venue.location_details.state,
+        ):
+            if loc_field:
+                for word in re.findall(r"[a-z0-9]+", _normalize_interest_term(loc_field)):
+                    if len(word) >= 3:
+                        tokens |= _expand_interest_variants(word)
     tokens |= _expand_interest_variants(venue.place_type.value)
     for name_word in re.findall(r"[a-z0-9]+", _normalize_interest_term(venue.name)):
         if len(name_word) >= 3:
@@ -209,16 +240,24 @@ _CONTROLLED_RELATED_INTEREST_MAP: dict[str, tuple[set[str], str]] = {
         "Related forest/wildlife nature spot",
     ),
     "heritage": (
-        {"fort", "temple", "monument", "history", "museum", "architecture", "palace", "basadi", "culture"},
+        {"fort", "monument", "history", "museum", "architecture", "palace", "historical"},
         "Related heritage and historical site",
     ),
+    "historical": (
+        {"fort", "monument", "history", "heritage", "museum", "architecture", "palace"},
+        "Related historical site or fort",
+    ),
+    "history": (
+        {"fort", "monument", "heritage", "museum", "architecture", "palace", "historical"},
+        "Related historical landmark",
+    ),
     "fort": (
-        {"heritage", "history", "monument", "palace", "architecture", "temple", "museum"},
+        {"heritage", "history", "historical", "monument", "palace", "architecture", "museum"},
         "Related historical architecture landmark",
     ),
     "temple": (
-        {"heritage", "spiritual", "architecture", "monument", "culture", "pilgrimage"},
-        "Related spiritual and heritage landmark",
+        {"spiritual", "pilgrimage", "mandir", "religious", "basadi", "culture"},
+        "Related spiritual and religious destination",
     ),
     "cafe": (
         {"coffee", "dessert", "desserts", "bakery", "bistro", "tea", "beverages", "brunch", "snacks", "wifi"},
@@ -239,6 +278,97 @@ _CONTROLLED_RELATED_INTEREST_MAP: dict[str, tuple[set[str], str]] = {
 }
 
 
+_WATERFALL_ONLY_QUERY_TOKENS = {
+    "waterfall",
+    "waterfalls",
+    "water fall",
+    "water falls",
+    "falls",
+    "hidden waterfall",
+    "hidden waterfalls",
+    "monsoon waterfall",
+    "monsoon waterfalls",
+    "forest waterfall",
+    "forest waterfalls",
+}
+
+
+_TEMPLE_ONLY_QUERY_TOKENS = {
+    "temple",
+    "temples",
+    "religious",
+    "religious place",
+    "religious places",
+    "temples & religious places",
+    "pilgrimage",
+    "mandir",
+    "shrine",
+    "basadi",
+    "worship",
+}
+
+_HISTORICAL_ONLY_QUERY_TOKENS = {
+    "fort",
+    "forts",
+    "palace",
+    "palaces",
+    "history",
+    "historical",
+    "historical place",
+    "historical places",
+    "heritage",
+    "monument",
+    "monuments",
+    "archaeological",
+}
+
+
+def classify_canonical_category(venue: Venue) -> Literal[
+    "waterfalls", "nature", "temples", "historical", "cafes", "gaming"
+]:
+    """
+    Canonical category separation applied consistently across backend and frontend:
+    - Waterfalls: ONLY actual waterfall venues (place_type == 'waterfall').
+    - Nature & Scenic Places: viewpoints, hills, lakes, dams, gardens, sunset/sunrise points (never waterfalls).
+    - Temples & Religious Places: temples and religious places (place_type == 'temple').
+    - Historical Places: historical forts, palaces, heritage monuments (never temples).
+    - Cafes & Restaurants: food & cafe venues.
+    - Gaming & Entertainment: multi-experience & adventure entertainment venues.
+    """
+    if venue.place_type == PlaceType.WATERFALL:
+        return "waterfalls"
+    if venue.place_type == PlaceType.TEMPLE:
+        return "temples"
+    if venue.place_type == PlaceType.HERITAGE_SITE:
+        return "historical"
+    if venue.place_type in (PlaceType.CAFE, PlaceType.RESTAURANT):
+        return "cafes"
+    if venue.place_type in (PlaceType.MULTI_EXPERIENCE_VENUE, PlaceType.ADVENTURE_PARK):
+        return "gaming"
+    return "nature"
+
+
+def _is_waterfall_query_term(raw_term: str) -> bool:
+    norm = _normalize_interest_term(raw_term)
+    if norm in _WATERFALL_ONLY_QUERY_TOKENS:
+        return True
+    return bool(re.search(r"\b(waterfall|waterfalls|water fall|water falls)\b", norm))
+
+
+def _is_temple_query_term(raw_term: str) -> bool:
+    norm = _normalize_interest_term(raw_term)
+    if norm in _TEMPLE_ONLY_QUERY_TOKENS:
+        return True
+    return bool(re.search(r"\b(temple|temples|religious|pilgrimage|mandir|shrine|basadi)\b", norm))
+
+
+def _is_historical_query_term(raw_term: str) -> bool:
+    norm = _normalize_interest_term(raw_term)
+    if norm in _HISTORICAL_ONLY_QUERY_TOKENS:
+        return True
+    return bool(re.search(r"\b(fort|forts|palace|history|historical|monument|monuments)\b", norm))
+
+
 def _find_related_interest_matches(
     venue: Venue,
     offerings: list[Offering],
@@ -246,7 +376,7 @@ def _find_related_interest_matches(
 ) -> tuple[list[str], Optional[str]]:
     """
     Find controlled domain-related traits when direct interest match is absent.
-    Never links unrelated categories (e.g., waterfalls never match commercial cafes).
+    Never links unrelated categories (e.g., waterfalls never pull viewpoints; temples & forts stay strictly separated).
     """
     if not requested_interests:
         return [], None
@@ -255,8 +385,20 @@ def _find_related_interest_matches(
     reasons: list[str] = []
 
     for req_term in requested_interests:
+        if _is_waterfall_query_term(req_term) and venue.place_type != PlaceType.WATERFALL:
+            continue
+        if _is_temple_query_term(req_term) and venue.place_type != PlaceType.TEMPLE:
+            continue
+        if _is_historical_query_term(req_term) and venue.place_type != PlaceType.HERITAGE_SITE:
+            continue
         variants = _expand_interest_variants(req_term)
         for key, (related_tokens, label) in _CONTROLLED_RELATED_INTEREST_MAP.items():
+            if key == "waterfall" and venue.place_type != PlaceType.WATERFALL:
+                continue
+            if key == "temple" and venue.place_type != PlaceType.TEMPLE:
+                continue
+            if key in ("fort", "historical", "history", "heritage") and venue.place_type != PlaceType.HERITAGE_SITE:
+                continue
             if key in variants:
                 overlap = sorted(related_tokens & searchable)
                 if overlap:
@@ -282,6 +424,13 @@ def _match_requested_interests(
     searchable = _venue_searchable_interest_tokens(venue, offerings)
     matched: list[str] = []
     for req_term in requested_interests:
+        # Strict category barriers: waterfalls != viewpoints; temples != historical forts
+        if _is_waterfall_query_term(req_term) and venue.place_type != PlaceType.WATERFALL:
+            continue
+        if _is_temple_query_term(req_term) and venue.place_type != PlaceType.TEMPLE:
+            continue
+        if _is_historical_query_term(req_term) and venue.place_type != PlaceType.HERITAGE_SITE:
+            continue
         if _expand_interest_variants(req_term) & searchable:
             matched.append(req_term)
     return matched
@@ -332,6 +481,7 @@ class _BidirectionalLocationEval:
     travel_time_is_estimate: bool
     score: float
     reason: str
+    outbound_route_geometry: Optional[list[list[float]]] = None
 
 
 class VenueRecommendationService:
@@ -1069,6 +1219,7 @@ class VenueRecommendationService:
                         f"at {distance_km} km road distance{round_trip_dist_note}{provider_note}{mode_note} "
                         "(route-based estimate, not live traffic)."
                     ),
+                    outbound_route_geometry=outbound.route_geometry if outbound_has_road else None,
                 )
 
             # User-controlled stay duration: travel fits, total_outing_minutes stays None
@@ -1101,6 +1252,7 @@ class VenueRecommendationService:
                     f"Remaining time for your own exploration: {remaining_minutes} min "
                     "(stay duration is user-controlled)."
                 ),
+                outbound_route_geometry=outbound.route_geometry if outbound_has_road else None,
             )
 
         # 4. Partial or unavailable route estimates fallback
@@ -1145,6 +1297,7 @@ class VenueRecommendationService:
                 travel_time_is_estimate=travel_time_is_estimate,
                 score=dist_score,
                 reason=reason_text,
+                outbound_route_geometry=outbound.route_geometry if outbound_has_road else None,
             )
 
         if maps_configured and approx_km is not None:
@@ -1517,6 +1670,7 @@ class VenueRecommendationService:
             weather_reason = "Weather suitability unverified (weather data unavailable)."
 
         recommendations: list[RecommendedVenue] = []
+        extended_interest_matches: list[RecommendedVenue] = []
         excluded_interest_matches: list[ExcludedInterestMatch] = []
         rejected_selected_notes: list[str] = []
         any_travel_estimates_available = False
@@ -1547,14 +1701,116 @@ class VenueRecommendationService:
                 venue, venue_offerings, request.interests
             )
 
-            def _record_if_interest_matched(reason: str) -> None:
+            def _classify_exclusion_reason(
+                reason_text: str,
+            ) -> tuple[
+                Literal["radius", "budget", "available_time", "missing_coordinates", "other"],
+                str,
+            ]:
+                lower = reason_text.lower()
+                if (
+                    "missing coordinate" in lower
+                    or "unverified coordinate" in lower
+                    or "without verified coordinate" in lower
+                    or ("coordinate" in lower and ("missing" in lower or "unverified" in lower or "unavailable" in lower))
+                ):
+                    return ("missing_coordinates", "Missing Coordinates")
+                if "max_distance_km" in lower or (
+                    "exceeds" in lower and ("km" in lower or "radius" in lower)
+                ):
+                    return ("radius", "Outside Selected Radius")
+                if (
+                    "available_time" in lower
+                    or "available time" in lower
+                    or "exceeds your available time" in lower
+                    or "round-trip" in lower
+                    or "duration (" in lower
+                ):
+                    return ("available_time", "Exceeds Available Time")
+                if (
+                    "budget" in lower
+                    or "unknown price" in lower
+                    or "price is unknown" in lower
+                    or "include_unknown_prices" in lower
+                ):
+                    return ("budget", "Budget / Unverified Cost")
+                return ("other", "Other Constraint")
+
+            def _build_unavailable_warnings(v: Venue) -> list[str]:
+                warnings: list[str] = []
+                if v.coordinates is None or not v.coordinates.is_verified:
+                    warnings.append("Verified coordinates unavailable")
+                if v.entry_charge.verification_status != VerificationStatus.VERIFIED:
+                    warnings.append("Entry price unavailable")
+                if v.opening_hours.verification_status != VerificationStatus.VERIFIED:
+                    warnings.append("Opening hours unavailable")
+                if v.place_type == "waterfall" and (
+                    not v.seasonal_availability
+                    or "unknown" in v.seasonal_availability.lower()
+                    or "unavailable" in v.seasonal_availability.lower()
+                ):
+                    warnings.append("Current water flow unavailable")
+                return warnings
+
+            def _build_constraint_warnings(
+                reason_text: str,
+                cat_key: Literal[
+                    "radius", "budget", "available_time", "missing_coordinates", "other"
+                ],
+                v: Venue,
+                loc_res: Optional[_BidirectionalLocationEval],
+            ) -> list[str]:
+                warnings: list[str] = []
+                if cat_key == "radius":
+                    warnings.append("Outside selected radius.")
+                elif cat_key == "available_time":
+                    warnings.append("May exceed available time.")
+                elif cat_key == "budget":
+                    warnings.append("May exceed budget.")
+                elif cat_key == "missing_coordinates":
+                    warnings.append("Location coordinates unavailable.")
+                else:
+                    warnings.append(reason_text)
+
+                if v.coordinates is None or not v.coordinates.is_verified:
+                    if "Location coordinates unavailable." not in warnings:
+                        warnings.append("Location coordinates unavailable.")
+                elif loc_res is None or loc_res.distance_type != "road_routing":
+                    warnings.append("Route estimate unavailable.")
+                return warnings
+
+            def _record_if_interest_matched(
+                reason: str,
+                loc_eval_arg: Optional[_BidirectionalLocationEval] = None,
+            ) -> None:
                 if pre_matched_interests:
+                    cat_key, cat_label = _classify_exclusion_reason(reason)
                     excluded_interest_matches.append(
                         ExcludedInterestMatch(
                             venue_id=venue.id,
                             venue_name=venue.name,
                             matched_interests=pre_matched_interests,
                             exclusion_reason=reason,
+                            constraint_category=cat_key,
+                            constraint_label=cat_label,
+                            constraint_warnings=_build_constraint_warnings(
+                                reason, cat_key, venue, loc_eval_arg
+                            ),
+                            unavailable_warnings=_build_unavailable_warnings(venue),
+                            distance_km=loc_eval_arg.distance_km if loc_eval_arg else None,
+                            distance_type=(
+                                loc_eval_arg.distance_type if loc_eval_arg else "unavailable"
+                            ),
+                            approximate_proximity_km=(
+                                loc_eval_arg.approximate_proximity_km if loc_eval_arg else None
+                            ),
+                            outbound_travel_minutes=(
+                                loc_eval_arg.outbound_travel_minutes if loc_eval_arg else None
+                            ),
+                            expected_arrival_at_ist=(
+                                loc_eval_arg.expected_arrival_at_ist if loc_eval_arg else None
+                            ),
+                            venue=venue,
                         )
                     )
 
@@ -1871,7 +2127,99 @@ class VenueRecommendationService:
                 prefetched_routes=prefetched_routes_by_venue.get(venue.id),
             )
             if not loc_eval.fits_constraints:
-                _record_if_interest_matched(loc_eval.reason)
+                _record_if_interest_matched(loc_eval.reason, loc_eval_arg=loc_eval)
+                if pre_matched_interests:
+                    fits_budget_ext, exact_pp_ext, cost_bd_ext = evaluate_visit_cost_breakdown(
+                        venue=venue,
+                        group_size=request.group_size,
+                        budget=request.budget,
+                        include_unknown_prices=request.include_unknown_prices,
+                        mandatory_items=mandatory_pairs,
+                        selected_items=selected_pairs,
+                    )
+                    if fits_budget_ext:
+                        billed_ext = [item for item, _ in mandatory_pairs + selected_pairs]
+                        (
+                            int_pts_ext,
+                            int_reason_ext,
+                            matched_ext,
+                            match_type_ext,
+                            rel_reason_ext,
+                        ) = self._score_interests_and_experience(
+                            venue=venue,
+                            billed_offerings=billed_ext,
+                            request=request,
+                        )
+                        if match_type_ext == "direct_match" and not (
+                            not venue.is_sample_data
+                            and venue.coordinates is not None
+                            and venue.coordinates.is_verified
+                            and not venue.coordinates.sources
+                        ):
+                            warnings_ext: list[str] = []
+                            reason_lower = loc_eval.reason.lower()
+                            if "max_distance_km" in reason_lower or "exceeds" in reason_lower and "km" in reason_lower:
+                                warnings_ext.append("Outside your selected radius.")
+                            if "available_time" in reason_lower or "available time" in reason_lower or "minutes" in reason_lower:
+                                warnings_ext.append("May exceed your available time.")
+                            if not warnings_ext:
+                                warnings_ext.append(loc_eval.reason)
+                            hours_ext = evaluate_published_opening_hours(
+                                schedule_text=venue.opening_hours.schedule_text,
+                                expected_arrival_at_ist=loc_eval.expected_arrival_at_ist,
+                                verification_status=venue.opening_hours.verification_status,
+                            )
+                            dc_score_ext, dc_lvl_ext, vf_ext, uf_ext = self._compute_data_confidence(
+                                venue=venue, billed_offerings=billed_ext
+                            )
+                            extended_interest_matches.append(
+                                RecommendedVenue(
+                                    venue=venue,
+                                    recommendation_mode=recommendation_mode,
+                                    primary_offering=primary_offering,
+                                    mandatory_offerings=[item for item, _ in mandatory_pairs],
+                                    selected_offerings=[item for item, _ in selected_pairs],
+                                    optional_offerings=optional_items,
+                                    cost_breakdown=cost_bd_ext,
+                                    match_score=round(min(100.0, int_pts_ext + 4.0), 2),
+                                    total_selected_duration_minutes=total_selected_duration,
+                                    distance_km=loc_eval.distance_km,
+                                    distance_type=loc_eval.distance_type,
+                                    approximate_proximity_km=loc_eval.approximate_proximity_km,
+                                    travel_time_status=loc_eval.travel_time_status,
+                                    time_fit_status=loc_eval.time_fit_status,
+                                    estimated_round_trip_travel_minutes=loc_eval.round_trip_travel_minutes,
+                                    outbound_travel_minutes=loc_eval.outbound_travel_minutes,
+                                    return_travel_minutes=loc_eval.return_travel_minutes,
+                                    outbound_distance_km=loc_eval.outbound_distance_km,
+                                    return_distance_km=loc_eval.return_distance_km,
+                                    total_round_trip_distance_km=loc_eval.total_round_trip_distance_km,
+                                    outbound_route_geometry=loc_eval.outbound_route_geometry,
+                                    remaining_available_time_minutes=loc_eval.remaining_available_time_minutes,
+                                    total_outing_minutes=loc_eval.total_outing_minutes,
+                                    departure_time_ist=loc_eval.departure_time_ist,
+                                    expected_arrival_at_ist=loc_eval.expected_arrival_at_ist,
+                                    expected_return_at_ist=loc_eval.expected_return_at_ist,
+                                    route_provider=loc_eval.route_provider,
+                                    travel_mode=loc_eval.travel_mode,
+                                    travel_time_is_estimate=loc_eval.travel_time_is_estimate,
+                                    weather_data_status=venue_weather_status,
+                                    opening_hours_verified_live=False,
+                                    published_hours_status=hours_ext.status,
+                                    published_hours_warning=hours_ext.warning,
+                                    published_hours_note=hours_ext.note,
+                                    interest_match_type=match_type_ext,
+                                    related_match_reason=rel_reason_ext,
+                                    matched_interests=matched_ext,
+                                    data_confidence_score=dc_score_ext,
+                                    data_confidence_level=dc_lvl_ext,
+                                    verified_facts=vf_ext,
+                                    unknown_or_unverified_facts=uf_ext,
+                                    constraint_warnings=warnings_ext,
+                                    score_breakdown={"interests": int_pts_ext},
+                                    suitability_reasons=[int_reason_ext, loc_eval.reason],
+                                )
+                            )
                 continue
             if loc_eval.travel_time_status == "route_estimates_available":
                 any_travel_estimates_available = True
@@ -1889,13 +2237,15 @@ class VenueRecommendationService:
                 if cost_breakdown.budget_fit_status == "exceeds_budget":
                     _record_if_interest_matched(
                         f"Excluded: known per-person cost (₹{exact_per_person.quantize(Decimal('0.01'))}) "
-                        f"exceeds your ₹{request.budget} budget."
+                        f"exceeds your ₹{request.budget} budget.",
+                        loc_eval_arg=loc_eval,
                     )
                 else:
                     _record_if_interest_matched(
                         "Excluded: venue entry or selected offering price is unknown, "
                         "and include_unknown_prices is disabled "
-                        "(enable include_unknown_prices=True to see it as a conditional match)."
+                        "(enable include_unknown_prices=True to see it as a conditional match).",
+                        loc_eval_arg=loc_eval,
                     )
                 continue
 
@@ -2086,6 +2436,7 @@ class VenueRecommendationService:
                     outbound_distance_km=loc_eval.outbound_distance_km,
                     return_distance_km=loc_eval.return_distance_km,
                     total_round_trip_distance_km=loc_eval.total_round_trip_distance_km,
+                    outbound_route_geometry=loc_eval.outbound_route_geometry,
                     remaining_available_time_minutes=loc_eval.remaining_available_time_minutes,
                     total_outing_minutes=loc_eval.total_outing_minutes,
                     departure_time_ist=loc_eval.departure_time_ist,
@@ -2210,6 +2561,19 @@ class VenueRecommendationService:
                     f"{unknown_weather_returned} venue(s) (retained with unverified weather status and 0/5 weather points)."
                 )
 
+        extended_interest_matches.sort(
+            key=lambda item: (
+                item.distance_km
+                if item.distance_km is not None
+                else (
+                    item.approximate_proximity_km
+                    if item.approximate_proximity_km is not None
+                    else 999999.0
+                ),
+                item.venue.id,
+            )
+        )
+
         return VenueRecommendationResponse(
             request_summary=request,
             weather_context=weather_ctx,
@@ -2218,6 +2582,7 @@ class VenueRecommendationService:
             total_matches=len(recommendations),
             recommendations=recommendations,
             excluded_interest_matches=excluded_interest_matches,
+            extended_interest_matches=extended_interest_matches,
             message=message,
             contains_sample_data=contains_sample,
         )

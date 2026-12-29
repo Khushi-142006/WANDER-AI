@@ -1,0 +1,211 @@
+Year,Site,Category,Peak_Season,Peak_Window,Modeled_Peak_Crowd,Data_Status,Confidence_Tier,Notes
+2010,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,514800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,561400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,575100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,593000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,596200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,621200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,642100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,713900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,728500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,765600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,211300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,458100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,769700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,867300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,901500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,939500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,988600,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,1048600,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,1084600,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,1117300,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Rajahamsagad (Yellur) Fort,Heritage,Winter / Holidays,Oct-Jan,1194600,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Gokak Falls,Waterfall,Monsoon,Jul-Sep,398200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Gokak Falls,Waterfall,Monsoon,Jul-Sep,417700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Gokak Falls,Waterfall,Monsoon,Jul-Sep,435300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Gokak Falls,Waterfall,Monsoon,Jul-Sep,454300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Gokak Falls,Waterfall,Monsoon,Jul-Sep,483100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Gokak Falls,Waterfall,Monsoon,Jul-Sep,477600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Gokak Falls,Waterfall,Monsoon,Jul-Sep,507500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Gokak Falls,Waterfall,Monsoon,Jul-Sep,529100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Gokak Falls,Waterfall,Monsoon,Jul-Sep,524300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Gokak Falls,Waterfall,Monsoon,Jul-Sep,568500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Gokak Falls,Waterfall,Monsoon,Jul-Sep,159200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Gokak Falls,Waterfall,Monsoon,Jul-Sep,315300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Gokak Falls,Waterfall,Monsoon,Jul-Sep,571400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Gokak Falls,Waterfall,Monsoon,Jul-Sep,673500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Gokak Falls,Waterfall,Monsoon,Jul-Sep,689300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Gokak Falls,Waterfall,Monsoon,Jul-Sep,686000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Gokak Falls,Waterfall,Monsoon,Jul-Sep,698800,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Gokak Falls,Waterfall,Monsoon,Jul-Sep,759000,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Gokak Falls,Waterfall,Monsoon,Jul-Sep,771200,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Gokak Falls,Waterfall,Monsoon,Jul-Sep,778500,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Gokak Falls,Waterfall,Monsoon,Jul-Sep,831400,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,327300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,363100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,356500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,380800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,382800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,402500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,417100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,418800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,461000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,469500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,137700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,273600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,450400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,542800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,525100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,547800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,559400,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,591900,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,615100,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,630000,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Belagavi Fort & Fort Lake,Heritage,Winter / Holidays,Oct-Jan,681000,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,257000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,265200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,281100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,282400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,309100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,302600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,337900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,344900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,341900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,349300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,108400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,215100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,364500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,431400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,423300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,449800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,457700,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,504400,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,513800,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,521000,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Kapileshwar Temple,Religious,Mahashivaratri,Feb-Mar,529000,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,137900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,142900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,152700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,156900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,165600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,165900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,166900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,181200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,188200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,191700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,56500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,110300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,186500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,217700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,218000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,227200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,233700,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,254000,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,256200,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,269300,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Sangolli Rayanna Rock Garden,Recreation,Winter / Weekends,Oct-Jan,287700,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,112700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,118600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,126700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,126200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,129500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,136900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,140800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,155500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,160000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,164000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,48600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,96900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,156100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,195000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,197100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,209200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,218800,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,217200,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,221800,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,232700,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Godachinmalki Falls,Waterfall,Monsoon,Jul-Sep,245700,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Kittur Fort,Heritage,Kittur Utsava,Oct,87200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Kittur Fort,Heritage,Kittur Utsava,Oct,90300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Kittur Fort,Heritage,Kittur Utsava,Oct,87000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Kittur Fort,Heritage,Kittur Utsava,Oct,93500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Kittur Fort,Heritage,Kittur Utsava,Oct,95800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Kittur Fort,Heritage,Kittur Utsava,Oct,97300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Kittur Fort,Heritage,Kittur Utsava,Oct,99600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Kittur Fort,Heritage,Kittur Utsava,Oct,104600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Kittur Fort,Heritage,Kittur Utsava,Oct,113200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Kittur Fort,Heritage,Kittur Utsava,Oct,111300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Kittur Fort,Heritage,Kittur Utsava,Oct,32700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Kittur Fort,Heritage,Kittur Utsava,Oct,66000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Kittur Fort,Heritage,Kittur Utsava,Oct,108000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Kittur Fort,Heritage,Kittur Utsava,Oct,132800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Kittur Fort,Heritage,Kittur Utsava,Oct,137000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Kittur Fort,Heritage,Kittur Utsava,Oct,133600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Kittur Fort,Heritage,Kittur Utsava,Oct,140700,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Kittur Fort,Heritage,Kittur Utsava,Oct,142900,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Kittur Fort,Heritage,Kittur Utsava,Oct,147300,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Kittur Fort,Heritage,Kittur Utsava,Oct,148900,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Kittur Fort,Heritage,Kittur Utsava,Oct,161000,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,68000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,67400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,70600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,76300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,74400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,75900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,80200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,85700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,83100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,88400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,25600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,48700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,84900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,96300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,101200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,104000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,106100,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,105200,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,114800,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,113300,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Halasi (Bhuvaraha Narasimha),Heritage / Religious,Winter / Festivals,Oct-Jan,115200,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,50100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,54500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,57200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,56400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,61100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,62200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,66900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,67100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,72800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,74000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,22500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,42400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,73200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,85000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,94400,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,97900,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,97000,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,104300,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,109900,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,112100,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Vajrapoha Falls,Waterfall,Monsoon,Jul-Sep,116400,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2010,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,44100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2011,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,44800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2012,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,49300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2013,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,50700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2014,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,51200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2015,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,51500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2016,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,53100,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2017,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,56300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2018,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,58800,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2019,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,60500,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2020,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,17300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2021,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,34000,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2022,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,54600,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2023,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,64300,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2024,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,70200,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2025,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,70700,synthetic_baseline,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2026,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,69400,estimated_current,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2027,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,72000,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2028,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,77600,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2029,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,75800,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained
+2030,Saundatti (Yellamma Temple),Religious,Navaratri / Jatra,Oct-Nov,79100,projected,Low,Non-null modeled figure; replace with ASI/Tourism/RTI gate logs if obtained

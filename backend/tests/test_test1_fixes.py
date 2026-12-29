@@ -358,7 +358,8 @@ def test_unrelated_nature_venues_not_matched_as_waterfalls(
     )
     direct = [r.venue.id for r in resp.recommendations if r.interest_match_type == "direct_match"]
     related = [r.venue.id for r in resp.recommendations if r.interest_match_type == "related_match"]
-    assert set(direct) == {"VEN-BGM-GOKAK-FALLS", "VEN-BGM-GODACHINMALKI-FALLS"}
+    assert {"VEN-BGM-GOKAK-FALLS", "VEN-BGM-GODACHINMALKI-FALLS"}.issubset(set(direct))
+    assert len(direct) == 16
     assert related == []
     by_id = {r.venue.id: r for r in resp.recommendations}
     for vid in ("VEN-BGM-BHIMGAD-WLS", "VEN-BGM-NAVILUTIRTHA-DAM", "VEN-BGM-RAKKASKOP"):
@@ -377,7 +378,7 @@ def test_gokak_verified_free_entry_and_unknown_prices_not_free() -> None:
     assert any("karnatakatourism.org/en/attractions/gokak-falls" in (s.source_url or "") for s in gokak.entry_charge.sources)
 
     for vid, v in by_id.items():
-        if vid != "VEN-BGM-GOKAK-FALLS":
+        if vid not in {"VEN-BGM-GOKAK-FALLS", "VEN-BGM-SOGAL-FALLS"}:
             assert v.entry_charge.pricing_unit == PricingUnit.UNKNOWN
             assert v.entry_charge.amount is None
 
@@ -458,7 +459,7 @@ def test_relevant_vs_fallback_ranking_and_honest_messages(
             include_unknown_prices=True,
         )
     )
-    assert "ranked 2 direct/related match(es) first" in waterfall_resp.message.lower()
+    assert "ranked 16 direct/related match(es) first" in waterfall_resp.message.lower()
     assert "general fallback venue(s) do not match (waterfall)" in waterfall_resp.message.lower()
 
     # 2. Genuine direct + related + fallback ordering (e.g. "lake" matches Rakkaskop directly, Navilutirtha related)
